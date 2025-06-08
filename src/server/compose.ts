@@ -1,30 +1,25 @@
-import { SEPARATOR } from "./deps.ts";
-import { ErrorHandler, FinalHandler, RouteResult, withBase } from "./router.ts";
-import {
-  BaseRoute,
-  FreshContext,
-  MiddlewareRoute,
-  UnknownRenderFunction,
-} from "./types.ts";
+import { SEPARATOR } from './deps.ts';
+import { ErrorHandler, FinalHandler, RouteResult, withBase } from './router.ts';
+import { BaseRoute, FreshContext, MiddlewareRoute, UnknownRenderFunction } from './types.ts';
 
-export const ROOT_BASE_ROUTE = toBaseRoute("/");
+export const ROOT_BASE_ROUTE = toBaseRoute('/');
 
 export function toBaseRoute(input: string): BaseRoute {
-  input = input.replaceAll(SEPARATOR, "/");
+  input = input.replaceAll(SEPARATOR, '/');
 
-  if (input.endsWith("_layout")) {
-    input = input.slice(0, -"_layout".length);
-  } else if (input.endsWith("_middleware")) {
-    input = input.slice(0, -"_middleware".length);
-  } else if (input.endsWith("index")) {
-    input = input.slice(0, -"index".length);
+  if (input.endsWith('_layout')) {
+    input = input.slice(0, -'_layout'.length);
+  } else if (input.endsWith('_middleware')) {
+    input = input.slice(0, -'_middleware'.length);
+  } else if (input.endsWith('index')) {
+    input = input.slice(0, -'index'.length);
   }
 
-  if (input.endsWith("/")) {
+  if (input.endsWith('/')) {
     input = input.slice(0, -1);
   }
 
-  const suffix = !input.startsWith("/") ? "/" : "";
+  const suffix = !input.startsWith('/') ? '/' : '';
   return (suffix + input) as BaseRoute;
 }
 
@@ -38,7 +33,7 @@ export function selectSharedRoutes<T extends { baseRoute: BaseRoute }>(
     const { baseRoute } = item;
     const res = curBaseRoute === baseRoute ||
       curBaseRoute.startsWith(
-        baseRoute.length > 1 ? baseRoute + "/" : baseRoute,
+        baseRoute.length > 1 ? baseRoute + '/' : baseRoute,
       );
     if (res) {
       selected.push(item);

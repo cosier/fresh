@@ -29,10 +29,10 @@ component. For example a counter component would be defined in the file
 Here is an example of an island component that counts down to a specific time.
 
 ```tsx islands/Countdown.tsx
-import { useSignal } from "@preact/signals";
-import { useEffect } from "preact/hooks";
+import { useSignal } from '@preact/signals';
+import { useEffect } from 'preact/hooks';
 
-const timeFmt = new Intl.RelativeTimeFormat("en-US");
+const timeFmt = new Intl.RelativeTimeFormat('en-US');
 
 // The target date is passed as a string instead of as a `Date`, because the
 // props to island components need to be JSON (de)serializable.
@@ -63,7 +63,7 @@ export default function Countdown(props: { target: string }) {
 
   // Otherwise, we format the remaining time using `Intl.RelativeTimeFormat` and
   // render it.
-  return <span>{timeFmt.format(secondsLeft, "seconds")}</span>;
+  return <span>{timeFmt.format(secondsLeft, 'seconds')}</span>;
 }
 ```
 
@@ -72,7 +72,7 @@ Fresh will take care of automatically mounting the island component on the
 client with the correct props:
 
 ```tsx routes/countdown.tsx
-import Countdown from "../islands/Countdown.tsx";
+import Countdown from '../islands/Countdown.tsx';
 
 export default function Page() {
   const date = new Date();

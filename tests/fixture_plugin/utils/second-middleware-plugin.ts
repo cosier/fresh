@@ -1,11 +1,11 @@
-import { FreshContext, Plugin } from "$fresh/server.ts";
-import { PluginMiddlewareState } from "./route-plugin.ts";
+import { FreshContext, Plugin } from '$fresh/server.ts';
+import { PluginMiddlewareState } from './route-plugin.ts';
 
 export default function secondMiddlewarePlugin(): Plugin<
   PluginMiddlewareState
 > {
   return {
-    name: "secondMiddlewarePlugin",
+    name: 'secondMiddlewarePlugin',
     middlewares: [{
       middleware: {
         handler: async (
@@ -15,7 +15,7 @@ export default function secondMiddlewarePlugin(): Plugin<
           return await ctx.next();
         },
       },
-      path: "/", // this is the root route
+      path: '/', // this is the root route
     }, {
       middleware: {
         handler: async (
@@ -26,7 +26,7 @@ export default function secondMiddlewarePlugin(): Plugin<
           return await ctx.next();
         },
       },
-      path: "lots-of-middleware/",
+      path: 'lots-of-middleware/',
     }, {
       middleware: {
         handler: async (
@@ -36,7 +36,7 @@ export default function secondMiddlewarePlugin(): Plugin<
           return await ctx.next();
         },
       },
-      path: "", // this also goes to the root route, as of 1.4
+      path: '', // this also goes to the root route, as of 1.4
     }],
   };
 }

@@ -1,5 +1,5 @@
-import { RouteConfig } from "$fresh/server.ts";
-import CounterA from "../../islands/CounterA.tsx";
+import { RouteConfig } from '$fresh/server.ts';
+import CounterA from '../../islands/CounterA.tsx';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -8,7 +8,7 @@ export const config: RouteConfig = {
 export default function PageA() {
   return (
     <div>
-      <h1 class="success">Success</h1>
+      <h1 class='success'>Success</h1>
       <CounterA />
     </div>
   );

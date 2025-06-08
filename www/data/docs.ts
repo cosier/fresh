@@ -1,4 +1,4 @@
-import toc from "../../docs/toc.ts";
+import toc from '../../docs/toc.ts';
 
 export interface TableOfContentsEntry {
   slug: string;
@@ -26,13 +26,12 @@ export const TABLE_OF_CONTENTS: Record<
 export const CATEGORIES: Record<string, TableOfContentsCategory[]> = {};
 
 export const VERSIONS = Object.keys(toc);
-export const CANARY_VERSION = toc.canary ? "canary" : "";
-export const LATEST_VERSION =
-  VERSIONS.find((version) => version !== "canary") ?? "";
+export const CANARY_VERSION = toc.canary ? 'canary' : '';
+export const LATEST_VERSION = VERSIONS.find((version) => version !== 'canary') ?? '';
 
 for (const version in toc) {
   const RAW_VERSION = toc[version];
-  const versionSlug = version === LATEST_VERSION ? "" : `/${version}`;
+  const versionSlug = version === LATEST_VERSION ? '' : `/${version}`;
   TABLE_OF_CONTENTS[version] = {};
   CATEGORIES[version] = [];
 
@@ -43,9 +42,7 @@ for (const version in toc) {
     // only be used for canary versions. This avoids having us to copy
     // all documentation content and backport changes.
     const fileVersion = rawEntry.link ?? version;
-    const versionFilePath = fileVersion === LATEST_VERSION
-      ? "/latest"
-      : `/${fileVersion}`;
+    const versionFilePath = fileVersion === LATEST_VERSION ? '/latest' : `/${fileVersion}`;
 
     const href = `/docs${versionSlug}/${parent}`;
     const file = `docs${versionFilePath}/${parent}/index.md`;
@@ -68,11 +65,9 @@ for (const version in toc) {
         const slug = `${parent}/${id}`;
 
         // Allow stacked documentation
-        const pageVersion = linkedVersion
-          ? linkedVersion.slice("link:".length)
-          : version;
+        const pageVersion = linkedVersion ? linkedVersion.slice('link:'.length) : version;
         const versionFilePath = !pageVersion || pageVersion === LATEST_VERSION
-          ? "/latest"
+          ? '/latest'
           : `/${pageVersion}`;
 
         const href = `/docs${versionSlug}/${slug}`;

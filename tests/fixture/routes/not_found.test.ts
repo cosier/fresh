@@ -1,3 +1,3 @@
-Deno.test("not really", () => {
+Deno.test('not really', () => {
   return;
 });

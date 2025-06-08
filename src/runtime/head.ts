@@ -1,5 +1,5 @@
-import { ComponentChildren, createContext } from "preact";
-import { useContext } from "preact/hooks";
+import { ComponentChildren, createContext } from 'preact';
+import { useContext } from 'preact/hooks';
 
 export interface HeadProps {
   children: ComponentChildren;
@@ -13,7 +13,7 @@ export function Head(props: HeadProps) {
     context = useContext(HEAD_CONTEXT);
   } catch (err) {
     throw new Error(
-      "<Head> component is not supported in the browser, or during suspense renders.",
+      '<Head> component is not supported in the browser, or during suspense renders.',
       { cause: err },
     );
   }

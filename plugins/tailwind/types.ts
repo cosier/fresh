@@ -15,10 +15,10 @@ export interface AutoprefixerOptions {
   supports?: boolean;
 
   /** should Autoprefixer add prefixes for flexbox properties */
-  flexbox?: boolean | "no-2009";
+  flexbox?: boolean | 'no-2009';
 
   /** should Autoprefixer add IE 10-11 prefixes for Grid Layout properties */
-  grid?: boolean | "autoplace" | "no-autoplace";
+  grid?: boolean | 'autoplace' | 'no-autoplace';
 
   /** custom usage statistics for > 10% in my stats browsers query */
   stats?: {

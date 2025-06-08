@@ -31,8 +31,8 @@ function reconnect() {
     if (backoffIdx === 0) {
       console.log(
         `%c Fresh %c Connection closed. Trying to reconnect...`,
-        "background-color: #86efac; color: black",
-        "color: inherit",
+        'background-color: #86efac; color: black',
+        'color: inherit',
       );
     }
     backoffIdx++;
@@ -56,36 +56,36 @@ function onCloseWs() {
 }
 
 function connect() {
-  const url = new URL("/_frsh/alive", location.origin.replace("http", "ws"));
+  const url = new URL('/_frsh/alive', location.origin.replace('http', 'ws'));
   ws = new WebSocket(
     url,
   );
 
-  ws.addEventListener("open", onOpenWs);
-  ws.addEventListener("close", onCloseWs);
-  ws.addEventListener("message", handleMessage);
-  ws.addEventListener("error", handleError);
+  ws.addEventListener('open', onOpenWs);
+  ws.addEventListener('close', onCloseWs);
+  ws.addEventListener('message', handleMessage);
+  ws.addEventListener('error', handleError);
 }
 
 connect();
 
 function disconnect() {
-  ws.removeEventListener("open", onOpenWs);
-  ws.removeEventListener("close", onCloseWs);
-  ws.removeEventListener("message", handleMessage);
-  ws.removeEventListener("error", handleError);
+  ws.removeEventListener('open', onOpenWs);
+  ws.removeEventListener('close', onCloseWs);
+  ws.removeEventListener('message', handleMessage);
+  ws.removeEventListener('error', handleError);
   ws.close();
 }
 
 function handleMessage(e: MessageEvent) {
   const data = JSON.parse(e.data);
   switch (data.type) {
-    case "initial-state": {
+    case 'initial-state': {
       if (revision === 0) {
         console.log(
           `%c Fresh %c Connected to development server.`,
-          "background-color: #86efac; color: black",
-          "color: inherit",
+          'background-color: #86efac; color: black',
+          'color: inherit',
         );
       }
 
@@ -103,23 +103,23 @@ function handleMessage(e: MessageEvent) {
 function handleError(e: Event) {
   // TODO
   // deno-lint-ignore no-explicit-any
-  if (e && (e as any).code === "ECONNREFUSED") {
+  if (e && (e as any).code === 'ECONNREFUSED') {
     setTimeout(connect, 1000);
   }
 }
 
-addEventListener("message", (ev) => {
+addEventListener('message', (ev) => {
   if (ev.origin !== location.origin) return;
-  if (typeof ev.data !== "string" || ev.data !== "close-error-overlay") {
+  if (typeof ev.data !== 'string' || ev.data !== 'close-error-overlay') {
     return;
   }
 
-  document.querySelector("#fresh-error-overlay")?.remove();
+  document.querySelector('#fresh-error-overlay')?.remove();
 });
 
 // Disconnect when the tab becomes inactive and re-connect when it
 // becomes active again
-addEventListener("visibilitychange", () => {
+addEventListener('visibilitychange', () => {
   if (document.hidden) {
     disconnect();
   } else {

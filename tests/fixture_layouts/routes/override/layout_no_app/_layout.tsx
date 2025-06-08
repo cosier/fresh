@@ -1,4 +1,4 @@
-import { LayoutConfig, PageProps } from "$fresh/server.ts";
+import { LayoutConfig, PageProps } from '$fresh/server.ts';
 
 export const config: LayoutConfig = {
   skipAppWrapper: true,
@@ -6,7 +6,7 @@ export const config: LayoutConfig = {
 
 export default function OverrideLayout({ Component }: PageProps) {
   return (
-    <div class="no-app-layout">
+    <div class='no-app-layout'>
       <Component />
     </div>
   );

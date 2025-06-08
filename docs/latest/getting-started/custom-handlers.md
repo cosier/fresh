@@ -28,12 +28,12 @@ Here is an example of a custom `GET` handler that renders the page component and
 then adds a custom header to the response before returning it:
 
 ```tsx routes/about.tsx
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   async GET(_req, ctx) {
     const resp = await ctx.render();
-    resp.headers.set("X-Custom-Header", "Hello");
+    resp.headers.set('X-Custom-Header', 'Hello');
     return resp;
   },
 };
@@ -53,13 +53,13 @@ to create API routes. Here is an API route that returns a random UUID as a JSON
 response:
 
 ```ts routes/api/random-uuid.ts
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   GET(_req) {
     const uuid = crypto.randomUUID();
     return new Response(JSON.stringify(uuid), {
-      headers: { "Content-Type": "application/json" },
+      headers: { 'Content-Type': 'application/json' },
     });
   },
 };

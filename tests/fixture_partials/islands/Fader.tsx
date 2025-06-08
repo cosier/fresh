@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "preact/hooks";
-import { ComponentChildren } from "preact";
+import { useEffect, useRef } from 'preact/hooks';
+import { ComponentChildren } from 'preact';
 
 export function Fader(props: { children?: ComponentChildren }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -12,11 +12,11 @@ export function Fader(props: { children?: ComponentChildren }) {
     }
     if (ref.current) {
       ref.current.animate([
-        { backgroundColor: "white" },
-        { backgroundColor: "peachpuff" },
+        { backgroundColor: 'white' },
+        { backgroundColor: 'peachpuff' },
       ], {
-        fill: "backwards",
-        easing: "ease-out",
+        fill: 'backwards',
+        easing: 'ease-out',
         duration: 600,
       });
     }

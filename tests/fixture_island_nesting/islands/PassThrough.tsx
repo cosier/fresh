@@ -1,4 +1,4 @@
-import { ComponentChildren } from "preact";
+import { ComponentChildren } from 'preact';
 
 export function PassThrough(props: { children: ComponentChildren }) {
   return <div>{props.children}</div>;

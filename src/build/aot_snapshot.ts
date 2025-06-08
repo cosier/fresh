@@ -1,7 +1,7 @@
-import { ResolvedFreshConfig } from "../server/types.ts";
-import { colors, join } from "../server/deps.ts";
-import type { BuildSnapshot, BuildSnapshotJson } from "./mod.ts";
-import { setBuildId } from "../server/build_id.ts";
+import { ResolvedFreshConfig } from '../server/types.ts';
+import { colors, join } from '../server/deps.ts';
+import type { BuildSnapshot, BuildSnapshotJson } from './mod.ts';
+import { setBuildId } from '../server/build_id.ts';
 
 export class AotSnapshot implements BuildSnapshot {
   #files: Map<string, string>;
@@ -49,7 +49,7 @@ export async function loadAotSnapshot(
         `Using snapshot found at ${colors.cyan(snapshotDirPath)}`,
       );
 
-      const snapshotPath = join(snapshotDirPath, "snapshot.json");
+      const snapshotPath = join(snapshotDirPath, 'snapshot.json');
       const json = JSON.parse(
         await Deno.readTextFile(snapshotPath),
       ) as BuildSnapshotJson;

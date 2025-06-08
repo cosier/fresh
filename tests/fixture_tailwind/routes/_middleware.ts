@@ -1,13 +1,13 @@
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export async function handler(
   _req: Request,
   ctx: FreshContext,
 ) {
-  if (ctx.url.pathname === "/middleware-only.css") {
-    return new Response(".foo-bar { color: red }", {
+  if (ctx.url.pathname === '/middleware-only.css') {
+    return new Response('.foo-bar { color: red }', {
       headers: {
-        "Content-Type": "text/css",
+        'Content-Type': 'text/css',
       },
     });
   }

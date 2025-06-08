@@ -1,9 +1,4 @@
-import {
-  FromManifestConfig,
-  Manifest,
-  ServeHandlerInfo,
-  ServerContext,
-} from "../server.ts";
+import { FromManifestConfig, Manifest, ServeHandlerInfo, ServerContext } from '../server.ts';
 import {
   assert,
   assertEquals,
@@ -19,7 +14,7 @@ import {
   puppeteer,
   TextLineStream,
   toFileUrl,
-} from "./deps.ts";
+} from './deps.ts';
 
 export interface TestDocument extends Document {
   debug(): void;
@@ -27,8 +22,8 @@ export interface TestDocument extends Document {
 
 export function parseHtml(input: string): TestDocument {
   // deno-lint-ignore no-explicit-any
-  const doc = new DOMParser().parseFromString(input, "text/html") as any;
-  Object.defineProperty(doc, "debug", {
+  const doc = new DOMParser().parseFromString(input, 'text/html') as any;
+  Object.defineProperty(doc, 'debug', {
     value: () => console.log(prettyDom(doc)),
     enumerable: false,
   });
@@ -49,7 +44,7 @@ export async function fetchHtml(url: string) {
   const res = await fetch(url);
   const html = await res.text();
   // deno-lint-ignore no-explicit-any
-  return new DOMParser().parseFromString(html, "text/html") as any as Document;
+  return new DOMParser().parseFromString(html, 'text/html') as any as Document;
 }
 
 export function assertSelector(doc: Document, selector: string) {
@@ -75,14 +70,12 @@ export function assertTextMany(
   selector: string,
   expected: string[],
 ) {
-  const texts = Array.from(doc.querySelectorAll(selector)).map((el) =>
-    el.textContent
-  );
+  const texts = Array.from(doc.querySelectorAll(selector)).map((el) => el.textContent);
 
   try {
     assertEquals(texts, expected);
   } catch (err) {
-    const html = "\n\n" + prettyDom(doc);
+    const html = '\n\n' + prettyDom(doc);
     throw new err.constructor(err.message += html, { cause: err });
   }
 }
@@ -92,12 +85,12 @@ export function assertTextMatch(
   selector: string,
   regex: RegExp,
 ) {
-  const texts = Array.from(doc.querySelectorAll(selector)).map((el) =>
-    el.textContent
-  ).filter(Boolean) as string[];
+  const texts = Array.from(doc.querySelectorAll(selector)).map((el) => el.textContent).filter(
+    Boolean,
+  ) as string[];
 
   if (!texts.some((text) => regex.test(text))) {
-    const html = "\n\n" + prettyDom(doc);
+    const html = '\n\n' + prettyDom(doc);
     throw new Error(
       `Regex ${regex} did not match any text elements in HTML.\n\n${html}`,
     );
@@ -107,7 +100,7 @@ export function assertTextMatch(
 export const VOID_ELEMENTS =
   /^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/;
 function prettyDom(doc: Document) {
-  let out = colors.dim(`<!DOCTYPE ${doc.doctype?.name ?? ""}>\n`);
+  let out = colors.dim(`<!DOCTYPE ${doc.doctype?.name ?? ''}>\n`);
 
   const node = doc.documentElement;
   out += _printDomNode(node, 0);
@@ -119,35 +112,35 @@ function _printDomNode(
   node: HTMLElement | Text | Node,
   indent: number,
 ) {
-  const space = "  ".repeat(indent);
+  const space = '  '.repeat(indent);
 
   if (node.nodeType === 3) {
-    return space + colors.dim(node.textContent ?? "") + "\n";
+    return space + colors.dim(node.textContent ?? '') + '\n';
   } else if (node.nodeType === 8) {
-    return space + colors.dim(`<--${(node as Text).data}-->`) + "\n";
+    return space + colors.dim(`<--${(node as Text).data}-->`) + '\n';
   }
 
   let out = space;
   if (node instanceof HTMLElement || node instanceof HTMLMetaElement) {
-    out += colors.dim(colors.cyan("<"));
+    out += colors.dim(colors.cyan('<'));
     out += colors.cyan(node.localName);
 
     for (let i = 0; i < node.attributes.length; i++) {
       const attr = node.attributes.item(i);
       if (attr === null) continue;
-      out += " " + colors.yellow(attr.name);
-      out += colors.dim("=");
+      out += ' ' + colors.yellow(attr.name);
+      out += colors.dim('=');
       out += colors.green(`"${attr.value}"`);
     }
 
     if (VOID_ELEMENTS.test(node.localName)) {
-      out += colors.dim(colors.cyan(">")) + "\n";
+      out += colors.dim(colors.cyan('>')) + '\n';
       return out;
     }
 
-    out += colors.dim(colors.cyan(">"));
+    out += colors.dim(colors.cyan('>'));
     if (node.childNodes.length) {
-      out += "\n";
+      out += '\n';
 
       for (let i = 0; i < node.childNodes.length; i++) {
         const child = node.childNodes[i];
@@ -157,10 +150,10 @@ function _printDomNode(
       out += space;
     }
 
-    out += colors.dim(colors.cyan("</"));
+    out += colors.dim(colors.cyan('</'));
     out += colors.cyan(node.localName);
-    out += colors.dim(colors.cyan(">"));
-    out += "\n";
+    out += colors.dim(colors.cyan('>'));
+    out += '\n';
   }
 
   return out;
@@ -172,27 +165,27 @@ export async function getErrorOverlay(
 ): Promise<{ title: string; codeFrame: boolean; stack: string }> {
   const doc = await server.getHtml(url);
   const iframe = doc.querySelector<HTMLIFrameElement>(
-    "#fresh-error-overlay",
+    '#fresh-error-overlay',
   );
-  assert(iframe, "Missing fresh error overlay");
+  assert(iframe, 'Missing fresh error overlay');
 
   const doc2 = await server.getHtml(iframe.src);
 
   return {
-    title: doc2.querySelector(".title")!.textContent!,
-    codeFrame: doc2.querySelector(".code-frame") !== null,
-    stack: doc2.querySelector(".stack")!.textContent!,
+    title: doc2.querySelector('.title')!.textContent!,
+    codeFrame: doc2.querySelector('.code-frame') !== null,
+    stack: doc2.querySelector('.stack')!.textContent!,
   };
 }
 
 export async function withFresh(
-  name: string | { name: string; options: Omit<Deno.CommandOptions, "args"> },
+  name: string | { name: string; options: Omit<Deno.CommandOptions, 'args'> },
   fn: (address: string) => Promise<void>,
 ) {
   let file: string;
   let options = {};
 
-  if (typeof name === "object") {
+  if (typeof name === 'object') {
     file = name.name;
     options = name.options ?? {};
   } else {
@@ -201,13 +194,13 @@ export async function withFresh(
 
   const { lines, serverProcess, address } = await startFreshServer({
     ...options,
-    args: ["run", "-A", file],
+    args: ['run', '-A', file],
   });
 
   try {
     await fn(address);
   } finally {
-    serverProcess.kill("SIGTERM");
+    serverProcess.kill('SIGTERM');
 
     // Wait until the process exits
     await serverProcess.status;
@@ -218,13 +211,13 @@ export async function withFresh(
 }
 
 export async function withPageName(
-  name: string | { name: string; options: Omit<Deno.CommandOptions, "args"> },
+  name: string | { name: string; options: Omit<Deno.CommandOptions, 'args'> },
   fn: (page: Page, address: string) => Promise<void>,
 ) {
   let file: string;
   let options = {};
 
-  if (typeof name === "object") {
+  if (typeof name === 'object') {
     file = name.name;
     options = name.options ?? {};
   } else {
@@ -233,11 +226,11 @@ export async function withPageName(
 
   const { lines, serverProcess, address } = await startFreshServer({
     ...options,
-    args: ["run", "-A", file],
+    args: ['run', '-A', file],
   });
 
   try {
-    const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+    const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
 
     try {
       const page = await browser.newPage();
@@ -246,7 +239,7 @@ export async function withPageName(
       await browser.close();
     }
   } finally {
-    serverProcess.kill("SIGTERM");
+    serverProcess.kill('SIGTERM');
     // Wait until the process exits
     await serverProcess.status;
 
@@ -262,17 +255,17 @@ export interface FakeServer {
 }
 
 async function handleRequest(
-  handler: ReturnType<ServerContext["handler"]>,
+  handler: ReturnType<ServerContext['handler']>,
   conn: ServeHandlerInfo,
   req: Request,
 ) {
   let res = await handler(req, conn);
 
   // Follow redirects
-  while (res.headers.has("location")) {
-    let loc = res.headers.get("location")!;
+  while (res.headers.has('location')) {
+    let loc = res.headers.get('location')!;
     const hostname = conn.remoteAddr.hostname;
-    if (!loc.startsWith("http://") && !loc.startsWith("https://")) {
+    if (!loc.startsWith('http://') && !loc.startsWith('https://')) {
       loc = `https://${hostname}${loc}`;
     }
 
@@ -292,8 +285,8 @@ export async function fakeServe(
   // deno-lint-ignore no-explicit-any
   const conn: any = {
     remoteAddr: {
-      transport: "tcp",
-      hostname: "127.0.0.1",
+      transport: 'tcp',
+      hostname: '127.0.0.1',
       port: 80,
     },
   };
@@ -322,19 +315,19 @@ export async function withFakeServe(
   options: { loadConfig?: boolean } = {},
 ) {
   const fixture = join(Deno.cwd(), name);
-  const dev = basename(name) === "dev.ts";
+  const dev = basename(name) === 'dev.ts';
   if (dev) {
     try {
-      await Deno.remove(join(fixture, "_fresh"));
+      await Deno.remove(join(fixture, '_fresh'));
     } catch (_err) {
       // ignore
     }
   }
 
-  const manifestPath = toFileUrl(join(dirname(fixture), "fresh.gen.ts")).href;
+  const manifestPath = toFileUrl(join(dirname(fixture), 'fresh.gen.ts')).href;
   const manifestMod = await import(manifestPath);
 
-  const configPath = join(dirname(fixture), "fresh.config.ts");
+  const configPath = join(dirname(fixture), 'fresh.config.ts');
 
   let config: FromManifestConfig = { dev };
 
@@ -363,7 +356,7 @@ export async function startFreshServerExpectErrors(
   const { serverProcess, lines, address } = await spawnServer(options, true);
 
   if (address) {
-    throw Error("Server started correctly");
+    throw Error('Server started correctly');
   }
 
   const errorDecoder = new TextDecoderStream();
@@ -372,13 +365,13 @@ export async function startFreshServerExpectErrors(
     .pipeThrough(new TextLineStream(), {
       preventCancel: true,
     });
-  let output = "";
+  let output = '';
   for await (const line of errorLines) {
-    output += line + "\n";
+    output += line + '\n';
   }
 
   try {
-    serverProcess.kill("SIGTERM");
+    serverProcess.kill('SIGTERM');
   } catch {
     // ignore the error, this may throw on windows if the process has already
     // exited
@@ -403,7 +396,7 @@ export async function clickWhenListenerReady(page: Page, selector: string) {
       // deno-lint-ignore no-explicit-any
       const preactListener = (el as any).l as Record<string, unknown> | null;
       if (
-        !preactListener || typeof preactListener !== "object" ||
+        !preactListener || typeof preactListener !== 'object' ||
         (!preactListener.clickfalse && !preactListener.clicktrue)
       ) {
         return false;
@@ -485,9 +478,9 @@ async function spawnServer(
 ) {
   const serverProcess = new Deno.Command(Deno.execPath(), {
     ...options,
-    stdin: "null",
-    stdout: "piped",
-    stderr: expectErrors ? "piped" : "inherit",
+    stdin: 'null',
+    stdout: 'piped',
+    stderr: expectErrors ? 'piped' : 'inherit',
   }).spawn();
 
   const lines: ReadableStream<string> = serverProcess.stdout
@@ -495,7 +488,7 @@ async function spawnServer(
     .pipeThrough(new TextLineStream());
 
   const output: string[] = [];
-  let address = "";
+  let address = '';
   // @ts-ignore yes it does
   for await (const line of lines.values({ preventCancel: true })) {
     output.push(line);
@@ -525,7 +518,7 @@ export async function recreateFolder(folderPath: string) {
 }
 
 export async function runBuild(fixture: string) {
-  const outDir = join(dirname(fixture), "_fresh");
+  const outDir = join(dirname(fixture), '_fresh');
   try {
     await Deno.remove(outDir, { recursive: true });
   } catch {
@@ -533,23 +526,23 @@ export async function runBuild(fixture: string) {
   }
 
   assert(
-    fixture.endsWith("dev.ts"),
+    fixture.endsWith('dev.ts'),
     `Build command only works with "dev.ts", but got "${fixture}" instead`,
   );
   const res = await new Deno.Command(Deno.execPath(), {
     args: [
-      "run",
-      "-A",
+      'run',
+      '-A',
       fixture,
-      "build",
+      'build',
     ],
     env: {
-      GITHUB_SHA: "__BUILD_ID__",
-      DENO_DEPLOYMENT_ID: "__BUILD_ID__",
+      GITHUB_SHA: '__BUILD_ID__',
+      DENO_DEPLOYMENT_ID: '__BUILD_ID__',
     },
-    stdin: "null",
-    stdout: "piped",
-    stderr: "piped",
+    stdin: 'null',
+    stdout: 'piped',
+    stderr: 'piped',
   }).output();
 
   const output = getStdOutput(res);
@@ -603,7 +596,7 @@ function walk(doc: Document, node: HTMLElement): string | null {
     } else if (child.nodeType === doc.TEXT_NODE) {
       continue;
     } else if (
-      child.nodeType === doc.ELEMENT_NODE && node.localName !== "template"
+      child.nodeType === doc.ELEMENT_NODE && node.localName !== 'template'
     ) {
       const res = walk(doc, child);
       if (res !== null) return res;

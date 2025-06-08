@@ -1,12 +1,12 @@
-import { assert, delay } from "./deps.ts";
-import { withPageName } from "./test_utils.ts";
+import { assert, delay } from './deps.ts';
+import { withPageName } from './test_utils.ts';
 
 Deno.test({
-  name: "wasm island tests",
-  ignore: Deno.build.os === "windows",
+  name: 'wasm island tests',
+  ignore: Deno.build.os === 'windows',
   async fn(t) {
     await withPageName(
-      "./tests/fixture/main_wasm.ts",
+      './tests/fixture/main_wasm.ts',
       async (page, address) => {
         async function counterTest(counterId: string, originalValue: number) {
           const pElem = await page.waitForSelector(`#${counterId} > p`);
@@ -21,13 +21,13 @@ Deno.test({
         }
 
         await page.goto(`${address}/islands`, {
-          waitUntil: "networkidle2",
+          waitUntil: 'networkidle2',
         });
 
-        await t.step("Ensure 3 islands on 1 page are revived", async () => {
-          await counterTest("counter1", 3);
-          await counterTest("counter2", 10);
-          await counterTest("kebab-case-file-counter", 5);
+        await t.step('Ensure 3 islands on 1 page are revived', async () => {
+          await counterTest('counter1', 3);
+          await counterTest('counter2', 10);
+          await counterTest('kebab-case-file-counter', 5);
         });
       },
     );

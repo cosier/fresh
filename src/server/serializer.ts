@@ -17,8 +17,8 @@
  *
  * The corresponding deserializer is in `src/runtime/deserializer.ts`.
  */
-import { isValidElement, VNode } from "preact";
-import { KEY } from "../runtime/deserializer.ts";
+import { isValidElement, VNode } from 'preact';
+import { KEY } from '../runtime/deserializer.ts';
 
 interface SerializeResult {
   /** The string serialization. */
@@ -40,16 +40,16 @@ interface Signal {
 function isSignal(x: any): x is Signal {
   return (
     x !== null &&
-    typeof x === "object" &&
-    typeof x.peek === "function" &&
-    "value" in x
+    typeof x === 'object' &&
+    typeof x.peek === 'function' &&
+    'value' in x
   );
 }
 
 // deno-lint-ignore no-explicit-any
 function isVNode(x: any): x is VNode {
-  return x !== null && typeof x === "object" && "type" in x && "ref" in x &&
-    "__k" in x &&
+  return x !== null && typeof x === 'object' && 'type' in x && 'ref' in x &&
+    '__k' in x &&
     isValidElement(x);
 }
 
@@ -102,9 +102,9 @@ export function serialize(data: unknown): SerializeResult {
     // same between the serialized representation, and deserialized objects. For
     // these cases, we have to change the contents of the key stack to match the
     // deserialized object.
-    if (typeof this === "object" && this !== null && KEY in this) {
-      if (this[KEY] === "s" && key === "v") key = "value"; // signals
-      if (this[KEY] === "l" && key === "v") key = null; // literals (magic key object)
+    if (typeof this === 'object' && this !== null && KEY in this) {
+      if (this[KEY] === 's' && key === 'v') key = 'value'; // signals
+      if (this[KEY] === 'l' && key === 'v') key = null; // literals (magic key object)
     }
 
     if (this !== toSerialize) {
@@ -115,7 +115,7 @@ export function serialize(data: unknown): SerializeResult {
       // the parent is pushed before return
     }
 
-    if (typeof value === "object" && value !== null) {
+    if (typeof value === 'object' && value !== null) {
       const path = seen.get(value);
       const currentPath = [...keyStack];
       if (path !== undefined) {
@@ -142,26 +142,26 @@ export function serialize(data: unknown): SerializeResult {
     if (isSignal(value)) {
       requiresDeserializer = true;
       hasSignals = true;
-      const res = { [KEY]: "s", v: value.peek() };
+      const res = { [KEY]: 's', v: value.peek() };
       parentStack.push(res);
       return res;
-    } else if (typeof value === "bigint") {
+    } else if (typeof value === 'bigint') {
       requiresDeserializer = true;
-      const res = { [KEY]: "b", d: value.toString() };
+      const res = { [KEY]: 'b', d: value.toString() };
       parentStack.push(res);
       return res;
     } else if (value instanceof Uint8Array) {
       requiresDeserializer = true;
-      const res = { [KEY]: "u8a", d: b64encode(value) };
+      const res = { [KEY]: 'u8a', d: b64encode(value) };
       parentStack.push(res);
       return res;
-    } else if (typeof value === "object" && value && KEY in value) {
+    } else if (typeof value === 'object' && value && KEY in value) {
       requiresDeserializer = true;
       // deno-lint-ignore no-explicit-any
       const v: any = { ...value };
       const k = v[KEY];
       delete v[KEY];
-      const res = { [KEY]: "l", k, v };
+      const res = { [KEY]: 'l', k, v };
       parentStack.push(res);
       return res;
     } else {
@@ -189,7 +189,7 @@ const base64abc = [
  */
 export function b64encode(buffer: ArrayBuffer): string {
   const uint8 = new Uint8Array(buffer);
-  let result = "",
+  let result = '',
     i;
   const l = uint8.length;
   for (i = 2; i < l; i += 3) {
@@ -202,14 +202,14 @@ export function b64encode(buffer: ArrayBuffer): string {
     // 1 octet yet to write
     result += base64abc[uint8[i - 2] >> 2];
     result += base64abc[(uint8[i - 2] & 0x03) << 4];
-    result += "==";
+    result += '==';
   }
   if (i === l) {
     // 2 octets yet to write
     result += base64abc[uint8[i - 2] >> 2];
     result += base64abc[((uint8[i - 2] & 0x03) << 4) | (uint8[i - 1] >> 4)];
     result += base64abc[(uint8[i - 1] & 0x0f) << 2];
-    result += "=";
+    result += '=';
   }
   return result;
 }

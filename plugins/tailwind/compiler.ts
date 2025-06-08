@@ -1,12 +1,12 @@
-import { ResolvedFreshConfig } from "../../server.ts";
-import tailwindCss, { Config } from "tailwindcss";
-import postcss from "npm:postcss@8.4.35";
-import cssnano from "npm:cssnano@6.0.3";
-import autoprefixer from "npm:autoprefixer@10.4.17";
-import * as path from "https://deno.land/std@0.216.0/path/mod.ts";
-import { TailwindPluginOptions } from "./types.ts";
+import { ResolvedFreshConfig } from '../../server.ts';
+import tailwindCss, { Config } from 'tailwindcss';
+import postcss from 'npm:postcss@8.4.35';
+import cssnano from 'npm:cssnano@6.0.3';
+import autoprefixer from 'npm:autoprefixer@10.4.17';
+import * as path from 'https://deno.land/std@0.216.0/path/mod.ts';
+import { TailwindPluginOptions } from './types.ts';
 
-const CONFIG_EXTENSIONS = ["ts", "js", "mjs"];
+const CONFIG_EXTENSIONS = ['ts', 'js', 'mjs'];
 
 async function findTailwindConfigFile(directory: string): Promise<string> {
   let dir = directory;
@@ -52,10 +52,10 @@ export async function initTailwind(
   }
 
   tailwindConfig.content = tailwindConfig.content.map((pattern) => {
-    if (typeof pattern === "string") {
+    if (typeof pattern === 'string') {
       const relative = path.relative(Deno.cwd(), path.dirname(configPath));
 
-      if (!relative.startsWith("..")) {
+      if (!relative.startsWith('..')) {
         return path.join(relative, pattern);
       }
     }

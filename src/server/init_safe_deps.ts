@@ -6,26 +6,26 @@
 export {
   isIdentifierChar,
   isIdentifierStart,
-} from "https://esm.sh/@babel/helper-validator-identifier@7.22.20";
+} from 'https://esm.sh/@babel/helper-validator-identifier@7.22.20';
 import {
   isIdentifierChar,
   isIdentifierStart,
-} from "https://esm.sh/@babel/helper-validator-identifier@7.22.20";
+} from 'https://esm.sh/@babel/helper-validator-identifier@7.22.20';
 
 export function stringToIdentifier(str: string): string {
-  let ident = "";
+  let ident = '';
   for (let i = 0; i < str.length; i++) {
     const char = str.charCodeAt(i);
     if (i === 0 && !isIdentifierStart(char)) {
-      ident += "_";
+      ident += '_';
       if (isIdentifierChar(char)) {
         ident += str[i];
       }
     } else if (!isIdentifierChar(char)) {
-      if (ident[ident.length - 1] !== "_") {
-        ident += "_";
+      if (ident[ident.length - 1] !== '_') {
+        ident += '_';
       }
-    } else if (ident[ident.length - 1] !== "_" || str[i] !== "_") {
+    } else if (ident[ident.length - 1] !== '_' || str[i] !== '_') {
       ident += str[i];
     }
   }

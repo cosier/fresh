@@ -4,16 +4,16 @@
 /// <reference lib="dom.asynciterable" />
 /// <reference lib="deno.ns" />
 
-import { start } from "$fresh/server.ts";
-import manifest from "./fresh.gen.ts";
+import { start } from '$fresh/server.ts';
+import manifest from './fresh.gen.ts';
 
-const TEST_CONFIG_SERVER = Deno.env.get("TEST_CONFIG_SERVER") === "true";
+const TEST_CONFIG_SERVER = Deno.env.get('TEST_CONFIG_SERVER') === 'true';
 const onListen = (params: { hostname: string; port: number }) => {
-  console.log("it works");
+  console.log('it works');
   console.log(`http://localhost:${params.port}`);
 };
 const onListen2 = (params: { hostname: string; port: number }) => {
-  console.log("it works #2");
+  console.log('it works #2');
   console.log(`http://localhost:${params.port}`);
 };
 

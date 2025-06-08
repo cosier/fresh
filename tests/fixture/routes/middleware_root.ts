@@ -1,4 +1,4 @@
-import { Handlers } from "../../../server.ts";
+import { Handlers } from '../../../server.ts';
 
 interface State {
   root: string;

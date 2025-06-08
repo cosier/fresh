@@ -1,25 +1,25 @@
-import { FreshContext, MiddlewareHandler } from "$fresh/server.ts";
+import { FreshContext, MiddlewareHandler } from '$fresh/server.ts';
 
 // cors middleware
 async function corsHandler(req: Request, ctx: FreshContext) {
-  if (req.method == "OPTIONS") {
+  if (req.method == 'OPTIONS') {
     return new Response(null, {
       status: 204,
     });
   }
-  const origin = req.headers.get("Origin") || "*";
+  const origin = req.headers.get('Origin') || '*';
   const resp = await ctx.next();
   const headers = resp.headers;
 
-  headers.set("Access-Control-Allow-Origin", origin);
-  headers.set("Access-Control-Allow-Credentials", "true");
+  headers.set('Access-Control-Allow-Origin', origin);
+  headers.set('Access-Control-Allow-Credentials', 'true');
   headers.set(
-    "Access-Control-Allow-Headers",
-    "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With",
+    'Access-Control-Allow-Headers',
+    'Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With',
   );
   headers.set(
-    "Access-Control-Allow-Methods",
-    "POST, OPTIONS, GET, PUT, DELETE",
+    'Access-Control-Allow-Methods',
+    'POST, OPTIONS, GET, PUT, DELETE',
   );
 
   return resp;
@@ -30,20 +30,20 @@ async function logHandler(_req: Request, ctx: FreshContext) {
   const since = new Date();
   const resp = await ctx.next();
   const latency = (+new Date()) - (+since);
-  resp.headers.set("latency", `${latency}`);
+  resp.headers.set('latency', `${latency}`);
   return resp;
 }
 
 async function rootHandler(_req: Request, ctx: FreshContext) {
-  ctx.state.root = "root_mw";
+  ctx.state.root = 'root_mw';
   const resp = await ctx.next();
-  resp.headers.set("server", "fresh test server");
+  resp.headers.set('server', 'fresh test server');
   return resp;
 }
 
 async function kindHandler(_req: Request, ctx: FreshContext) {
   const resp = await ctx.next();
-  resp.headers.set("destination", ctx.destination);
+  resp.headers.set('destination', ctx.destination);
   return resp;
 }
 

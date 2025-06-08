@@ -1,4 +1,4 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState } from 'preact/hooks';
 
 export default function IslandWithProps(
   props: { foo: { bar: string } },
@@ -10,7 +10,7 @@ export default function IslandWithProps(
   }, []);
 
   return (
-    <div class="island">
+    <div class='island'>
       <p>
         {showText ? props.foo.bar : "it doesn't work"}
       </p>

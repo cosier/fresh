@@ -1,4 +1,4 @@
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 interface State {
   root: string;
@@ -10,7 +10,7 @@ export async function handler(
   _req: Request,
   ctx: FreshContext<State>,
 ) {
-  ctx.state.layer2 = "layer2_mw";
+  ctx.state.layer2 = 'layer2_mw';
   const resp = await ctx.next();
   return resp;
 }

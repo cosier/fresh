@@ -1,7 +1,7 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
-import { RouteConfig } from "$fresh/server.ts";
-import { Partial } from "$fresh/runtime.ts";
-import CounterA from "../../islands/CounterA.tsx";
+import { defineRoute } from '$fresh/src/server/defines.ts';
+import { RouteConfig } from '$fresh/server.ts';
+import { Partial } from '$fresh/runtime.ts';
+import CounterA from '../../islands/CounterA.tsx';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -10,7 +10,7 @@ export const config: RouteConfig = {
 
 export default defineRoute((req, ctx) => {
   return (
-    <Partial name="slot-1">
+    <Partial name='slot-1'>
       <CounterA />
     </Partial>
   );

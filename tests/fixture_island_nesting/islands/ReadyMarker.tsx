@@ -1,5 +1,5 @@
-import { useSignal } from "@preact/signals";
-import { useEffect } from "preact/hooks";
+import { useSignal } from '@preact/signals';
+import { useEffect } from 'preact/hooks';
 
 export function ReadyMarker() {
   const sig = useSignal(false);
@@ -8,8 +8,8 @@ export function ReadyMarker() {
   }, []);
 
   return (
-    <p class={sig.value ? "mounted" : "pending"}>
-      {sig.value ? "mounted" : "pending"}
+    <p class={sig.value ? 'mounted' : 'pending'}>
+      {sig.value ? 'mounted' : 'pending'}
     </p>
   );
 }

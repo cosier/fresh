@@ -1,8 +1,8 @@
-import IslandFn from "../islands/IslandFn.tsx";
+import IslandFn from '../islands/IslandFn.tsx';
 
 export default function Home() {
   return (
-    <div id="page">
+    <div id='page'>
       <IslandFn />
     </div>
   );

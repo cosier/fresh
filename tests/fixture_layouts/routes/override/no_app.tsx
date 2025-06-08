@@ -1,4 +1,4 @@
-import { RouteConfig } from "$fresh/server.ts";
+import { RouteConfig } from '$fresh/server.ts';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -6,7 +6,7 @@ export const config: RouteConfig = {
 
 export default function OverridePage() {
   return (
-    <p class="no-app">
+    <p class='no-app'>
       no <code>_app.tsx</code> template
     </p>
   );

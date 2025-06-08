@@ -13,15 +13,14 @@ project. The name of this file must be a PascalCase or kebab-case name of the
 island.
 
 ```tsx islands/my-island.tsx
-import { useSignal } from "@preact/signals";
+import { useSignal } from '@preact/signals';
 
 export default function MyIsland() {
   const count = useSignal(0);
 
   return (
     <div>
-      Counter is at {count}.{" "}
-      <button onClick={() => (count.value += 1)}>+</button>
+      Counter is at {count}. <button onClick={() => (count.value += 1)}>+</button>
     </div>
   );
 }
@@ -31,7 +30,7 @@ An island can be used in a page like a regular Preact component. Fresh will take
 care of automatically re-hydrating the island on the client.
 
 ```tsx route/index.tsx
-import MyIsland from "../islands/my-island.tsx";
+import MyIsland from '../islands/my-island.tsx';
 
 export default function Home() {
   return <MyIsland />;
@@ -43,8 +42,8 @@ export default function Home() {
 Islands support passing JSX elements via the `children` property.
 
 ```tsx islands/my-island.tsx
-import { useSignal } from "@preact/signals";
-import { ComponentChildren } from "preact";
+import { useSignal } from '@preact/signals';
+import { ComponentChildren } from 'preact';
 
 interface Props {
   children: ComponentChildren;
@@ -55,8 +54,7 @@ export default function MyIsland({ children }: Props) {
 
   return (
     <div>
-      Counter is at {count}.{" "}
-      <button onClick={() => (count.value += 1)}>+</button>
+      Counter is at {count}. <button onClick={() => (count.value += 1)}>+</button>
       {children}
     </div>
   );
@@ -67,7 +65,7 @@ This allows you to pass static content rendered by the server to an island in
 the browser.
 
 ```tsx routes/index.tsx
-import MyIsland from "../islands/my-island.tsx";
+import MyIsland from '../islands/my-island.tsx';
 
 export default function Home() {
   return (
@@ -84,10 +82,10 @@ are used within islands, interactivity can be added, such as `onClick` handlers
 (using an `onClick` handler on a button outside of an island will not fire).
 
 ```tsx islands/my-island.tsx
-import { useSignal } from "@preact/signals";
-import { ComponentChildren } from "preact";
-import Card from "../components/Card.tsx";
-import Button from "../components/Button.tsx";
+import { useSignal } from '@preact/signals';
+import { ComponentChildren } from 'preact';
+import Card from '../components/Card.tsx';
+import Button from '../components/Button.tsx';
 
 interface Props {
   children: ComponentChildren;
@@ -98,8 +96,7 @@ export default function MyIsland({ children }: Props) {
 
   return (
     <Card>
-      Counter is at {count}.{" "}
-      <Button onClick={() => (count.value += 1)}>+</Button>
+      Counter is at {count}. <Button onClick={() => (count.value += 1)}>+</Button>
       {children}
     </Card>
   );
@@ -150,8 +147,8 @@ like a normal Preact component, but still receive the serialized props if any
 were present.
 
 ```tsx islands/other-island.tsx
-import { useSignal } from "@preact/signals";
-import { ComponentChildren } from "preact";
+import { useSignal } from '@preact/signals';
+import { ComponentChildren } from 'preact';
 
 interface Props {
   children: ComponentChildren;
@@ -169,9 +166,7 @@ export default function MyIsland({ children, foo }: Props) {
     <div>
       <p>String from props: {foo}</p>
       <p>
-        <button onClick={() => (number.value = randomNumber())}>Random</button>
-        {" "}
-        number is: {number}.
+        <button onClick={() => (number.value = randomNumber())}>Random</button> number is: {number}.
       </p>
     </div>
   );
@@ -183,14 +178,14 @@ a way that's most optimal for your use app. We'll keep sending only the
 JavaScript that is needed for the islands to the browser.
 
 ```tsx route/index.tsx
-import MyIsland from "../islands/my-island.tsx";
-import OtherIsland from "../islands/other-island.tsx";
+import MyIsland from '../islands/my-island.tsx';
+import OtherIsland from '../islands/other-island.tsx';
 
 export default function Home() {
   return (
     <div>
       <MyIsland>
-        <OtherIsland foo="this prop will be serialized" />
+        <OtherIsland foo='this prop will be serialized' />
       </MyIsland>
       <p>Some more server rendered text</p>
     </div>
@@ -215,7 +210,7 @@ Use the [`IS_BROWSER`](https://deno.land/x/fresh/runtime.ts?doc=&s=IS_BROWSER)
 flag as a guard to fix the issue:
 
 ```tsx islands/my-island.tsx
-import { IS_BROWSER } from "$fresh/runtime.ts";
+import { IS_BROWSER } from '$fresh/runtime.ts';
 
 export function MyIsland() {
   // Return any prerenderable JSX here which makes sense for your island

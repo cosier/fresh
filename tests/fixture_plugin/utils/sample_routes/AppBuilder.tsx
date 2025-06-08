@@ -1,6 +1,6 @@
-import { defineApp, PageProps } from "$fresh/server.ts";
-import { Head } from "../../../../runtime.ts";
-import { Options } from "../route-plugin.ts";
+import { defineApp, PageProps } from '$fresh/server.ts';
+import { Head } from '../../../../runtime.ts';
+import { Options } from '../route-plugin.ts';
 
 export function AppBuilder(options: Options) {
   return options.async
@@ -10,7 +10,7 @@ export function AppBuilder(options: Options) {
           <Head>
             <title>{options.title}</title>
           </Head>
-          <main class="max-w-screen-md px-4 pt-16 mx-auto">
+          <main class='max-w-screen-md px-4 pt-16 mx-auto'>
             foo
             <ctx.Component />
           </main>
@@ -23,7 +23,7 @@ export function AppBuilder(options: Options) {
           <Head>
             <title>{options.title}</title>
           </Head>
-          <main class="max-w-screen-md px-4 pt-16 mx-auto">
+          <main class='max-w-screen-md px-4 pt-16 mx-auto'>
             <Component />
           </main>
         </>

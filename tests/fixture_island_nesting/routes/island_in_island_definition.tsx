@@ -1,8 +1,8 @@
-import IslandInsideIsland from "../islands/IslandInsideIsland.tsx";
+import IslandInsideIsland from '../islands/IslandInsideIsland.tsx';
 
 export default function Home() {
   return (
-    <div id="page">
+    <div id='page'>
       <IslandInsideIsland>
         <p>it works</p>
       </IslandInsideIsland>

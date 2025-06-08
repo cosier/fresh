@@ -1,4 +1,4 @@
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from '$fresh/server.ts';
 
 type Data = { hello: string };
 type State = { root: string };

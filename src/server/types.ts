@@ -1,7 +1,7 @@
-import { ComponentChildren, ComponentType, VNode } from "preact";
-import * as router from "./router.ts";
-import { InnerRenderFunction, RenderContext } from "./render.ts";
-import { Manifest } from "./mod.ts";
+import { ComponentChildren, ComponentType, VNode } from 'preact';
+import * as router from './router.ts';
+import { InnerRenderFunction, RenderContext } from './render.ts';
+import { Manifest } from './mod.ts';
 
 export interface DenoConfig {
   imports?: Record<string, string>;
@@ -157,7 +157,7 @@ export type PageProps<T = any, S = Record<string, unknown>> = Omit<
     S,
     T
   >,
-  "render" | "next" | "renderNotFound"
+  'render' | 'next' | 'renderNotFound'
 >;
 
 export interface StaticFile {
@@ -216,7 +216,7 @@ export type RouteContext<T = any, S = Record<string, unknown>> = Omit<
     S,
     T
   >,
-  "next" | "render"
+  'next' | 'render'
 >;
 
 export interface RouteConfig {
@@ -342,7 +342,7 @@ export interface LayoutRoute {
   baseRoute: BaseRoute;
   // deno-lint-ignore no-explicit-any
   handler?: Handler<any, any> | Handlers<any, any>;
-  component: LayoutModule["default"];
+  component: LayoutModule['default'];
   appWrapper: boolean;
   inheritLayouts: boolean;
 }
@@ -632,8 +632,7 @@ export type LayoutContext<T = any, S = Record<string, unknown>> = FreshContext<
 /**
  * @deprecated Use {@linkcode FreshContext} interface instead
  */
-export type UnknownHandlerContext<State = Record<string, unknown>> =
-  FreshContext<State>;
+export type UnknownHandlerContext<State = Record<string, unknown>> = FreshContext<State>;
 
 /**
  * @deprecated Use {@linkcode FreshContext} interface instead
@@ -645,8 +644,7 @@ export type ErrorHandlerContext<State = Record<string, unknown>> = FreshContext<
 /**
  * @deprecated Use {@linkcode FreshContext} interface instead
  */
-export type MiddlewareHandlerContext<State = Record<string, unknown>> =
-  FreshContext<State>;
+export type MiddlewareHandlerContext<State = Record<string, unknown>> = FreshContext<State>;
 
 /**
  * @deprecated Use {@linkcode PageProps} instead

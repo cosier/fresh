@@ -1,17 +1,10 @@
-import { RenderState } from "./state.ts";
-import { setRenderState } from "./preact_hooks.ts";
-import { renderToString } from "../deps.ts";
-import {
-  ComponentType,
-  Fragment,
-  h,
-  isValidElement,
-  toChildArray,
-  VNode,
-} from "preact";
-import { HEAD_CONTEXT } from "../../runtime/head.ts";
-import { CSP_CONTEXT } from "../../runtime/csp.ts";
-import { withBase } from "../router.ts";
+import { RenderState } from './state.ts';
+import { setRenderState } from './preact_hooks.ts';
+import { renderToString } from '../deps.ts';
+import { ComponentType, Fragment, h, isValidElement, toChildArray, VNode } from 'preact';
+import { HEAD_CONTEXT } from '../../runtime/head.ts';
+import { CSP_CONTEXT } from '../../runtime/csp.ts';
+import { withBase } from '../router.ts';
 
 export function renderHtml(state: RenderState) {
   setRenderState(state);
@@ -52,7 +45,7 @@ export function renderHtml(state: RenderState) {
 
     for (const [id, children] of state.slots.entries()) {
       const slotHtml = renderToString(h(Fragment, null, children) as VNode);
-      const templateId = id.replace(/:/g, "-");
+      const templateId = id.replace(/:/g, '-');
       html += `<template id="${templateId}">${slotHtml}</template>`;
     }
 
@@ -91,7 +84,7 @@ export function renderOuterDocument(
       const child = userChildren[i];
 
       if (isValidElement(child)) {
-        if (child.type === "title") {
+        if (child.type === 'title') {
           docTitle = child;
         } else if (child.key !== undefined) {
           seen.set(child.key, child);
@@ -107,33 +100,33 @@ export function renderOuterDocument(
   }
 
   const page = h(
-    "html",
+    'html',
     docHtml ?? { lang: opts.lang },
     h(
-      "head",
+      'head',
       docHead,
-      !renderedHtmlTag ? h("meta", { charset: "utf-8" }) : null,
+      !renderedHtmlTag ? h('meta', { charset: 'utf-8' }) : null,
       !renderedHtmlTag
-        ? (h("meta", {
-          name: "viewport",
-          content: "width=device-width, initial-scale=1.0",
+        ? (h('meta', {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1.0',
         }))
         : null,
       docTitle,
       docHeadNodes.map((node) => h(node.type, node.props)),
       opts.preloads.map((src) =>
-        h("link", { rel: "modulepreload", href: withBase(src, state.basePath) })
+        h('link', { rel: 'modulepreload', href: withBase(src, state.basePath) })
       ),
       opts.moduleScripts.map(([src, nonce]) =>
-        h("script", {
+        h('script', {
           src: withBase(src, state.basePath),
           nonce,
-          type: "module",
+          type: 'module',
         })
       ),
       filteredHeadNodes,
     ),
-    h("body", {
+    h('body', {
       ...docBody,
       dangerouslySetInnerHTML: { __html: opts.bodyHtml },
     }),
@@ -141,7 +134,7 @@ export function renderOuterDocument(
 
   try {
     setRenderState(state);
-    return "<!DOCTYPE html>" + renderToString(page);
+    return '<!DOCTYPE html>' + renderToString(page);
   } finally {
     setRenderState(null);
   }

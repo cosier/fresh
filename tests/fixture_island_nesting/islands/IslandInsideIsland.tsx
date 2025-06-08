@@ -1,11 +1,11 @@
-import { ComponentChildren } from "preact";
-import Island from "./Island.tsx";
+import { ComponentChildren } from 'preact';
+import Island from './Island.tsx';
 
 export default function IslandInsideIsland(
   props: { children?: ComponentChildren },
 ) {
   return (
-    <div class="island">
+    <div class='island'>
       <Island>
         {props.children}
       </Island>

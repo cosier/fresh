@@ -8,20 +8,15 @@ import {
   type Options as PreactOptions,
   options as preactOptions,
   type VNode,
-} from "preact";
-import { assetHashingHook } from "../../runtime/utils.ts";
-import { Partial, PartialProps } from "../../runtime/Partial.tsx";
-import { join, renderToString, SEPARATOR } from "../deps.ts";
-import { RenderState } from "./state.ts";
-import { Island } from "../types.ts";
-import {
-  CLIENT_NAV_ATTR,
-  DATA_KEY_ATTR,
-  LOADING_ATTR,
-  PartialMode,
-} from "../../constants.ts";
-import { setActiveUrl } from "../../runtime/active_url.ts";
-import { withBase } from "../router.ts";
+} from 'preact';
+import { assetHashingHook } from '../../runtime/utils.ts';
+import { Partial, PartialProps } from '../../runtime/Partial.tsx';
+import { join, renderToString, SEPARATOR } from '../deps.ts';
+import { RenderState } from './state.ts';
+import { Island } from '../types.ts';
+import { CLIENT_NAV_ATTR, DATA_KEY_ATTR, LOADING_ATTR, PartialMode } from '../../constants.ts';
+import { setActiveUrl } from '../../runtime/active_url.ts';
+import { withBase } from '../router.ts';
 
 // See: https://github.com/preactjs/preact/blob/7748dcb83cedd02e37b3713634e35b97b26028fd/src/internal.d.ts#L3C1-L16
 enum HookType {
@@ -82,8 +77,8 @@ export function setRenderState(state: RenderState | null): void {
 // Check if an older version of `preact-render-to-string` is used
 const supportsUnstableComments = renderToString(h(Fragment, {
   // @ts-ignore unstable features not supported in types
-  UNSTABLE_comment: "foo",
-}) as VNode) !== "";
+  UNSTABLE_comment: 'foo',
+}) as VNode) !== '';
 
 if (!supportsUnstableComments) {
   console.warn(
@@ -107,7 +102,7 @@ function wrapWithMarker(vnode: ComponentChildren, markerText: string) {
       vnode,
       h(Fragment, {
         // @ts-ignore unstable property is not typed
-        UNSTABLE_comment: "/" + markerText,
+        UNSTABLE_comment: '/' + markerText,
       }),
     );
   } else {
@@ -138,7 +133,7 @@ function SlotTracker(
 function excludeChildren(props: Record<string, unknown>) {
   const out: Record<string, unknown> = {};
   for (const k in props) {
-    if (k !== "children") out[k] = props[k];
+    if (k !== 'children') out[k] = props[k];
   }
   return out;
 }
@@ -159,10 +154,10 @@ function hasIslandOwner(current: RenderState, vnode: VNode): boolean {
   return false;
 }
 
-function encodePartialMode(mode: PartialProps["mode"]): PartialMode {
-  if (mode === "replace") return PartialMode.REPLACE;
-  else if (mode === "append") return PartialMode.APPEND;
-  else if (mode === "prepend") return PartialMode.PREPEND;
+function encodePartialMode(mode: PartialProps['mode']): PartialMode {
+  if (mode === 'replace') return PartialMode.REPLACE;
+  else if (mode === 'append') return PartialMode.APPEND;
+  else if (mode === 'prepend') return PartialMode.PREPEND;
   throw new Error(`Unknown partial mode "${mode}"`);
 }
 
@@ -183,19 +178,19 @@ options.vnode = (vnode) => {
   // server when the string was not created through concatenation
   // it is fine. Internally, `preact/debug` only checks for the
   // lowercase variant.
-  if (typeof vnode.type === "string") {
+  if (typeof vnode.type === 'string') {
     const props = vnode.props as Record<string, unknown>;
     for (const key in props) {
       const value = props[key];
-      if (key.startsWith("on") && typeof value === "string") {
+      if (key.startsWith('on') && typeof value === 'string') {
         delete props[key];
-        props["ON" + key.slice(2)] = value;
+        props['ON' + key.slice(2)] = value;
       }
     }
     // Don't do key preservation for nodes in <head>.
     if (
-      vnode.key && vnode.type !== "meta" && vnode.type !== "title" &&
-      vnode.type !== "style" && vnode.type !== "script" && vnode.type !== "link"
+      vnode.key && vnode.type !== 'meta' && vnode.type !== 'title' &&
+      vnode.type !== 'style' && vnode.type !== 'script' && vnode.type !== 'link'
     ) {
       props[DATA_KEY_ATTR] = vnode.key;
     }
@@ -205,30 +200,30 @@ options.vnode = (vnode) => {
       props[LOADING_ATTR] = { value: props[LOADING_ATTR] };
     }
 
-    if (typeof props[CLIENT_NAV_ATTR] === "boolean") {
-      props[CLIENT_NAV_ATTR] = props[CLIENT_NAV_ATTR] ? "true" : "false";
+    if (typeof props[CLIENT_NAV_ATTR] === 'boolean') {
+      props[CLIENT_NAV_ATTR] = props[CLIENT_NAV_ATTR] ? 'true' : 'false';
     }
 
-    if (typeof props.href === "string") {
+    if (typeof props.href === 'string') {
       props.href = withBase(props.href, current?.basePath);
     }
 
-    if (typeof props.src === "string") {
+    if (typeof props.src === 'string') {
       props.src = withBase(props.src, current?.basePath);
     }
 
     srcsetRewrite:
-    if (typeof props.srcset === "string") {
+    if (typeof props.srcset === 'string') {
       // Bail out on complex syntax that's too complicated for now
-      if (props.srcset.includes("(")) break srcsetRewrite;
+      if (props.srcset.includes('(')) break srcsetRewrite;
 
-      const parts = props.srcset.split(",");
+      const parts = props.srcset.split(',');
       const out: string[] = [];
       for (const part of parts) {
         const trimmed = part.trimStart();
-        if (trimmed === "") break srcsetRewrite;
+        if (trimmed === '') break srcsetRewrite;
 
-        let urlEnd = trimmed.indexOf(" ");
+        let urlEnd = trimmed.indexOf(' ');
         if (urlEnd === -1) urlEnd = trimmed.length;
 
         const leadingWhitespace = part.length - trimmed.length;
@@ -236,20 +231,20 @@ options.vnode = (vnode) => {
         const url = trimmed.substring(0, urlEnd);
         const trailing = trimmed.substring(urlEnd);
 
-        if (url.startsWith("/") && current?.basePath) {
-          const joinedPath = join("/", current.basePath, url).replaceAll(
+        if (url.startsWith('/') && current?.basePath) {
+          const joinedPath = join('/', current.basePath, url).replaceAll(
             SEPARATOR,
-            "/",
+            '/',
           );
           out.push(leading + joinedPath + trailing);
         } else {
           out.push(part);
         }
       }
-      props.srcset = out.join(",");
+      props.srcset = out.join(',');
     }
   } else if (
-    current && typeof vnode.type === "function" && vnode.type !== Fragment &&
+    current && typeof vnode.type === 'function' && vnode.type !== Fragment &&
     ownerStack.length > 0
   ) {
     current.owners.set(vnode, ownerStack[ownerStack.length - 1]);
@@ -260,7 +255,7 @@ options.vnode = (vnode) => {
 
 options.__b = (vnode: VNode<Record<string, unknown>>) => {
   // Add CSP nonce to inline script tags
-  if (typeof vnode.type === "string" && vnode.type === "script") {
+  if (typeof vnode.type === 'string' && vnode.type === 'script') {
     if (!vnode.props.nonce) {
       vnode.props.nonce = current!.getNonce();
     }
@@ -282,13 +277,13 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
     // HTML tags with the updated value and merge in the HTML generate by
     // the first render into `<body>` directly.
     if (
-      typeof vnode.type === "string"
+      typeof vnode.type === 'string'
     ) {
-      if (vnode.type === "html") {
+      if (vnode.type === 'html') {
         current.renderedHtmlTag = true;
         current.docHtml = excludeChildren(vnode.props);
         vnode.type = Fragment;
-      } else if (vnode.type === "head") {
+      } else if (vnode.type === 'head') {
         current.docHead = excludeChildren(vnode.props);
         current.headChildren = true;
         vnode.type = Fragment;
@@ -296,12 +291,12 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
           __freshHead: true,
           children: vnode.props.children,
         };
-      } else if (vnode.type === "body") {
+      } else if (vnode.type === 'body') {
         current.docBody = excludeChildren(vnode.props);
         vnode.type = Fragment;
       } else if (current.headChildren) {
-        if (vnode.type === "title") {
-          current.docTitle = h("title", vnode.props);
+        if (vnode.type === 'title') {
+          current.docTitle = h('title', vnode.props);
           vnode.props = { children: null };
         } else {
           current.docHeadNodes.push({
@@ -316,10 +311,10 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
           [LOADING_ATTR]: vnode.props[LOADING_ATTR],
         });
         vnode.props[LOADING_ATTR] = current.islandProps.length - 1;
-      } else if (vnode.type === "a") {
+      } else if (vnode.type === 'a') {
         setActiveUrl(vnode, current.url.pathname);
       }
-    } else if (typeof vnode.type === "function") {
+    } else if (typeof vnode.type === 'function') {
       // Detect island vnodes and wrap them with a marker
       const island = islandByComponent.get(vnode.type);
       patchIsland:
@@ -353,19 +348,19 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
 
           // Only passing children JSX to islands is supported for now
           const id = islandProps.length;
-          if ("children" in props) {
+          if ('children' in props) {
             let children = props.children;
 
             // Guard against passing objects as children to JSX
             if (
-              typeof children === "function" || (
-                children !== null && typeof children === "object" &&
+              typeof children === 'function' || (
+                children !== null && typeof children === 'object' &&
                 !Array.isArray(children) &&
                 !isValidElement(children)
               )
             ) {
               const name = originalType.displayName || originalType.name ||
-                "Anonymous";
+                'Anonymous';
 
               throw new Error(
                 `Invalid JSX child passed to island <${name} />. To resolve this error, pass the data as a standard prop instead.`,
@@ -394,7 +389,7 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
 
           return wrapWithMarker(
             child,
-            `frsh-${island.id}:${islandProps.length - 1}:${vnode.key ?? ""}`,
+            `frsh-${island.id}:${islandProps.length - 1}:${vnode.key ?? ''}`,
           );
         };
         // deno-lint-ignore no-explicit-any
@@ -416,11 +411,11 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
 
         const mode = encodePartialMode(
           // deno-lint-ignore no-explicit-any
-          (vnode.props as any).mode ?? "replace",
+          (vnode.props as any).mode ?? 'replace',
         );
         vnode.props.children = wrapWithMarker(
           vnode.props.children,
-          `frsh-partial:${name}:${mode}:${vnode.key ?? ""}`,
+          `frsh-partial:${name}:${mode}:${vnode.key ?? ''}`,
         );
       } else if (
         vnode.key && (current.islandDepth > 0 || current.partialDepth > 0)
@@ -437,7 +432,7 @@ options.__b = (vnode: VNode<Record<string, unknown>>) => {
 };
 options.__r = (vnode) => {
   if (
-    typeof vnode.type === "function" &&
+    typeof vnode.type === 'function' &&
     vnode.type !== Fragment
   ) {
     ownerStack.push(vnode);
@@ -445,7 +440,7 @@ options.__r = (vnode) => {
   oldRender?.(vnode);
 };
 options.diffed = (vnode: VNode<Record<string, unknown>>) => {
-  if (typeof vnode.type === "function") {
+  if (typeof vnode.type === 'function') {
     if (vnode.type !== Fragment) {
       if (current) {
         if (islandByComponent.has(vnode.type)) {
@@ -476,11 +471,10 @@ options.__h = (component, idx, type) => {
     !current.error
   ) {
     const name = HookType[type];
-    const message =
-      `Hook "${name}" cannot be used outside of an island component.`;
+    const message = `Hook "${name}" cannot be used outside of an island component.`;
     const hint = type === HookType.useState
       ? `\n\nInstead, use the "useSignal" hook to share state across islands.`
-      : "";
+      : '';
 
     // Don't throw here because that messes up internal Preact state
     current.error = new Error(message + hint);

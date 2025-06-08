@@ -1,6 +1,6 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
-import { RouteConfig } from "$fresh/server.ts";
-import { Partial } from "$fresh/runtime.ts";
+import { defineRoute } from '$fresh/src/server/defines.ts';
+import { RouteConfig } from '$fresh/server.ts';
+import { Partial } from '$fresh/runtime.ts';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -9,8 +9,8 @@ export const config: RouteConfig = {
 
 export default defineRoute((req, ctx) => {
   return (
-    <Partial name="unknown-name">
-      <p class="status-append">append content</p>
+    <Partial name='unknown-name'>
+      <p class='status-append'>append content</p>
     </Partial>
   );
 });

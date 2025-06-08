@@ -1,7 +1,7 @@
-import { type ComponentChildren, type VNode } from "preact";
-import { Island } from "../types.ts";
-import { ContentSecurityPolicy } from "../../runtime/csp.ts";
-import { PARTIAL_SEARCH_PARAM } from "../../constants.ts";
+import { type ComponentChildren, type VNode } from 'preact';
+import { Island } from '../types.ts';
+import { ContentSecurityPolicy } from '../../runtime/csp.ts';
+import { PARTIAL_SEARCH_PARAM } from '../../constants.ts';
 
 export interface RenderStateRouteOptions {
   url: URL;
@@ -38,7 +38,7 @@ export class RenderState {
   // Preact state
   ownerStack: VNode[] = [];
   owners = new Map<VNode, VNode>();
-  #nonce = "";
+  #nonce = '';
   error: Error | null = null;
   isPartial: boolean;
   encounteredPartials = new Set<string>();
@@ -68,8 +68,8 @@ export class RenderState {
   }
 
   getNonce(): string {
-    if (this.#nonce === "") {
-      this.#nonce = crypto.randomUUID().replace(/-/g, "");
+    if (this.#nonce === '') {
+      this.#nonce = crypto.randomUUID().replace(/-/g, '');
     }
     return this.#nonce;
   }

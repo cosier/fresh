@@ -1,5 +1,5 @@
-import { PARTIAL_SEARCH_PARAM } from "../constants.ts";
-import { BaseRoute, FreshContext } from "./types.ts";
+import { PARTIAL_SEARCH_PARAM } from '../constants.ts';
+import { BaseRoute, FreshContext } from './types.ts';
 
 export type Handler<T = Record<string, unknown>> = (
   req: Request,
@@ -36,12 +36,12 @@ export interface Routes {
   [key: string]: {
     baseRoute: BaseRoute;
     methods: {
-      [K in KnownMethod | "default"]?: MatchHandler;
+      [K in KnownMethod | 'default']?: MatchHandler;
     };
   };
 }
 
-export type DestinationKind = "internal" | "static" | "route" | "notFound";
+export type DestinationKind = 'internal' | 'static' | 'route' | 'notFound';
 
 export type InternalRoute = {
   baseRoute: BaseRoute;
@@ -64,13 +64,13 @@ export interface RouterOptions {
 export type KnownMethod = typeof knownMethods[number];
 
 export const knownMethods = [
-  "GET",
-  "HEAD",
-  "POST",
-  "PUT",
-  "DELETE",
-  "OPTIONS",
-  "PATCH",
+  'GET',
+  'HEAD',
+  'POST',
+  'PUT',
+  'DELETE',
+  'OPTIONS',
+  'PATCH',
 ] as const;
 
 export function defaultOtherHandler(_req: Request): Response {
@@ -98,7 +98,7 @@ export function defaultUnknownMethodHandler(
   return new Response(null, {
     status: 405,
     headers: {
-      Accept: knownMethods.join(", "),
+      Accept: knownMethods.join(', '),
     },
   });
 }
@@ -111,7 +111,7 @@ function processRoutes(
   destination: DestinationKind,
 ) {
   for (const [path, def] of Object.entries(routes)) {
-    const pattern = destination === "static" || !IS_PATTERN.test(path)
+    const pattern = destination === 'static' || !IS_PATTERN.test(path)
       ? path
       : new URLPattern({ pathname: path });
 
@@ -125,7 +125,7 @@ function processRoutes(
     };
 
     for (const [method, handler] of Object.entries(def.methods)) {
-      if (method === "default") {
+      if (method === 'default') {
         entry.default = handler;
       } else if (knownMethods.includes(method as KnownMethod)) {
         entry.methods[method as KnownMethod] = handler;
@@ -152,9 +152,9 @@ export function getParamsAndRoute(
   url: URL,
 ) => RouteResult {
   const processedRoutes: Array<InternalRoute | null> = [];
-  processRoutes(processedRoutes, internalRoutes, "internal");
-  processRoutes(processedRoutes, staticRoutes, "static");
-  processRoutes(processedRoutes, routes, "route");
+  processRoutes(processedRoutes, internalRoutes, 'internal');
+  processRoutes(processedRoutes, staticRoutes, 'static');
+  processRoutes(processedRoutes, routes, 'route');
 
   const statics = new Map<string, RouteResult>();
 
@@ -175,7 +175,7 @@ export function getParamsAndRoute(
       // Static routes where the full pattern contains no dynamic
       // parts and must be an exact match. We use that for static
       // files.
-      if (typeof route.pattern === "string") {
+      if (typeof route.pattern === 'string') {
         if (route.pattern === pathname) {
           processedRoutes[i] = null;
           const res = { route: route, params: {}, isPartial };
@@ -191,7 +191,7 @@ export function getParamsAndRoute(
       if (res !== null) {
         const params: Record<string, string> = {};
         for (const [key, value] of Object.entries(res.pathname.groups)) {
-          params[key] = value === undefined ? "" : value;
+          params[key] = value === undefined ? '' : value;
         }
 
         return {
@@ -220,8 +220,8 @@ export function router(
   return (req, ctx, route) => {
     if (route) {
       // If not overridden, HEAD requests should be handled as GET requests but without the body.
-      if (req.method === "HEAD" && !route.methods["HEAD"]) {
-        req = new Request(req.url, { method: "GET", headers: req.headers });
+      if (req.method === 'HEAD' && !route.methods['HEAD']) {
+        req = new Request(req.url, { method: 'GET', headers: req.headers });
       }
 
       for (const [method, handler] of Object.entries(route.methods)) {
@@ -252,14 +252,14 @@ export function router(
     }
 
     return {
-      destination: "notFound",
+      destination: 'notFound',
       handler: () => otherHandler!(req, ctx),
     };
   };
 }
 
 export function withBase(src: string, base?: string) {
-  if (base !== undefined && src.startsWith("/") && !src.startsWith(base)) {
+  if (base !== undefined && src.startsWith('/') && !src.startsWith(base)) {
     return base + src;
   }
   return src;

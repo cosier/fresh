@@ -64,25 +64,25 @@ context. It exposes the `createServerClient` method that we can use on the
 server side. Set it up like so:
 
 ```ts lib/supabase.ts
-import { deleteCookie, getCookies, setCookie } from "$std/http/cookie.ts";
-import { assert } from "$std/assert/assert.ts";
-import { type CookieOptions, createServerClient } from "supabase/ssr";
+import { deleteCookie, getCookies, setCookie } from '$std/http/cookie.ts';
+import { assert } from '$std/assert/assert.ts';
+import { type CookieOptions, createServerClient } from 'supabase/ssr';
 
 export function createSupabaseClient(
   req: Request,
   // Keep this optional parameter in mind, we'll get back to it.
   resHeaders = new Headers(),
 ) {
-  const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
-  const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+  const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
+  const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY');
 
   assert(
     SUPABASE_URL && SUPABASE_ANON_KEY,
-    "SUPABASE URL and SUPABASE_ANON_KEY environment variables must be set.",
+    'SUPABASE URL and SUPABASE_ANON_KEY environment variables must be set.',
   );
 
   return createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { flowType: "pkce" },
+    auth: { flowType: 'pkce' },
     cookies: {
       get(name: string) {
         return decodeURIComponent(getCookies(req.headers)[name]);
@@ -114,17 +114,17 @@ In our endpoints, we can now use this client to talk to the Supabase API. Here's
 the `/api/sign-up` handler:
 
 ```ts routes/api/sign-up.ts
-import { FreshContext, Handlers } from "$fresh/server.ts";
-import { createSupabaseClient } from "lib/supabase.ts";
+import { FreshContext, Handlers } from '$fresh/server.ts';
+import { createSupabaseClient } from 'lib/supabase.ts';
 
 export const handler: Handlers = {
   async POST(req: Request, _ctx: FreshContext) {
     const form = await req.formData();
-    const email = form.get("email");
-    const password = form.get("password");
+    const email = form.get('email');
+    const password = form.get('password');
 
     const headers = new Headers();
-    headers.set("location", "/sign-in"); // Redirect to /sign-in on success.
+    headers.set('location', '/sign-in'); // Redirect to /sign-in on success.
 
     const supabase = createSupabaseClient(req);
     const { error } = await supabase.auth.signUp({
@@ -144,10 +144,10 @@ Create a form to call our API endpoint and render it at `/sign-up`:
 ```tsx routes/sign-up.tsx
 export default function SignUpPage() {
   return (
-    <form action="/api/sign-up" method="post">
-      <input autofocus type="email" name="email" />
-      <input type="password" name="password" />
-      <button type="submit">Submit</button>
+    <form action='/api/sign-up' method='post'>
+      <input autofocus type='email' name='email' />
+      <input type='password' name='password' />
+      <button type='submit'>Submit</button>
     </form>
   );
 }
@@ -159,15 +159,15 @@ To complete the sign-up process, we need a `/confirm` route to intercept
 successful email confirmations:
 
 ```ts routes/api/confirm.ts
-import { Handlers } from "$fresh/server.ts";
-import { createSupabaseClient } from "lib/supabase.ts";
+import { Handlers } from '$fresh/server.ts';
+import { createSupabaseClient } from 'lib/supabase.ts';
 
 export const handler: Handlers = {
   async GET(req: Request) {
     const { searchParams } = new URL(req.url);
-    const token_hash = searchParams.get("token_hash");
-    const type = searchParams.get("type") as EmailOtpType | null;
-    const next = searchParams.get("next") ?? "/welcome";
+    const token_hash = searchParams.get('token_hash');
+    const type = searchParams.get('type') as EmailOtpType | null;
+    const next = searchParams.get('next') ?? '/welcome';
 
     const redirectTo = new URL(req.url);
     redirectTo.pathname = next;
@@ -178,7 +178,7 @@ export const handler: Handlers = {
       if (error) throw error; // Have a look at the full app for proper error handling.
     }
 
-    redirectTo.searchParams.delete("next");
+    redirectTo.searchParams.delete('next');
     return Response.redirect(redirectTo);
   },
 };
@@ -193,17 +193,17 @@ like `/password-reset` you would need for a full implementation.
 The `/api/sign-in` route is pretty straight-forward, too:
 
 ```ts routes/api/sign-in.ts
-import { Handlers } from "$fresh/server.ts";
-import { createSupabaseClient } from "lib/supabase.ts";
+import { Handlers } from '$fresh/server.ts';
+import { createSupabaseClient } from 'lib/supabase.ts';
 
 export const handler: Handlers = {
   async POST(req) {
     const form = await req.formData();
-    const email = form.get("email")!;
-    const password = form.get("password")!;
+    const email = form.get('email')!;
+    const password = form.get('password')!;
 
     const headers = new Headers();
-    headers.set("location", "/");
+    headers.set('location', '/');
 
     const supabase = createSupabaseClient(req, headers);
     const { error } = await supabase.auth.signInWithPassword({
@@ -229,20 +229,20 @@ guarding any protected routes. You can read up on middlewares and where to put
 them [in the docs](https://fresh.deno.dev/docs/concepts/middleware).
 
 ```ts routes/_middleware.ts
-import { FreshContext } from "$fresh/server.ts";
-import { createSupabaseClient } from "lib/supabase.ts";
+import { FreshContext } from '$fresh/server.ts';
+import { createSupabaseClient } from 'lib/supabase.ts';
 
 export const handler = [
   async function authMiddleware(req: Request, ctx: FreshContext) {
     const url = new URL(req.url);
     const headers = new Headers();
-    headers.set("location", "/");
+    headers.set('location', '/');
 
     const supabase = createSupabaseClient(req, headers);
     // Note: Always use `getUser` instead of `getSession` as this calls the Supabase API and revalidates the token.
     const { error, data: { user } } = await supabase.auth.getUser();
 
-    const isProtectedRoute = url.pathname.includes("secret");
+    const isProtectedRoute = url.pathname.includes('secret');
 
     // Don't mind 401 as it just means no credentials were provided. E.g. There was no session cookie.
     if (error && error.status !== 401) throw error; // Have a look at the full app for proper error handling.

@@ -2,9 +2,9 @@ import {
   type BuildOptions,
   type OnLoadOptions,
   type Plugin,
-} from "https://deno.land/x/esbuild@v0.20.2/mod.js";
-import { denoPlugins, fromFileUrl, regexpEscape, relative } from "./deps.ts";
-import { Builder, BuildSnapshot } from "./mod.ts";
+} from 'https://deno.land/x/esbuild@v0.20.2/mod.js';
+import { denoPlugins, fromFileUrl, regexpEscape, relative } from './deps.ts';
+import { Builder, BuildSnapshot } from './mod.ts';
 
 export interface EsbuildBuilderOptions {
   /** The build ID. */
@@ -23,17 +23,16 @@ export interface EsbuildBuilderOptions {
   basePath?: string;
 }
 
-let esbuild: typeof import("https://deno.land/x/esbuild@v0.20.2/mod.js");
+let esbuild: typeof import('https://deno.land/x/esbuild@v0.20.2/mod.js');
 
 export async function initializeEsbuild() {
   esbuild =
     // deno-lint-ignore no-deprecated-deno-api
     Deno.run === undefined ||
-      Deno.env.get("FRESH_ESBUILD_LOADER") === "portable"
-      ? await import("https://deno.land/x/esbuild@v0.20.2/wasm.js")
-      : await import("https://deno.land/x/esbuild@v0.20.2/mod.js");
-  const esbuildWasmURL =
-    new URL("./esbuild_v0.20.2.wasm", import.meta.url).href;
+      Deno.env.get('FRESH_ESBUILD_LOADER') === 'portable'
+      ? await import('https://deno.land/x/esbuild@v0.20.2/wasm.js')
+      : await import('https://deno.land/x/esbuild@v0.20.2/mod.js');
+  const esbuildWasmURL = new URL('./esbuild_v0.20.2.wasm', import.meta.url).href;
 
   // deno-lint-ignore no-deprecated-deno-api
   if (Deno.run === undefined) {
@@ -76,27 +75,27 @@ export class EsbuildBuilder implements Builder {
       const bundle = await esbuild.build({
         entryPoints: opts.entrypoints,
 
-        platform: "browser",
+        platform: 'browser',
         target: this.#options.target,
 
-        format: "esm",
+        format: 'esm',
         bundle: true,
         splitting: true,
         treeShaking: true,
-        sourcemap: opts.dev ? "linked" : false,
+        sourcemap: opts.dev ? 'linked' : false,
         ...minifyOptions,
 
-        jsx: opts.jsx === "react"
-          ? "transform"
-          : opts.jsx === "react-native" || opts.jsx === "preserve"
-          ? "preserve"
+        jsx: opts.jsx === 'react'
+          ? 'transform'
+          : opts.jsx === 'react-native' || opts.jsx === 'preserve'
+          ? 'preserve'
           : !opts.jsxImportSource
-          ? "transform"
-          : "automatic",
-        jsxImportSource: opts.jsxImportSource ?? "preact",
+          ? 'transform'
+          : 'automatic',
+        jsxImportSource: opts.jsxImportSource ?? 'preact',
 
         absWorkingDir,
-        outdir: ".",
+        outdir: '.',
         write: false,
         metafile: true,
 
@@ -118,7 +117,7 @@ export class EsbuildBuilder implements Builder {
       }
 
       files.set(
-        "metafile.json",
+        'metafile.json',
         new TextEncoder().encode(JSON.stringify(bundle.metafile)),
       );
 
@@ -127,7 +126,7 @@ export class EsbuildBuilder implements Builder {
 
         for (const [path, entry] of metaOutputs.entries()) {
           const imports = entry.imports
-            .filter(({ kind }) => kind === "import-statement")
+            .filter(({ kind }) => kind === 'import-statement')
             .map(({ path }) => path);
           dependencies.set(path, imports);
         }
@@ -142,23 +141,23 @@ export class EsbuildBuilder implements Builder {
 
 function devClientUrlPlugin(basePath?: string): Plugin {
   return {
-    name: "dev-client-url",
+    name: 'dev-client-url',
     setup(build) {
       build.onLoad(
-        { filter: /client\.ts$/, namespace: "file" },
+        { filter: /client\.ts$/, namespace: 'file' },
         async (args) => {
           // Load the original script
           const contents = await Deno.readTextFile(args.path);
 
           // Replace the URL
           const modifiedContents = contents.replace(
-            "/_frsh/alive",
+            '/_frsh/alive',
             `${basePath}/_frsh/alive`,
           );
 
           return {
             contents: modifiedContents,
-            loader: "ts",
+            loader: 'ts',
           };
         },
       );
@@ -167,13 +166,13 @@ function devClientUrlPlugin(basePath?: string): Plugin {
 }
 
 function buildIdPlugin(buildId: string): Plugin {
-  const file = import.meta.resolve("../runtime/build_id.ts");
+  const file = import.meta.resolve('../runtime/build_id.ts');
   const url = new URL(file);
   let options: OnLoadOptions;
-  if (url.protocol === "file:") {
+  if (url.protocol === 'file:') {
     const path = fromFileUrl(url);
     const filter = new RegExp(`^${regexpEscape(path)}$`);
-    options = { filter, namespace: "file" };
+    options = { filter, namespace: 'file' };
   } else {
     const namespace = url.protocol.slice(0, -1);
     const path = url.href.slice(namespace.length + 1);
@@ -181,7 +180,7 @@ function buildIdPlugin(buildId: string): Plugin {
     options = { filter, namespace };
   }
   return {
-    name: "fresh-build-id",
+    name: 'fresh-build-id',
     setup(build) {
       build.onLoad(
         options,

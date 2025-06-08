@@ -1,8 +1,8 @@
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from '$fresh/server.ts';
 
 export default function SubLayout({ Component }: PageProps) {
   return (
-    <div class="sub-layout">
+    <div class='sub-layout'>
       <Component />
     </div>
   );

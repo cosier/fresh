@@ -13,11 +13,11 @@ you'll end up with a `main.ts` like the following:
 /// <reference lib="dom.asynciterable" />
 /// <reference lib="deno.ns" />
 
-import { start } from "$fresh/server.ts";
-import manifest from "./fresh.gen.ts";
+import { start } from '$fresh/server.ts';
+import manifest from './fresh.gen.ts';
 
-import twindPlugin from "$fresh/plugins/twind.ts";
-import twindConfig from "./twind.config.ts";
+import twindPlugin from '$fresh/plugins/twind.ts';
+import twindConfig from './twind.config.ts';
 
 await start(manifest, { plugins: [twindPlugin(twindConfig)] });
 ```
@@ -33,16 +33,16 @@ something like this:
 /// <reference lib="dom.asynciterable" />
 /// <reference lib="deno.ns" />
 
-import { start } from "$fresh/server.ts";
-import manifest from "./fresh.gen.ts";
+import { start } from '$fresh/server.ts';
+import manifest from './fresh.gen.ts';
 
-import twindPlugin from "$fresh/plugins/twind.ts";
-import twindConfig from "./twind.config.ts";
+import twindPlugin from '$fresh/plugins/twind.ts';
+import twindConfig from './twind.config.ts';
 
 await start(manifest, {
   plugins: [twindPlugin(twindConfig)],
   render: (ctx, render) => {
-    ctx.lang = "de";
+    ctx.lang = 'de';
     render();
   },
 });

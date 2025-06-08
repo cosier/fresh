@@ -20,11 +20,11 @@ configured to use ahead of time builds, then you're good to go.
 1. Create a `<project>/tailwind.config.ts` file in your project folder:
 
 ```ts tailwind.config.ts
-import { type Config } from "tailwindcss";
+import { type Config } from 'tailwindcss';
 
 export default {
   content: [
-    "{routes,islands,components}/**/*.{ts,tsx}",
+    '{routes,islands,components}/**/*.{ts,tsx}',
   ],
 } satisfies Config;
 ```

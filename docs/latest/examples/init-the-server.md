@@ -20,10 +20,10 @@ fortunately, quite easy. Here's how. Modify your `fresh.config.ts` like this:
 So your full `fresh.config.ts` should look like this:
 
 ```ts fresh.config.ts
-import { defineConfig } from "$fresh/server.ts";
-import twindPlugin from "$fresh/plugins/twind.ts";
-import twindConfig from "./twind.config.ts";
-import { Context } from "./routes/_middleware.ts";
+import { defineConfig } from '$fresh/server.ts';
+import twindPlugin from '$fresh/plugins/twind.ts';
+import twindConfig from './twind.config.ts';
+import { Context } from './routes/_middleware.ts';
 
 await Context.init();
 
@@ -35,7 +35,7 @@ export default defineConfig({
 But what's going on in this new `_middleware.ts` we've created?
 
 ```ts routes/_middleware.ts
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export interface State {
   context: Context;
@@ -58,7 +58,7 @@ export class Context {
 
   public static instance() {
     if (this.context) return this.context;
-    else throw new Error("Context is not initialized!");
+    else throw new Error('Context is not initialized!');
   }
 }
 
@@ -67,7 +67,7 @@ export async function handler(
   ctx: FreshContext<State>,
 ) {
   ctx.state.context = Context.instance();
-  if (ctx.destination === "route") {
+  if (ctx.destination === 'route') {
     console.log("i'm logged during a request!");
     console.log(ctx.state.context);
   }

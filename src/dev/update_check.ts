@@ -1,4 +1,4 @@
-import { colors, join, lessThan, semverParse } from "./deps.ts";
+import { colors, join, lessThan, semverParse } from './deps.ts';
 
 export interface CheckFile {
   last_checked: string;
@@ -9,23 +9,23 @@ export interface CheckFile {
 
 function getHomeDir(): string | null {
   switch (Deno.build.os) {
-    case "linux": {
-      const xdg = Deno.env.get("XDG_CACHE_HOME");
+    case 'linux': {
+      const xdg = Deno.env.get('XDG_CACHE_HOME');
       if (xdg) return xdg;
 
-      const home = Deno.env.get("HOME");
+      const home = Deno.env.get('HOME');
       if (home) return `${home}/.cache`;
       break;
     }
 
-    case "darwin": {
-      const home = Deno.env.get("HOME");
+    case 'darwin': {
+      const home = Deno.env.get('HOME');
       if (home) return `${home}/Library/Caches`;
       break;
     }
 
-    case "windows":
-      return Deno.env.get("LOCALAPPDATA") ?? null;
+    case 'windows':
+      return Deno.env.get('LOCALAPPDATA') ?? null;
   }
 
   return null;
@@ -33,22 +33,22 @@ function getHomeDir(): string | null {
 
 function getFreshCacheDir(): string | null {
   const home = getHomeDir();
-  if (home) return join(home, "fresh");
+  if (home) return join(home, 'fresh');
   return null;
 }
 
 async function fetchLatestVersion() {
-  const res = await fetch("https://dl.deno.land/fresh/release-latest.txt");
+  const res = await fetch('https://dl.deno.land/fresh/release-latest.txt');
   if (res.ok) {
-    return (await res.text()).trim().replace(/^v/, "");
+    return (await res.text()).trim().replace(/^v/, '');
   }
 
   throw new Error(`Could not fetch latest version.`);
 }
 
 async function readCurrentVersion() {
-  const versions = (await import("../../versions.json", {
-    with: { type: "json" },
+  const versions = (await import('../../versions.json', {
+    with: { type: 'json' },
   })).default as string[];
   return versions[0];
 }
@@ -61,16 +61,16 @@ export async function updateCheck(
 ) {
   // Skip update checks on CI or Deno Deploy
   if (
-    Deno.env.get("CI") === "true" ||
-    Deno.env.get("FRESH_NO_UPDATE_CHECK") === "true" ||
-    Deno.env.get("DENO_DEPLOYMENT_ID")
+    Deno.env.get('CI') === 'true' ||
+    Deno.env.get('FRESH_NO_UPDATE_CHECK') === 'true' ||
+    Deno.env.get('DENO_DEPLOYMENT_ID')
   ) {
     return;
   }
 
   const home = getCacheDir();
   if (!home) return;
-  const filePath = join(home, "latest.json");
+  const filePath = join(home, 'latest.json');
   try {
     await Deno.mkdir(home, { recursive: true });
   } catch (err) {

@@ -1,4 +1,4 @@
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export default function Page() {
   return <div>This is HTML</div>;
@@ -6,13 +6,13 @@ export default function Page() {
 
 export const handler = {
   GET(req: Request, { render }: FreshContext) {
-    if (req.headers.get("accept")?.includes("text/html")) {
+    if (req.headers.get('accept')?.includes('text/html')) {
       return render();
     } else {
-      return new Response("This is plain text");
+      return new Response('This is plain text');
     }
   },
   POST() {
-    return new Response("POST response");
+    return new Response('POST response');
   },
 };

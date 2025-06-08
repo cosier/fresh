@@ -1,4 +1,4 @@
-import { ComponentType, h } from "preact";
+import { ComponentType, h } from 'preact';
 import {
   AppModule,
   ErrorPage,
@@ -17,9 +17,9 @@ import {
   StaticFile,
   UnknownPage,
   UnknownPageModule,
-} from "./types.ts";
-import * as router from "./router.ts";
-import DefaultErrorHandler from "./default_error_page.tsx";
+} from './types.ts';
+import * as router from './router.ts';
+import DefaultErrorHandler from './default_error_page.tsx';
 import {
   basename,
   contentType,
@@ -29,22 +29,22 @@ import {
   SEPARATOR,
   toFileUrl,
   walk,
-} from "./deps.ts";
-import { BUILD_ID } from "./build_id.ts";
-import { toBaseRoute } from "./compose.ts";
-import { stringToIdentifier } from "./init_safe_deps.ts";
+} from './deps.ts';
+import { BUILD_ID } from './build_id.ts';
+import { toBaseRoute } from './compose.ts';
+import { stringToIdentifier } from './init_safe_deps.ts';
 
-export const ROOT_BASE_ROUTE = toBaseRoute("/");
+export const ROOT_BASE_ROUTE = toBaseRoute('/');
 
 const DEFAULT_APP: AppModule = {
   default: ({ Component }: { Component: ComponentType }) => h(Component, {}),
 };
 
 const DEFAULT_NOT_FOUND: UnknownPage = {
-  baseRoute: toBaseRoute("/"),
-  pattern: "",
-  url: "",
-  name: "_404",
+  baseRoute: toBaseRoute('/'),
+  pattern: '',
+  url: '',
+  name: '_404',
   handler: (req) => router.defaultOtherHandler(req),
   csp: false,
   appWrapper: true,
@@ -52,10 +52,10 @@ const DEFAULT_NOT_FOUND: UnknownPage = {
 };
 
 const DEFAULT_ERROR: ErrorPage = {
-  baseRoute: toBaseRoute("/"),
-  pattern: "",
-  url: "",
-  name: "_500",
+  baseRoute: toBaseRoute('/'),
+  pattern: '',
+  url: '',
+  name: '_500',
   component: DefaultErrorHandler,
   handler: (_req, ctx) => ctx.render(),
   csp: false,
@@ -83,7 +83,7 @@ export async function extractRoutes(
   const { config, manifest } = state;
 
   // Get the manifest' base URL.
-  const baseUrl = new URL("./", manifest.baseUrl).href;
+  const baseUrl = new URL('./', manifest.baseUrl).href;
 
   const routes: Route[] = [];
   const islands: Island[] = [];
@@ -105,24 +105,24 @@ export async function extractRoutes(
     const [self, module] of allRoutes
   ) {
     const url = new URL(self, baseUrl).href;
-    if (!url.startsWith(baseUrl + "routes")) {
-      throw new TypeError("Page is not a child of the basepath.");
+    if (!url.startsWith(baseUrl + 'routes')) {
+      throw new TypeError('Page is not a child of the basepath.');
     }
-    const path = url.substring(baseUrl.length + "routes".length);
+    const path = url.substring(baseUrl.length + 'routes'.length);
     let baseRoute = path.substring(1, path.length - extname(path).length);
     baseRoute = join(state.config.basePath.slice(1), baseRoute).replaceAll(
       SEPARATOR,
-      "/",
+      '/',
     );
-    const name = baseRoute.replace(/\//g, "-");
-    const isLayout = path.endsWith("/_layout.tsx") ||
-      path.endsWith("/_layout.ts") || path.endsWith("/_layout.jsx") ||
-      path.endsWith("/_layout.js");
-    const isMiddleware = path.endsWith("/_middleware.tsx") ||
-      path.endsWith("/_middleware.ts") || path.endsWith("/_middleware.jsx") ||
-      path.endsWith("/_middleware.js");
+    const name = baseRoute.replace(/\//g, '-');
+    const isLayout = path.endsWith('/_layout.tsx') ||
+      path.endsWith('/_layout.ts') || path.endsWith('/_layout.jsx') ||
+      path.endsWith('/_layout.js');
+    const isMiddleware = path.endsWith('/_middleware.tsx') ||
+      path.endsWith('/_middleware.ts') || path.endsWith('/_middleware.jsx') ||
+      path.endsWith('/_middleware.js');
     if (
-      !path.startsWith("/_") && !isLayout && !isMiddleware
+      !path.startsWith('/_') && !isLayout && !isMiddleware
     ) {
       const { default: component, config } = module as RouteModule;
       let pattern = pathToPattern(baseRoute);
@@ -130,19 +130,19 @@ export async function extractRoutes(
         pattern = String(config.routeOverride);
       }
       let { handler } = module as RouteModule;
-      if (!handler && "handlers" in module) {
+      if (!handler && 'handlers' in module) {
         throw new Error(
           `Found named export "handlers" in ${self} instead of "handler". Did you mean "handler"?`,
         );
       }
       handler ??= {};
       if (
-        component && typeof handler === "object" && handler.GET === undefined
+        component && typeof handler === 'object' && handler.GET === undefined
       ) {
         handler.GET = (_req, { render }) => render();
       }
       if (
-        typeof handler === "object" && handler.GET !== undefined &&
+        typeof handler === 'object' && handler.GET !== undefined &&
         handler.HEAD === undefined
       ) {
         const GET = handler.GET;
@@ -174,8 +174,8 @@ export async function extractRoutes(
         module: module as MiddlewareModule,
       });
     } else if (
-      path === "/_app.tsx" || path === "/_app.ts" ||
-      path === "/_app.jsx" || path === "/_app.js"
+      path === '/_app.tsx' || path === '/_app.ts' ||
+      path === '/_app.jsx' || path === '/_app.js'
     ) {
       app = module as AppModule;
     } else if (isLayout) {
@@ -189,8 +189,8 @@ export async function extractRoutes(
         inheritLayouts: !config?.skipInheritedLayouts,
       });
     } else if (
-      path === "/_404.tsx" || path === "/_404.ts" ||
-      path === "/_404.jsx" || path === "/_404.js"
+      path === '/_404.tsx' || path === '/_404.ts' ||
+      path === '/_404.jsx' || path === '/_404.js'
     ) {
       const { default: component, config } = module as UnknownPageModule;
       let { handler } = module as UnknownPageModule;
@@ -210,18 +210,17 @@ export async function extractRoutes(
         inheritLayouts: !config?.skipInheritedLayouts,
       };
     } else if (
-      path === "/_500.tsx" || path === "/_500.ts" ||
-      path === "/_500.jsx" || path === "/_500.js"
+      path === '/_500.tsx' || path === '/_500.ts' ||
+      path === '/_500.jsx' || path === '/_500.js'
     ) {
-      const { default: component, config: routeConfig } =
-        module as ErrorPageModule;
+      const { default: component, config: routeConfig } = module as ErrorPageModule;
       let { handler } = module as ErrorPageModule;
       if (component && handler === undefined) {
         handler = (_req, { render }) => render();
       }
 
       error = {
-        baseRoute: toBaseRoute("/"),
+        baseRoute: toBaseRoute('/'),
         pattern: pathToPattern(baseRoute),
         url,
         name,
@@ -259,11 +258,11 @@ export async function extractRoutes(
   for (const [self, module] of Object.entries(manifest.islands)) {
     const url = new URL(self, baseUrl).href;
     if (!url.startsWith(baseUrl)) {
-      throw new TypeError("Island is not a child of the basepath.");
+      throw new TypeError('Island is not a child of the basepath.');
     }
     let path = url.substring(baseUrl.length);
-    if (path.startsWith("islands")) {
-      path = path.slice("islands".length + 1);
+    if (path.startsWith('islands')) {
+      path = path.slice('islands'.length + 1);
     }
     const baseRoute = path.substring(0, path.length - extname(path).length);
 
@@ -280,7 +279,7 @@ export async function extractRoutes(
         processedIsland.module,
       )
     ) {
-      if (typeof exportedFunction !== "function") continue;
+      if (typeof exportedFunction !== 'function') continue;
       const name = processedIsland.name.toLowerCase();
       const id = `${name}_${exportName.toLowerCase()}`;
       islands.push({
@@ -300,7 +299,7 @@ export async function extractRoutes(
 
     // Only fall through to files in /_fresh/static when not in dev
     if (state.loadSnapshot) {
-      const outDirStatic = join(config.build.outDir, "static");
+      const outDirStatic = join(config.build.outDir, 'static');
       staticDirs.push(outDirStatic);
     }
 
@@ -317,14 +316,14 @@ export async function extractRoutes(
         const path = localUrl.href.substring(staticDirUrl.href.length);
         const stat = await Deno.stat(localUrl);
         const type = contentType(extname(path)) ??
-          "application/octet-stream";
+          'application/octet-stream';
         const etag = await crypto.subtle.digest(
-          "SHA-1",
+          'SHA-1',
           encoder.encode(BUILD_ID + path),
         ).then((hash) =>
           Array.from(new Uint8Array(hash))
-            .map((byte) => byte.toString(16).padStart(2, "0"))
-            .join("")
+            .map((byte) => byte.toString(16).padStart(2, '0'))
+            .join('')
         );
         const staticFile: StaticFile = {
           localUrl,
@@ -374,15 +373,15 @@ export function sortRoutePaths(a: string, b: string) {
   for (let i = 0; i < maxLen; i++) {
     const charA = a.charAt(i);
     const charB = b.charAt(i);
-    const nextA = i + 1 < aLen ? a.charAt(i + 1) : "";
-    const nextB = i + 1 < bLen ? b.charAt(i + 1) : "";
+    const nextA = i + 1 < aLen ? a.charAt(i + 1) : '';
+    const nextB = i + 1 < bLen ? b.charAt(i + 1) : '';
 
-    if (charA === "/" || charB === "/") {
+    if (charA === '/' || charB === '/') {
       segmentIdx = i;
       // If the other path doesn't close the segment
       // then we don't need to continue
-      if (charA !== "/") return -1;
-      if (charB !== "/") return 1;
+      if (charA !== '/') return -1;
+      if (charB !== '/') return 1;
       continue;
     }
 
@@ -403,11 +402,11 @@ export function sortRoutePaths(a: string, b: string) {
  * and `[` or `[...` last respectively.
  */
 function getRoutePathScore(char: string, nextChar: string): number {
-  if (char === "_") {
-    if (nextChar === "m") return 4;
+  if (char === '_') {
+    if (nextChar === 'm') return 4;
     return 3;
-  } else if (char === "[") {
-    if (nextChar === ".") {
+  } else if (char === '[') {
+    if (nextChar === '.') {
       return 0;
     }
     return 1;
@@ -418,21 +417,21 @@ function getRoutePathScore(char: string, nextChar: string): number {
 /**
  * Transform a filesystem URL path to a `path-to-regex` style matcher. */
 export function pathToPattern(path: string): string {
-  const parts = path.split("/");
-  if (parts[parts.length - 1] === "index") {
+  const parts = path.split('/');
+  if (parts[parts.length - 1] === 'index') {
     if (parts.length === 1) {
-      return "/";
+      return '/';
     }
     parts.pop();
   }
 
-  let route = "";
+  let route = '';
 
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i];
 
     // Case: /[...foo].tsx
-    if (part.startsWith("[...") && part.endsWith("]")) {
+    if (part.startsWith('[...') && part.endsWith(']')) {
       route += `/:${part.slice(4, part.length - 1)}*`;
       continue;
     }
@@ -442,13 +441,13 @@ export function pathToPattern(path: string): string {
     // Case: /foo/(bar) -> /foo
     // Case: /foo/(bar)/bob -> /foo/bob
     // Case: /(foo)/bar -> /bar
-    if (part.startsWith("(") && part.endsWith(")")) {
+    if (part.startsWith('(') && part.endsWith(')')) {
       continue;
     }
 
     // Disallow neighbouring params like `/[id][bar].tsx` because
     // it's ambiguous where the `id` param ends and `bar` begins.
-    if (part.includes("][")) {
+    if (part.includes('][')) {
       throw new SyntaxError(
         `Invalid route pattern: "${path}". A parameter cannot be followed by another parameter without any characters in between.`,
       );
@@ -460,36 +459,36 @@ export function pathToPattern(path: string): string {
     // Case: /[id]-asdf.tsx
     // Case: /[id]-asdf[bar].tsx
     // Case: /asdf[bar].tsx
-    let pattern = "";
+    let pattern = '';
     let groupOpen = 0;
     let optional = false;
     for (let j = 0; j < part.length; j++) {
       const char = part[j];
-      if (char === "[") {
-        if (part[j + 1] === "[") {
+      if (char === '[') {
+        if (part[j + 1] === '[') {
           // Disallow optional dynamic params like `foo-[[bar]]`
-          if (part[j - 1] !== "/" && !!part[j - 1]) {
+          if (part[j - 1] !== '/' && !!part[j - 1]) {
             throw new SyntaxError(
               `Invalid route pattern: "${path}". An optional parameter needs to be a full segment.`,
             );
           }
           groupOpen++;
           optional = true;
-          pattern += "{/";
+          pattern += '{/';
           j++;
         }
-        pattern += ":";
+        pattern += ':';
         groupOpen++;
-      } else if (char === "]") {
-        if (part[j + 1] === "]") {
+      } else if (char === ']') {
+        if (part[j + 1] === ']') {
           // Disallow optional dynamic params like `[[foo]]-bar`
-          if (part[j + 2] !== "/" && !!part[j + 2]) {
+          if (part[j + 2] !== '/' && !!part[j + 2]) {
             throw new SyntaxError(
               `Invalid route pattern: "${path}". An optional parameter needs to be a full segment.`,
             );
           }
           groupOpen--;
-          pattern += "}?";
+          pattern += '}?';
           j++;
         }
         if (--groupOpen < 0) {
@@ -500,12 +499,12 @@ export function pathToPattern(path: string): string {
       }
     }
 
-    route += (optional ? "" : "/") + pattern;
+    route += (optional ? '' : '/') + pattern;
   }
 
   // Case: /(group)/index.tsx
-  if (route === "") {
-    route = "/";
+  if (route === '') {
+    route = '/';
   }
 
   return route;
@@ -514,7 +513,7 @@ export function pathToPattern(path: string): string {
 function toPascalCase(text: string): string {
   return text.replace(
     /(^\w|-\w)/g,
-    (substring) => substring.replace(/-/, "").toUpperCase(),
+    (substring) => substring.replace(/-/, '').toUpperCase(),
   );
 }
 
@@ -524,8 +523,8 @@ function sanitizeIslandName(name: string): string {
 }
 
 function formatMiddlewarePath(path: string): string {
-  const prefix = !path.startsWith("/") ? "/" : "";
-  const suffix = !path.endsWith("/") ? "/" : "";
+  const prefix = !path.startsWith('/') ? '/' : '';
+  const suffix = !path.endsWith('/') ? '/' : '';
   return prefix + path + suffix;
 }
 
@@ -550,7 +549,7 @@ function getMiddlewareRoutesFromPlugins(
 }
 
 function formatRoutePath(path: string) {
-  return path.startsWith("/") ? path : "/" + path;
+  return path.startsWith('/') ? path : '/' + path;
 }
 
 function getRoutesFromPlugins(plugins: Plugin[]): [string, RouteModule][] {

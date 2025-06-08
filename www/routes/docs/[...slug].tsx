@@ -1,20 +1,20 @@
-import { Handlers, PageProps } from "$fresh/server.ts";
-import { asset, Head, Partial } from "$fresh/runtime.ts";
-import { SidebarCategory } from "../../components/DocsSidebar.tsx";
-import Footer from "../../components/Footer.tsx";
-import Header from "../../components/Header.tsx";
+import { Handlers, PageProps } from '$fresh/server.ts';
+import { asset, Head, Partial } from '$fresh/runtime.ts';
+import { SidebarCategory } from '../../components/DocsSidebar.tsx';
+import Footer from '../../components/Footer.tsx';
+import Header from '../../components/Header.tsx';
 import {
   CATEGORIES,
   getFirstPageUrl,
   LATEST_VERSION,
   TABLE_OF_CONTENTS,
   TableOfContentsEntry,
-} from "../../data/docs.ts";
-import { frontMatter, renderMarkdown } from "../../utils/markdown.ts";
-import toc from "../../../docs/toc.ts";
-import { TableOfContents } from "../../islands/TableOfContents.tsx";
-import SearchButton from "$fresh/www/islands/SearchButton.tsx";
-import VersionSelect from "$fresh/www/islands/VersionSelect.tsx";
+} from '../../data/docs.ts';
+import { frontMatter, renderMarkdown } from '../../utils/markdown.ts';
+import toc from '../../../docs/toc.ts';
+import { TableOfContents } from '../../islands/TableOfContents.tsx';
+import SearchButton from '$fresh/www/islands/SearchButton.tsx';
+import VersionSelect from '$fresh/www/islands/VersionSelect.tsx';
 
 interface Data {
   page: Page;
@@ -41,7 +41,7 @@ interface Page extends TableOfContentsEntry {
   nextNav?: NavEntry;
 }
 
-const pattern = new URLPattern({ pathname: "/:version/:page*" });
+const pattern = new URLPattern({ pathname: '/:version/:page*' });
 
 export const handler: Handlers<Data> = {
   async GET(_req, ctx) {
@@ -50,25 +50,25 @@ export const handler: Handlers<Data> = {
     // Check if the slug is the index page of a version tag
     if (TABLE_OF_CONTENTS[slug]) {
       const href = getFirstPageUrl(slug);
-      return new Response("", {
+      return new Response('', {
         status: 307,
         headers: { location: href },
       });
     }
 
-    const match = pattern.exec("https://localhost/" + slug);
+    const match = pattern.exec('https://localhost/' + slug);
     if (!match) {
       return ctx.renderNotFound();
     }
 
-    let { version, page = "" } = match.pathname.groups;
+    let { version, page = '' } = match.pathname.groups;
     if (!version) {
       return ctx.renderNotFound();
     }
 
     // Latest version doesn't show up in the url
     if (!TABLE_OF_CONTENTS[version]) {
-      page = version + (page ? "/" + page : "");
+      page = version + (page ? '/' + page : '');
       version = LATEST_VERSION;
     }
 
@@ -107,13 +107,13 @@ export const handler: Handlers<Data> = {
 
     if (prevEntry) {
       let category = prevEntry.category;
-      category = category ? currentToc[category].title : "";
+      category = category ? currentToc[category].title : '';
       prevNav = { title: prevEntry.title, category, href: prevEntry.href };
     }
 
     if (nextEntry) {
       let category = nextEntry.category;
-      category = category ? currentToc[category].title : "";
+      category = category ? currentToc[category].title : '';
       nextNav = { title: nextEntry.title, category, href: nextEntry.href };
     }
 
@@ -138,9 +138,9 @@ export const handler: Handlers<Data> = {
 
 export default function DocsPage(props: PageProps<Data>) {
   const { page } = props.data;
-  const ogImageUrl = new URL(asset("/og-image.webp"), props.url).href;
-  const title = `${page?.title ?? "Not Found"} | Fresh docs`;
-  let description = "Fresh Document";
+  const ogImageUrl = new URL(asset('/og-image.webp'), props.url).href;
+  const title = `${page?.title ?? 'Not Found'} | Fresh docs`;
+  let description = 'Fresh Document';
 
   if (page.data.description) {
     description = String(page.data.description);
@@ -152,52 +152,52 @@ export default function DocsPage(props: PageProps<Data>) {
     <>
       <Head>
         <title>{title}</title>
-        <link rel="stylesheet" href={asset("/markdown.css")} />
-        <meta name="description" content={description} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={props.url.href} />
-        <meta property="og:image" content={ogImageUrl} />
-        <meta name="view-transition" content="same-origin" />
+        <link rel='stylesheet' href={asset('/markdown.css')} />
+        <meta name='description' content={description} />
+        <meta property='og:title' content={title} />
+        <meta property='og:description' content={description} />
+        <meta property='og:type' content='website' />
+        <meta property='og:url' content={props.url.href} />
+        <meta property='og:image' content={ogImageUrl} />
+        <meta name='view-transition' content='same-origin' />
       </Head>
-      <div class="flex flex-col min-h-screen mx-auto max-w-screen-2xl">
-        <Header title="docs" active="/docs" />
+      <div class='flex flex-col min-h-screen mx-auto max-w-screen-2xl'>
+        <Header title='docs' active='/docs' />
         <div f-client-nav={true}>
           <MobileSidebar page={page} />
-          <div class="flex mx-auto max-w-screen-2xl px-0 md:px-4 md:py-0 justify-start bg-gray-100">
+          <div class='flex mx-auto max-w-screen-2xl px-0 md:px-4 md:py-0 justify-start bg-gray-100'>
             <label
-              for="docs_sidebar"
-              class="px-4 py-3 lg:hidden flex items-center hover:bg-gray-100 rounded gap-2 cursor-pointer"
+              for='docs_sidebar'
+              class='px-4 py-3 lg:hidden flex items-center hover:bg-gray-100 rounded gap-2 cursor-pointer'
             >
               <svg
-                class="h-6 w-6"
-                stroke="currentColor"
-                fill="none"
-                viewBox="0 0 24 24"
+                class='h-6 w-6'
+                stroke='currentColor'
+                fill='none'
+                viewBox='0 0 24 24'
               >
                 <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16M4 18h7"
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='2'
+                  d='M4 6h16M4 12h16M4 18h7'
                 >
                 </path>
               </svg>
               <div>Table of Contents</div>
             </label>
           </div>
-          <nav class="flex-shrink-0 hidden lg:block lg:px-4 bg-white">
-            <div class="fixed top-24 w-[17rem] flex overflow-hidden">
-              <div class="flex-1 h-[calc(100vh_-_6rem)] overflow-y-auto pb-8">
-                <SearchButton class="mr-4 sm:mr-0" />
-                <div class="mb-4">
+          <nav class='flex-shrink-0 hidden lg:block lg:px-4 bg-white'>
+            <div class='fixed top-24 w-[17rem] flex overflow-hidden'>
+              <div class='flex-1 h-[calc(100vh_-_6rem)] overflow-y-auto pb-8'>
+                <SearchButton class='mr-4 sm:mr-0' />
+                <div class='mb-4'>
                   <VersionSelect
                     selectedVersion={page.version}
                     versions={page.versionLinks}
                   />
                 </div>
-                <ul class="list-inside font-semibold nested ml-2.5">
+                <ul class='list-inside font-semibold nested ml-2.5'>
                   {CATEGORIES[page.version].map((category) => (
                     <SidebarCategory key={category.href} category={category} />
                   ))}
@@ -205,22 +205,22 @@ export default function DocsPage(props: PageProps<Data>) {
               </div>
             </div>
           </nav>
-          <Partial name="docs-main">
-            <div class="w-full min-w-0">
-              <main class="lg:ml-[18rem] mt-4 min-w-0 mx-auto">
-                <div class="flex gap-6 md:gap-8 xl:gap-[8%] flex-col xl:flex-row md:mx-8 lg:mx-16 2xl:mx-0 lg:justify-end">
+          <Partial name='docs-main'>
+            <div class='w-full min-w-0'>
+              <main class='lg:ml-[18rem] mt-4 min-w-0 mx-auto'>
+                <div class='flex gap-6 md:gap-8 xl:gap-[8%] flex-col xl:flex-row md:mx-8 lg:mx-16 2xl:mx-0 lg:justify-end'>
                   <TableOfContents headings={headings} />
 
-                  <div class="lg:order-1 min-w-0 max-w-3xl w-full">
-                    <h1 class="text-4xl text-gray-900 tracking-tight font-bold md:mt-0 px-4 md:px-0 mb-4">
+                  <div class='lg:order-1 min-w-0 max-w-3xl w-full'>
+                    <h1 class='text-4xl text-gray-900 tracking-tight font-bold md:mt-0 px-4 md:px-0 mb-4'>
                       {page.title}
                     </h1>
                     <div
-                      class="markdown-body mb-8"
+                      class='markdown-body mb-8'
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 
-                    <div class="mb-8">
+                    <div class='mb-8'>
                       <ForwardBackButtons
                         slug={page.slug}
                         version={page.version}
@@ -229,22 +229,22 @@ export default function DocsPage(props: PageProps<Data>) {
                       />
                     </div>
                     <hr />
-                    <div class="px-4 md:px-0 flex justify-between my-6">
+                    <div class='px-4 md:px-0 flex justify-between my-6'>
                       <a
                         href={`https://github.com/denoland/fresh/edit/main/${page.file}`}
-                        class="text-green-600 underline flex items-center"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        class='text-green-600 underline flex items-center'
+                        target='_blank'
+                        rel='noopener noreferrer'
                       >
-                        <svg class="w-4 h-4 inline-block mr-1">
-                          <use href="/icons.svg#external" />
+                        <svg class='w-4 h-4 inline-block mr-1'>
+                          <use href='/icons.svg#external' />
                         </svg>
                         Edit this page on GitHub
                       </a>
                     </div>
                   </div>
                 </div>
-                <div class="xl:ml-[3.75rem]">
+                <div class='xl:ml-[3.75rem]'>
                   <Footer />
                 </div>
               </main>
@@ -258,29 +258,29 @@ export default function DocsPage(props: PageProps<Data>) {
 
 function MobileSidebar({ page }: { page: Page }) {
   return (
-    <div class="lg:hidden">
+    <div class='lg:hidden'>
       <input
-        type="checkbox"
-        class="hidden toggle"
-        id="docs_sidebar"
-        autocomplete="off"
+        type='checkbox'
+        class='hidden toggle'
+        id='docs_sidebar'
+        autocomplete='off'
       />
-      <div class="fixed inset-0 flex z-50 hidden toggled">
+      <div class='fixed inset-0 flex z-50 hidden toggled'>
         <label
-          class="absolute inset-0 bg-gray-600 opacity-75"
-          for="docs_sidebar"
+          class='absolute inset-0 bg-gray-600 opacity-75'
+          for='docs_sidebar'
         />
-        <div class="relative flex-1 flex flex-col w-[18rem] h-full bg-white border-r-2 border-gray-100">
-          <nav class="pt-0 pb-16 overflow-x-auto">
-            <div class="flex-1 h-screen overflow-y-auto pt-4 px-4">
-              <SearchButton class="mr-4 sm:mr-0" />
-              <div class="mb-4">
+        <div class='relative flex-1 flex flex-col w-[18rem] h-full bg-white border-r-2 border-gray-100'>
+          <nav class='pt-0 pb-16 overflow-x-auto'>
+            <div class='flex-1 h-screen overflow-y-auto pt-4 px-4'>
+              <SearchButton class='mr-4 sm:mr-0' />
+              <div class='mb-4'>
                 <VersionSelect
                   selectedVersion={page.version}
                   versions={page.versionLinks}
                 />
               </div>
-              <ul class="list-inside font-semibold nested ml-2.5">
+              <ul class='list-inside font-semibold nested ml-2.5'>
                 {CATEGORIES[page.version].map((category) => (
                   <SidebarCategory key={category.href} category={category} />
                 ))}
@@ -302,37 +302,37 @@ function ForwardBackButtons(props: {
   const { prev, next } = props;
 
   return (
-    <div class="px-4 md:px-0 mt-8 flex flex-col sm:flex-row gap-4 justify-between">
+    <div class='px-4 md:px-0 mt-8 flex flex-col sm:flex-row gap-4 justify-between'>
       {prev
         ? (
           <a
             href={prev.href}
-            class="px-4 py-2 text-left rounded border border-gray-200 grid border-solid w-full hover:border-green-600 transition-colors"
+            class='px-4 py-2 text-left rounded border border-gray-200 grid border-solid w-full hover:border-green-600 transition-colors'
           >
-            <span class="text-sm text-gray-600">
+            <span class='text-sm text-gray-600'>
               Previous page
             </span>
-            <span class="text-green-600 font-medium">
+            <span class='text-green-600 font-medium'>
               {prev.title}
             </span>
           </a>
         )
-        : <div class="w-full" />}
+        : <div class='w-full' />}
       {next
         ? (
           <a
             href={next.href}
-            class="px-4 py-2 text-right rounded border border-gray-200 border-solid grid w-full hover:border-green-600 transition-colors"
+            class='px-4 py-2 text-right rounded border border-gray-200 border-solid grid w-full hover:border-green-600 transition-colors'
           >
-            <span class="text-sm text-gray-600">
+            <span class='text-sm text-gray-600'>
               Next page
             </span>
-            <span class="text-green-600 font-medium">
+            <span class='text-green-600 font-medium'>
               {next.title}
             </span>
           </a>
         )
-        : <div class="w-full" />}
+        : <div class='w-full' />}
     </div>
   );
 }

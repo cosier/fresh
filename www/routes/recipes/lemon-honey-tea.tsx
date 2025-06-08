@@ -1,5 +1,5 @@
-import { Partial } from "$fresh/runtime.ts";
-import { RouteConfig } from "$fresh/server.ts";
+import { Partial } from '$fresh/runtime.ts';
+import { RouteConfig } from '$fresh/server.ts';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -7,8 +7,8 @@ export const config: RouteConfig = {
 };
 
 export const LemonHoneyTea = () => (
-  <Partial name="recipe">
-    <h2 class="mb-2 font-extrabold">Lemon-honey tea</h2>
+  <Partial name='recipe'>
+    <h2 class='mb-2 font-extrabold'>Lemon-honey tea</h2>
     <ul>
       <li>1 cup boiling water</li>
       <li>¼ tsp black tea</li>

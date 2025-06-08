@@ -1,5 +1,5 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
-import { RouteConfig } from "$fresh/server.ts";
+import { defineRoute } from '$fresh/src/server/defines.ts';
+import { RouteConfig } from '$fresh/server.ts';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -7,5 +7,5 @@ export const config: RouteConfig = {
 };
 
 export default defineRoute((req, ctx) => {
-  return <p class="status-append">append content</p>;
+  return <p class='status-append'>append content</p>;
 });

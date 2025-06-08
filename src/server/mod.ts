@@ -1,6 +1,6 @@
-import { ServerContext } from "./context.ts";
-export type { FromManifestConfig, FromManifestOptions } from "./context.ts";
-export { STATUS_CODE } from "./deps.ts";
+import { ServerContext } from './context.ts';
+export type { FromManifestConfig, FromManifestOptions } from './context.ts';
+export { STATUS_CODE } from './deps.ts';
 import {
   ErrorHandler,
   FreshConfig,
@@ -12,14 +12,9 @@ import {
   RouteConfig,
   ServeHandlerInfo,
   UnknownHandler,
-} from "./types.ts";
-import { startServer } from "./boot.ts";
-export {
-  defineApp,
-  defineConfig,
-  defineLayout,
-  defineRoute,
-} from "./defines.ts";
+} from './types.ts';
+import { startServer } from './boot.ts';
+export { defineApp, defineConfig, defineLayout, defineRoute } from './defines.ts';
 export type {
   AppContext,
   AppProps,
@@ -62,10 +57,10 @@ export type {
   UnknownHandler,
   UnknownHandlerContext,
   UnknownPageProps,
-} from "./types.ts";
-export { RenderContext } from "./render.ts";
-export type { InnerRenderFunction } from "./render.ts";
-export type { DestinationKind } from "./router.ts";
+} from './types.ts';
+export { RenderContext } from './render.ts';
+export type { InnerRenderFunction } from './render.ts';
+export type { DestinationKind } from './router.ts';
 
 export interface Manifest {
   routes: Record<
@@ -114,6 +109,6 @@ export async function start(manifest: Manifest, config: FreshConfig = {}) {
   const realConfig = config.server ?? config;
   await startServer(ctx.handler(), {
     ...realConfig,
-    basePath: config?.router?.basePath ?? "",
+    basePath: config?.router?.basePath ?? '',
   });
 }

@@ -1,36 +1,30 @@
-import * as path from "$std/path/mod.ts";
-import {
-  assert,
-  assertEquals,
-  assertNotMatch,
-  assertStringIncludes,
-  puppeteer,
-} from "./deps.ts";
+import * as path from '$std/path/mod.ts';
+import { assert, assertEquals, assertNotMatch, assertStringIncludes, puppeteer } from './deps.ts';
 import {
   getStdOutput,
   recreateFolder,
   startFreshServer,
   waitForText,
   withFakeServe,
-} from "./test_utils.ts";
-import { BuildSnapshotJson } from "../src/build/mod.ts";
+} from './test_utils.ts';
+import { BuildSnapshotJson } from '../src/build/mod.ts';
 
 function runBuild(fixture: string, subDirPath: string, outDir: string) {
   return new Deno.Command(Deno.execPath(), {
     args: [
-      "run",
-      "-A",
-      path.join(fixture, subDirPath, "dev.ts"),
-      "build",
+      'run',
+      '-A',
+      path.join(fixture, subDirPath, 'dev.ts'),
+      'build',
     ],
     env: {
-      GITHUB_SHA: "__BUILD_ID__",
-      DENO_DEPLOYMENT_ID: "__BUILD_ID__",
+      GITHUB_SHA: '__BUILD_ID__',
+      DENO_DEPLOYMENT_ID: '__BUILD_ID__',
       FRESH_TEST_OUTDIR: outDir,
     },
-    stdin: "null",
-    stdout: "piped",
-    stderr: "piped",
+    stdin: 'null',
+    stdout: 'piped',
+    stderr: 'piped',
   }).output();
 }
 
@@ -42,80 +36,80 @@ async function testBuild(
     outDir?: string;
   } = {},
 ) {
-  const subDirPath = options.subDirPath ?? "";
-  const outDir = options.outDir ?? path.join(fixture, subDirPath, "_fresh");
+  const subDirPath = options.subDirPath ?? '';
+  const outDir = options.outDir ?? path.join(fixture, subDirPath, '_fresh');
 
   try {
-    await t.step("build snapshot", async () => {
+    await t.step('build snapshot', async () => {
       const res = await runBuild(fixture, subDirPath, outDir);
       const { stdout } = getStdOutput(res);
       assert(
         !/Using snapshot found at/.test(stdout),
-        "Using snapshot message was shown during build",
+        'Using snapshot message was shown during build',
       );
 
-      assert((await Deno.stat(outDir)).isDirectory, "Missing output directory");
+      assert((await Deno.stat(outDir)).isDirectory, 'Missing output directory');
     });
 
     const snapshot = JSON.parse(
-      await Deno.readTextFile(path.join(outDir, "snapshot.json")),
+      await Deno.readTextFile(path.join(outDir, 'snapshot.json')),
     ) as BuildSnapshotJson;
 
-    await t.step("check snapshot file", async () => {
+    await t.step('check snapshot file', async () => {
       assert(
-        Array.isArray(snapshot.files["island-counter.js"]),
-        "Island output file not found in snapshot",
+        Array.isArray(snapshot.files['island-counter.js']),
+        'Island output file not found in snapshot',
       );
       assert(
-        Array.isArray(snapshot.files["main.js"]),
-        "main.js output file not found in snapshot",
+        Array.isArray(snapshot.files['main.js']),
+        'main.js output file not found in snapshot',
       );
       assert(
-        Array.isArray(snapshot.files["signals.js"]),
-        "signals.js output file not found in snapshot",
+        Array.isArray(snapshot.files['signals.js']),
+        'signals.js output file not found in snapshot',
       );
 
       // Should not include `preact/debug`
-      const mainJs = await Deno.readTextFile(path.join(outDir, "main.js"));
+      const mainJs = await Deno.readTextFile(path.join(outDir, 'main.js'));
       assertNotMatch(mainJs, /Undefined parent passed to render()/);
     });
 
-    await t.step("restore from snapshot", async () => {
+    await t.step('restore from snapshot', async () => {
       const { lines, serverProcess, address, output } = await startFreshServer({
         args: [
-          "run",
-          "-A",
-          path.join(fixture, subDirPath, "main.ts"),
+          'run',
+          '-A',
+          path.join(fixture, subDirPath, 'main.ts'),
         ],
       });
 
       // Check if restore snapshot message was printed
       assert(
-        output.find((line) => line.includes("Using snapshot found at")),
-        "Did not print restoring from snapshot line",
+        output.find((line) => line.includes('Using snapshot found at')),
+        'Did not print restoring from snapshot line',
       );
 
       try {
-        const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+        const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
 
         try {
           const page = await browser.newPage();
           await page.goto(address);
 
-          await page.waitForSelector("button:not([disabled])");
-          await page.click("button");
+          await page.waitForSelector('button:not([disabled])');
+          await page.click('button');
 
-          await waitForText(page, "p", "1");
+          await waitForText(page, 'p', '1');
 
           // Ensure that it uses the build id from the snapshot
           const assetUrls = await page.evaluate(() => {
-            const links = Array.from(document.querySelectorAll("link")).map(
+            const links = Array.from(document.querySelectorAll('link')).map(
               (link) => link.href,
             );
-            const scripts = Array.from(document.querySelectorAll("script"))
-              .filter((script) =>
-                script.src && !script.src.endsWith("refresh.js")
-              ).map((script) => script.src);
+            const scripts = Array.from(document.querySelectorAll('script'))
+              .filter((script) => script.src && !script.src.endsWith('refresh.js')).map((script) =>
+                script.src
+              );
 
             return [...links, ...scripts];
           });
@@ -127,7 +121,7 @@ async function testBuild(
           await browser.close();
         }
       } finally {
-        serverProcess.kill("SIGTERM");
+        serverProcess.kill('SIGTERM');
         await serverProcess.status;
 
         // Drain the lines stream
@@ -135,23 +129,23 @@ async function testBuild(
       }
     });
 
-    await t.step("should not restore from snapshot in dev mode", async () => {
+    await t.step('should not restore from snapshot in dev mode', async () => {
       const { lines, serverProcess, output } = await startFreshServer({
         args: [
-          "run",
-          "-A",
-          path.join(fixture, subDirPath, "dev.ts"),
+          'run',
+          '-A',
+          path.join(fixture, subDirPath, 'dev.ts'),
         ],
       });
 
       try {
         // Check that restore snapshot message was NOT printed
         assert(
-          !output.find((line) => line.includes("Using snapshot found at")),
-          "Restoring from snapshot message should not appear in dev mode",
+          !output.find((line) => line.includes('Using snapshot found at')),
+          'Restoring from snapshot message should not appear in dev mode',
         );
       } finally {
-        serverProcess.kill("SIGTERM");
+        serverProcess.kill('SIGTERM');
         await serverProcess.status;
 
         // Drain the lines stream
@@ -159,35 +153,32 @@ async function testBuild(
       }
     });
   } finally {
-    await Deno.remove(path.join(fixture, subDirPath, "_fresh"), {
+    await Deno.remove(path.join(fixture, subDirPath, '_fresh'), {
       recursive: true,
     });
   }
 }
 
-Deno.test("build snapshot and restore from it", async (t) => {
+Deno.test('build snapshot and restore from it', async (t) => {
   // Note: If you change the fixture_build directory, you must also update fixture_build_sub_dir
-  const fixture = path.join(Deno.cwd(), "tests", "fixture_build");
+  const fixture = path.join(Deno.cwd(), 'tests', 'fixture_build');
   await testBuild(t, fixture);
 });
 
-Deno.test("build snapshot and restore from it when has sub dirs", async (t) => {
-  const fixture = path.join(Deno.cwd(), "tests", "fixture_build_sub_dir");
-  await testBuild(t, fixture, { subDirPath: "src" });
+Deno.test('build snapshot and restore from it when has sub dirs', async (t) => {
+  const fixture = path.join(Deno.cwd(), 'tests', 'fixture_build_sub_dir');
+  await testBuild(t, fixture, { subDirPath: 'src' });
 });
 
 Deno.test(
-  "build snapshot with custom build.outDir",
+  'build snapshot with custom build.outDir',
   async (t) => {
     async function assertOutputDir(outDir: string, out: Deno.CommandOutput) {
       const { stdout, stderr } = getStdOutput(out);
 
-      const msg =
-        `Missing output directory: ${outDir}\n\nCLI output:\n${stdout}\n${stderr}`;
+      const msg = `Missing output directory: ${outDir}\n\nCLI output:\n${stdout}\n${stderr}`;
 
-      const dir: string | URL = outDir.startsWith("file://")
-        ? new URL(outDir)
-        : outDir;
+      const dir: string | URL = outDir.startsWith('file://') ? new URL(outDir) : outDir;
       try {
         assert((await Deno.stat(dir)).isDirectory, msg);
       } catch (err) {
@@ -195,64 +186,64 @@ Deno.test(
       }
     }
 
-    await t.step("uses on relative outDir", async () => {
-      const fixture = path.join(Deno.cwd(), "tests", "fixture_build_out_dir");
-      const out = await runBuild(fixture, "", "./tmp/asdf");
-      const outDir = path.join(fixture, "tmp", "asdf");
+    await t.step('uses on relative outDir', async () => {
+      const fixture = path.join(Deno.cwd(), 'tests', 'fixture_build_out_dir');
+      const out = await runBuild(fixture, '', './tmp/asdf');
+      const outDir = path.join(fixture, 'tmp', 'asdf');
 
       await assertOutputDir(outDir, out);
     });
 
-    await t.step("uses absolute outDir", async () => {
+    await t.step('uses absolute outDir', async () => {
       const fixture = path.join(
         Deno.cwd(),
-        "tests",
-        "fixture_build_out_dir_sub",
+        'tests',
+        'fixture_build_out_dir_sub',
       );
 
-      const outDir = path.join(fixture, "tmp");
-      const out = await runBuild(fixture, "src", outDir);
+      const outDir = path.join(fixture, 'tmp');
+      const out = await runBuild(fixture, 'src', outDir);
 
       await assertOutputDir(outDir, out);
     });
 
-    await t.step("uses file:// outDir", async () => {
+    await t.step('uses file:// outDir', async () => {
       const fixture = path.join(
         Deno.cwd(),
-        "tests",
-        "fixture_build_out_dir_sub2",
+        'tests',
+        'fixture_build_out_dir_sub2',
       );
 
-      const outDirPath = path.join(fixture, "tmp");
+      const outDirPath = path.join(fixture, 'tmp');
       const outDir = path.toFileUrl(outDirPath).href;
-      const out = await runBuild(fixture, "src", outDir);
+      const out = await runBuild(fixture, 'src', outDir);
       await assertOutputDir(outDir, out);
     });
   },
 );
 
-Deno.test("pass target options", async () => {
-  const fixture = path.join(Deno.cwd(), "tests", "fixture_build_target");
+Deno.test('pass target options', async () => {
+  const fixture = path.join(Deno.cwd(), 'tests', 'fixture_build_target');
   const out = await new Deno.Command(Deno.execPath(), {
     args: [
-      "run",
-      "-A",
-      path.join(fixture, "dev.ts"),
-      "build",
+      'run',
+      '-A',
+      path.join(fixture, 'dev.ts'),
+      'build',
     ],
     env: {
-      GITHUB_SHA: "__BUILD_ID__",
-      DENO_DEPLOYMENT_ID: "__BUILD_ID__",
-      FRESH_TEST_TARGET: "es2015",
+      GITHUB_SHA: '__BUILD_ID__',
+      DENO_DEPLOYMENT_ID: '__BUILD_ID__',
+      FRESH_TEST_TARGET: 'es2015',
     },
-    stdin: "null",
-    stdout: "piped",
-    stderr: "piped",
+    stdin: 'null',
+    stdout: 'piped',
+    stderr: 'piped',
   }).output();
 
   const { stdout, stderr } = getStdOutput(out);
   const txt = await Deno.readTextFile(
-    path.join(fixture, "_fresh", "island-counter.js"),
+    path.join(fixture, '_fresh', 'island-counter.js'),
   );
 
   assertNotMatch(
@@ -262,46 +253,46 @@ Deno.test("pass target options", async () => {
   );
 });
 
-Deno.test("serve static files from build dir", async () => {
+Deno.test('serve static files from build dir', async () => {
   const filePath = path.join(
     path.dirname(path.fromFileUrl(import.meta.url)),
-    "fixture_build_static",
-    "_fresh",
-    "static",
-    "foo.txt",
+    'fixture_build_static',
+    '_fresh',
+    'static',
+    'foo.txt',
   );
 
   await recreateFolder(path.dirname(filePath));
   await Deno.writeTextFile(filePath, `it works`);
 
   await withFakeServe(
-    "./tests/fixture_build_static/main.ts",
+    './tests/fixture_build_static/main.ts',
     async (server) => {
-      const res = await server.get("/foo.txt");
+      const res = await server.get('/foo.txt');
       const text = await res.text();
-      assertEquals(text, "it works");
+      assertEquals(text, 'it works');
     },
   );
 });
 
-Deno.test("prefer static files from build dir", async () => {
+Deno.test('prefer static files from build dir', async () => {
   const filePath = path.join(
     path.dirname(path.fromFileUrl(import.meta.url)),
-    "fixture_build_static",
-    "_fresh",
-    "static",
-    "duplicate.txt",
+    'fixture_build_static',
+    '_fresh',
+    'static',
+    'duplicate.txt',
   );
 
   await recreateFolder(path.dirname(filePath));
-  await Deno.writeTextFile(filePath, "it works");
+  await Deno.writeTextFile(filePath, 'it works');
 
   await withFakeServe(
-    "./tests/fixture_build_static/main.ts",
+    './tests/fixture_build_static/main.ts',
     async (server) => {
-      const res = await server.get("/duplicate.txt");
+      const res = await server.get('/duplicate.txt');
       const text = await res.text();
-      assertEquals(text, "it works");
+      assertEquals(text, 'it works');
     },
   );
 });

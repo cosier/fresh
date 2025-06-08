@@ -1,8 +1,8 @@
-import { ServerCodePage } from "./_404.tsx";
+import { ServerCodePage } from './_404.tsx';
 
 export default function InternalServerError() {
   return ServerCodePage({
     serverCode: 500,
-    codeDescription: "Oops! Something went wrong.",
+    codeDescription: 'Oops! Something went wrong.',
   });
 }

@@ -10,7 +10,7 @@ through
 ## 1. Create your routes
 
 ```tsx routes/index.tsx
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   async POST(req) {
@@ -20,7 +20,7 @@ export const handler: Handlers = {
 
     return new Response(null, {
       status: 303,
-      headers: { location: "/" },
+      headers: { location: '/' },
     });
   },
 };
@@ -39,38 +39,38 @@ export default function FooPage() {
 ## 2. Write your tests
 
 ```ts tests/main_test.ts
-import { createHandler, ServeHandlerInfo } from "$fresh/server.ts";
-import manifest from "../fresh.gen.ts";
-import config from "../fresh.config.ts";
-import { assert, assertEquals } from "$std/testing/asserts.ts";
+import { createHandler, ServeHandlerInfo } from '$fresh/server.ts';
+import manifest from '../fresh.gen.ts';
+import config from '../fresh.config.ts';
+import { assert, assertEquals } from '$std/testing/asserts.ts';
 
 const CONN_INFO: ServeHandlerInfo = {
-  remoteAddr: { hostname: "127.0.0.1", port: 53496, transport: "tcp" },
+  remoteAddr: { hostname: '127.0.0.1', port: 53496, transport: 'tcp' },
 };
 
-Deno.test("HTTP assert test.", async (t) => {
+Deno.test('HTTP assert test.', async (t) => {
   const handler = await createHandler(manifest, config);
 
-  await t.step("#1 GET /", async () => {
-    const resp = await handler(new Request("http://127.0.0.1/"), CONN_INFO);
+  await t.step('#1 GET /', async () => {
+    const resp = await handler(new Request('http://127.0.0.1/'), CONN_INFO);
     assertEquals(resp.status, 200);
   });
 
-  await t.step("#2 POST /", async () => {
+  await t.step('#2 POST /', async () => {
     const formData = new FormData();
-    formData.append("text", "Deno!");
-    const req = new Request("http://127.0.0.1/", {
-      method: "POST",
+    formData.append('text', 'Deno!');
+    const req = new Request('http://127.0.0.1/', {
+      method: 'POST',
       body: formData,
     });
     const resp = await handler(req, CONN_INFO);
     assertEquals(resp.status, 303);
   });
 
-  await t.step("#3 GET /foo", async () => {
-    const resp = await handler(new Request("http://127.0.0.1/foo"), CONN_INFO);
+  await t.step('#3 GET /foo', async () => {
+    const resp = await handler(new Request('http://127.0.0.1/foo'), CONN_INFO);
     const text = await resp.text();
-    assert(text.includes("<div>Hello Foo!</div>"));
+    assert(text.includes('<div>Hello Foo!</div>'));
   });
 });
 ```

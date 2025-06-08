@@ -1,12 +1,12 @@
-import { defineApp } from "$fresh/src/server/defines.ts";
+import { defineApp } from '$fresh/src/server/defines.ts';
 
 export default defineApp((res, ctx) => {
   return (
     <html>
       <head>
-        <meta charset="utf-8" />
+        <meta charset='utf-8' />
         <title>test</title>
-        <link rel="stylesheet" href="/style.css" />
+        <link rel='stylesheet' href='/style.css' />
       </head>
       <body f-client-nav>
         <ctx.Component />

@@ -1,5 +1,5 @@
-import { cssom, getSheet, setup, TwindConfig } from "../twindv1_deps.ts";
-import { STYLE_ELEMENT_ID } from "./shared.ts";
+import { cssom, getSheet, setup, TwindConfig } from '../twindv1_deps.ts';
+import { STYLE_ELEMENT_ID } from './shared.ts';
 
 export default function hydrate(options: TwindConfig) {
   const elem = document.getElementById(STYLE_ELEMENT_ID) as HTMLStyleElement;

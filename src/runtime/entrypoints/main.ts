@@ -1,5 +1,5 @@
 // deno-lint-ignore-file ban-unknown-rule-code ban-unused-ignore
-import "../polyfills.ts";
+import '../polyfills.ts';
 import {
   Component,
   ComponentChildren,
@@ -10,10 +10,10 @@ import {
   options,
   render,
   VNode,
-} from "preact";
-import { assetHashingHook, INTERNAL_PREFIX } from "../utils.ts";
-import { type SerializedState } from "../../server/rendering/fresh_tags.tsx";
-import type { Signal } from "@preact/signals";
+} from 'preact';
+import { assetHashingHook, INTERNAL_PREFIX } from '../utils.ts';
+import { type SerializedState } from '../../server/rendering/fresh_tags.tsx';
+import type { Signal } from '@preact/signals';
 import {
   CLIENT_NAV_ATTR,
   DATA_ANCESTOR,
@@ -23,8 +23,8 @@ import {
   PARTIAL_ATTR,
   PARTIAL_SEARCH_PARAM,
   PartialMode,
-} from "../../constants.ts";
-import { matchesUrl, setActiveUrl, UrlMatchKind } from "../active_url.ts";
+} from '../../constants.ts';
+import { matchesUrl, setActiveUrl, UrlMatchKind } from '../active_url.ts';
 
 function createRootFragment(
   parent: Element,
@@ -93,7 +93,7 @@ function isTextNode(node: Node): node is Text {
   return node.nodeType === Node.TEXT_NODE;
 }
 function isElementNode(node: Node): node is HTMLElement {
-  return node.nodeType === Node.ELEMENT_NODE && !("_frshRootFrag" in node);
+  return node.nodeType === Node.ELEMENT_NODE && !('_frshRootFrag' in node);
 }
 
 type IslandRegistry = Record<string, ComponentType>;
@@ -126,7 +126,7 @@ export function revive(
     };
 
     // deno-lint-ignore no-window
-    "scheduler" in window
+    'scheduler' in window
       // `scheduler.postTask` is async but that can easily
       // fire in the background. We don't want waiting for
       // the hydration of an island block us.
@@ -141,7 +141,7 @@ function ServerComponent(
 ): ComponentChildren {
   return props.children;
 }
-ServerComponent.displayName = "PreactServerComponent";
+ServerComponent.displayName = 'PreactServerComponent';
 
 function addPropsChild(parent: VNode, vnode: ComponentChildren) {
   const props = parent.props;
@@ -204,7 +204,7 @@ function hideMarker(marker: Marker) {
     !SHOW_MARKERS && startNode !== null &&
     startNode.nodeType === Node.COMMENT_NODE
   ) {
-    const text = new Text("");
+    const text = new Text('');
     marker.startNode = text;
     parent.insertBefore(text, startNode);
     startNode.remove();
@@ -213,7 +213,7 @@ function hideMarker(marker: Marker) {
   if (
     !SHOW_MARKERS && endNode !== null && endNode.nodeType === Node.COMMENT_NODE
   ) {
-    const text = new Text("");
+    const text = new Text('');
     marker.endNode = text;
     parent.insertBefore(text, endNode);
     endNode.remove();
@@ -235,8 +235,8 @@ function addChildrenFromTemplate(
   comment: string,
   result: RenderRequest[],
 ) {
-  const [id, n] = comment.slice("/frsh-".length).split(
-    ":",
+  const [id, n] = comment.slice('/frsh-'.length).split(
+    ':',
   );
 
   const sel = `#frsh-slot-${id}-${n}-children`;
@@ -305,18 +305,16 @@ function _walkInner(
 ) {
   let sib: Node | null = node;
   while (sib !== null) {
-    const marker = markerStack.length > 0
-      ? markerStack[markerStack.length - 1]
-      : null;
+    const marker = markerStack.length > 0 ? markerStack[markerStack.length - 1] : null;
 
     // We use comment nodes to mark Fresh islands and slots
     if (isCommentNode(sib)) {
       let comment = sib.data;
-      if (comment.startsWith("!--")) {
+      if (comment.startsWith('!--')) {
         comment = comment.slice(3, -2);
       }
 
-      if (comment.startsWith("frsh-slot")) {
+      if (comment.startsWith('frsh-slot')) {
         // Note: Nested slots are not possible as they're flattened
         // already on the server.
         markerStack.push({
@@ -327,9 +325,9 @@ function _walkInner(
         });
         // @ts-ignore TS gets confused
         vnodeStack.push(h(ServerComponent, { id: comment }));
-      } else if (comment.startsWith("frsh-partial")) {
+      } else if (comment.startsWith('frsh-partial')) {
         // TODO: Partial key
-        const [_, name, mode, key] = comment.split(":");
+        const [_, name, mode, key] = comment.split(':');
         markerStack.push({
           startNode: sib,
           text: name,
@@ -340,10 +338,10 @@ function _walkInner(
         vnodeStack.push(
           h(PartialComp, { name, key, mode: +mode }) as VNode,
         );
-      } else if (comment.startsWith("frsh-key:")) {
-        const key = comment.slice("frsh-key:".length);
+      } else if (comment.startsWith('frsh-key:')) {
+        const key = comment.slice('frsh-key:'.length);
         vnodeStack.push(h(Fragment, { key }) as VNode);
-      } else if (comment.startsWith("/frsh-key:")) {
+      } else if (comment.startsWith('/frsh-key:')) {
         const vnode = vnodeStack.pop();
         const parent = vnodeStack[vnodeStack.length - 1]!;
         addPropsChild(parent, vnode);
@@ -352,7 +350,7 @@ function _walkInner(
         continue;
       } else if (
         marker !== null && (
-          comment.startsWith("/frsh") ||
+          comment.startsWith('/frsh') ||
           // Check for old Preact RTS
           marker.text === comment
         )
@@ -450,9 +448,9 @@ function _walkInner(
             continue;
           }
         }
-      } else if (comment.startsWith("frsh")) {
+      } else if (comment.startsWith('frsh')) {
         // We're opening a new island
-        const [id, n, key] = comment.slice(5).split(":");
+        const [id, n, key] = comment.slice(5).split(':');
         const islandProps = props[Number(n)];
 
         markerStack.push({
@@ -511,9 +509,7 @@ function _walkInner(
             // See: https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML
             newProps[attr.nodeName] =
               // deno-lint-ignore no-explicit-any
-              typeof (sib as any)[attr.nodeName] === "boolean"
-                ? true
-                : attr.nodeValue;
+              typeof (sib as any)[attr.nodeName] === 'boolean' ? true : attr.nodeValue;
           }
 
           // Remove internal fresh key
@@ -535,7 +531,7 @@ function _walkInner(
 
       // TODO: What about script tags?
       if (
-        sib.firstChild && (sib.nodeName !== "SCRIPT")
+        sib.firstChild && (sib.nodeName !== 'SCRIPT')
       ) {
         _walkInner(
           islands,
@@ -566,28 +562,28 @@ function _walkInner(
 const partialErrorMessage = `Unable to process partial response.`;
 
 async function fetchPartials(url: URL, init: RequestInit = {}) {
-  init.redirect = "follow";
-  url.searchParams.set(PARTIAL_SEARCH_PARAM, "true");
+  init.redirect = 'follow';
+  url.searchParams.set(PARTIAL_SEARCH_PARAM, 'true');
   const res = await fetch(url, init);
   await applyPartials(res);
 }
 
 function updateLinks(url: URL) {
-  document.querySelectorAll("a").forEach((link) => {
+  document.querySelectorAll('a').forEach((link) => {
     const match = matchesUrl(url.pathname, link.href);
 
     if (match === UrlMatchKind.Current) {
-      link.setAttribute(DATA_CURRENT, "true");
-      link.setAttribute("aria-current", "page");
+      link.setAttribute(DATA_CURRENT, 'true');
+      link.setAttribute('aria-current', 'page');
       link.removeAttribute(DATA_ANCESTOR);
     } else if (match === UrlMatchKind.Ancestor) {
-      link.setAttribute(DATA_ANCESTOR, "true");
-      link.setAttribute("aria-current", "true");
+      link.setAttribute(DATA_ANCESTOR, 'true');
+      link.setAttribute('aria-current', 'true');
       link.removeAttribute(DATA_CURRENT);
     } else {
       link.removeAttribute(DATA_CURRENT);
       link.removeAttribute(DATA_ANCESTOR);
-      link.removeAttribute("aria-current");
+      link.removeAttribute('aria-current');
     }
   });
 }
@@ -604,10 +600,10 @@ function collectPartials(
   while (sib !== null) {
     if (isCommentNode(sib)) {
       const comment = sib.data;
-      if (comment.startsWith("frsh-partial")) {
+      if (comment.startsWith('frsh-partial')) {
         startNode = sib;
         partialCount++;
-      } else if (comment.startsWith("/frsh-partial")) {
+      } else if (comment.startsWith('/frsh-partial')) {
         partialCount--;
         // Create a fake DOM node that spans the partial we discovered.
         // We need to include the partial markers itself for _walkInner
@@ -654,14 +650,14 @@ class NoPartialsError extends Error {}
  * Apply partials from a HTML response
  */
 export async function applyPartials(res: Response): Promise<void> {
-  const contentType = res.headers.get("Content-Type");
-  const uuid = res.headers.get("X-Fresh-UUID");
-  if (contentType !== "text/html; charset=utf-8") {
+  const contentType = res.headers.get('Content-Type');
+  const uuid = res.headers.get('X-Fresh-UUID');
+  if (contentType !== 'text/html; charset=utf-8') {
     throw new Error(partialErrorMessage);
   }
 
   const resText = await res.text();
-  const doc = new DOMParser().parseFromString(resText, "text/html") as Document;
+  const doc = new DOMParser().parseFromString(resText, 'text/html') as Document;
 
   const promises: Promise<void>[] = [];
 
@@ -735,15 +731,15 @@ export async function applyPartials(res: Response): Promise<void> {
   Array.from(doc.head.childNodes).forEach((childNode) => {
     const child = childNode as HTMLElement;
 
-    if (child.nodeName === "TITLE") return;
-    if (child.nodeName === "META") {
+    if (child.nodeName === 'TITLE') return;
+    if (child.nodeName === 'META') {
       const meta = child as HTMLMetaElement;
 
       // Ignore charset which is usually set site wide anyway
-      if (meta.hasAttribute("charset")) return;
+      if (meta.hasAttribute('charset')) return;
 
       const name = meta.name;
-      if (name !== "") {
+      if (name !== '') {
         const existing = document.head.querySelector(`meta[name="${name}"]`) as
           | HTMLMetaElement
           | null;
@@ -755,7 +751,7 @@ export async function applyPartials(res: Response): Promise<void> {
           document.head.appendChild(meta);
         }
       } else {
-        const property = child.getAttribute("property");
+        const property = child.getAttribute('property');
         const existing = document.head.querySelector(
           `meta[property="${property}"]`,
         ) as HTMLMetaElement | null;
@@ -767,27 +763,27 @@ export async function applyPartials(res: Response): Promise<void> {
           document.head.appendChild(meta);
         }
       }
-    } else if (child.nodeName === "LINK") {
+    } else if (child.nodeName === 'LINK') {
       const link = child as HTMLLinkElement;
-      if (link.rel === "modulepreload") return;
-      if (link.rel === "stylesheet") {
+      if (link.rel === 'modulepreload') return;
+      if (link.rel === 'stylesheet') {
         // The `href` attribute may be root relative. This ensures
         // that they both have the same format
-        const existing = Array.from(document.head.querySelectorAll("link"))
+        const existing = Array.from(document.head.querySelectorAll('link'))
           .find((existingLink) => existingLink.href === link.href);
         if (existing === undefined) {
           document.head.appendChild(link);
         }
       }
-    } else if (child.nodeName === "SCRIPT") {
+    } else if (child.nodeName === 'SCRIPT') {
       const script = child as HTMLScriptElement;
       if (script.src === `${INTERNAL_PREFIX}/refresh.js`) return;
       // TODO: What to do with script tags?
-    } else if (child.nodeName === "STYLE") {
+    } else if (child.nodeName === 'STYLE') {
       const style = child as HTMLStyleElement;
       // TODO: Do we need a smarter merging strategy?
       // Don't overwrie existing style sheets that are flagged as unique
-      if (style.id === "") {
+      if (style.id === '') {
         document.head.appendChild(style);
       }
     }
@@ -810,9 +806,7 @@ export async function applyPartials(res: Response): Promise<void> {
         instance.props.children = children;
       } else {
         const oldChildren = instance.props.children;
-        const newChildren = Array.isArray(oldChildren)
-          ? oldChildren
-          : [oldChildren];
+        const newChildren = Array.isArray(oldChildren) ? oldChildren : [oldChildren];
 
         if (mode === PartialMode.APPEND) {
           newChildren.push(children);
@@ -868,15 +862,15 @@ const originalHook = options.vnode;
 options.vnode = (vnode) => {
   assetHashingHook(vnode);
 
-  if (typeof vnode.type === "string") {
+  if (typeof vnode.type === 'string') {
     // Mark active or ancestor links
-    if (vnode.type === "a") {
+    if (vnode.type === 'a') {
       setActiveUrl(vnode, location.pathname);
     }
 
     if (CLIENT_NAV_ATTR in vnode.props) {
       const value = vnode.props[CLIENT_NAV_ATTR];
-      if (typeof value === "boolean") {
+      if (typeof value === 'boolean') {
         vnode.props[CLIENT_NAV_ATTR] = String(value);
       }
     }
@@ -898,7 +892,7 @@ function checkClientNavEnabled(el: HTMLElement | null) {
 
   const setting = el.closest(`[${CLIENT_NAV_ATTR}]`);
   if (setting === null) return false;
-  return setting.getAttribute(CLIENT_NAV_ATTR) === "true";
+  return setting.getAttribute(CLIENT_NAV_ATTR) === 'true';
 }
 
 // Keep track of history state to apply forward or backward animations
@@ -924,34 +918,34 @@ function maybeUpdateHistory(nextUrl: URL) {
     };
 
     // Store current scroll position
-    history.replaceState({ ...state }, "", location.href);
+    history.replaceState({ ...state }, '', location.href);
 
     // Now store the new position
     index++;
     state.scrollX = 0;
     state.scrollY = 0;
-    history.pushState(state, "", nextUrl.href);
+    history.pushState(state, '', nextUrl.href);
   }
 }
 
-document.addEventListener("click", async (e) => {
+document.addEventListener('click', async (e) => {
   let el = e.target;
   if (el && (el instanceof HTMLElement || el instanceof SVGElement)) {
     const originalEl = el;
 
     // Check if we clicked inside an anchor link
-    if (el.nodeName !== "A") {
-      el = el.closest("a");
+    if (el.nodeName !== 'A') {
+      el = el.closest('a');
     }
     if (el === null) {
-      el = originalEl.closest("button");
+      el = originalEl.closest('button');
     }
 
     if (
       // Check that we're still dealing with an anchor tag
       el && el instanceof HTMLAnchorElement &&
       // Check if it's an internal link
-      el.href && (!el.target || el.target === "_self") &&
+      el.href && (!el.target || el.target === '_self') &&
       el.origin === location.origin &&
       // Check if it was a left click and not a right click
       e.button === 0 &&
@@ -966,7 +960,7 @@ document.addEventListener("click", async (e) => {
       // Check if the user opted out of client side navigation or if
       // we're doing a fragment navigation.
       if (
-        el.getAttribute("href")?.startsWith("#") ||
+        el.getAttribute('href')?.startsWith('#') ||
         !checkClientNavEnabled(el)
       ) {
         return;
@@ -990,7 +984,7 @@ document.addEventListener("click", async (e) => {
         );
         await fetchPartials(partialUrl);
         updateLinks(nextUrl);
-        scrollTo({ left: 0, top: 0, behavior: "instant" });
+        scrollTo({ left: 0, top: 0, behavior: 'instant' });
       } finally {
         if (indicator !== undefined) {
           indicator.value = false;
@@ -998,7 +992,7 @@ document.addEventListener("click", async (e) => {
       }
     } else if (
       el && el instanceof HTMLButtonElement &&
-      (el.type !== "submit" || el.form === null)
+      (el.type !== 'submit' || el.form === null)
     ) {
       const partial = el.getAttribute(PARTIAL_ATTR);
 
@@ -1016,13 +1010,13 @@ document.addEventListener("click", async (e) => {
   }
 });
 
-addEventListener("popstate", async (e) => {
+addEventListener('popstate', async (e) => {
   // When state is `null` then the browser navigated to a document
   // fragment. In this case we do nothing.
   if (e.state === null) {
     // Reset to browser default
     if (history.scrollRestoration) {
-      history.scrollRestoration = "auto";
+      history.scrollRestoration = 'auto';
     }
     return;
   }
@@ -1039,7 +1033,7 @@ addEventListener("popstate", async (e) => {
   // We need to keep track of that ourselves since we do client side
   // navigation.
   if (history.scrollRestoration) {
-    history.scrollRestoration = "manual";
+    history.scrollRestoration = 'manual';
   }
 
   const url = new URL(location.href, location.origin);
@@ -1049,7 +1043,7 @@ addEventListener("popstate", async (e) => {
     scrollTo({
       left: state.scrollX ?? 0,
       top: state.scrollY ?? 0,
-      behavior: "instant",
+      behavior: 'instant',
     });
   } catch (err) {
     // If the response didn't contain a partial, then we can only
@@ -1064,7 +1058,7 @@ addEventListener("popstate", async (e) => {
 });
 
 // Form submit
-document.addEventListener("submit", async (e) => {
+document.addEventListener('submit', async (e) => {
   const el = e.target;
   if (el !== null && el instanceof HTMLFormElement && !e.defaultPrevented) {
     if (
@@ -1076,21 +1070,20 @@ document.addEventListener("submit", async (e) => {
       return;
     }
 
-    const lowerMethod =
-      e.submitter?.getAttribute("formmethod")?.toLowerCase() ??
-        el.method.toLowerCase();
+    const lowerMethod = e.submitter?.getAttribute('formmethod')?.toLowerCase() ??
+      el.method.toLowerCase();
     if (
-      lowerMethod !== "get" && lowerMethod !== "post" &&
-      lowerMethod !== "dialog"
+      lowerMethod !== 'get' && lowerMethod !== 'post' &&
+      lowerMethod !== 'dialog'
     ) {
       return;
     }
 
     const action = e.submitter?.getAttribute(PARTIAL_ATTR) ??
-      e.submitter?.getAttribute("formaction") ??
+      e.submitter?.getAttribute('formaction') ??
       el.getAttribute(PARTIAL_ATTR) ?? el.action;
 
-    if (action !== "") {
+    if (action !== '') {
       e.preventDefault();
 
       const url = new URL(action, location.href);
@@ -1098,7 +1091,7 @@ document.addEventListener("submit", async (e) => {
       let init: RequestInit | undefined;
 
       // GET method appends form data via url search params
-      if (lowerMethod === "get") {
+      if (lowerMethod === 'get') {
         // TODO: Looks like constructor type for URLSearchParam is wrong
         // deno-lint-ignore no-explicit-any
         const qs = new URLSearchParams(new FormData(el) as any);

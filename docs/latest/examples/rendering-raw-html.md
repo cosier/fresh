@@ -34,7 +34,7 @@ const json = `
 `;
 
 export default function JsonLd() {
-  return <script type="application/ld+json">{json}</script>;
+  return <script type='application/ld+json'>{json}</script>;
 }
 ```
 
@@ -44,7 +44,7 @@ Instead, we can use `dangerouslySetInnerHTML`:
 export default function JsonLd() {
   return (
     <script
-      type="application/ld+json"
+      type='application/ld+json'
       dangerouslySetInnerHTML={{ __html: json }}
     />
   );
@@ -58,7 +58,7 @@ individually styled with CSS. We can build a simple Preact syntax highlighter
 like so:
 
 ```tsx
-import Prism from "https://esm.sh/prismjs@1.29.0";
+import Prism from 'https://esm.sh/prismjs@1.29.0';
 
 interface Props {
   code: string;

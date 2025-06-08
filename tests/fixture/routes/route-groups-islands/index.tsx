@@ -1,4 +1,4 @@
-import Counter from "./(_islands)/Counter.tsx";
+import Counter from './(_islands)/Counter.tsx';
 
 export default function GroupPage() {
   return (

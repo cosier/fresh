@@ -1,9 +1,9 @@
-import { getServerContext } from "../server/context.ts";
-import { join } from "../server/deps.ts";
-import { colors, emptyDir } from "./deps.ts";
-import { BuildSnapshotJson } from "../build/mod.ts";
-import { BUILD_ID } from "../server/build_id.ts";
-import { InternalFreshState } from "../server/types.ts";
+import { getServerContext } from '../server/context.ts';
+import { join } from '../server/deps.ts';
+import { colors, emptyDir } from './deps.ts';
+import { BuildSnapshotJson } from '../build/mod.ts';
+import { BUILD_ID } from '../server/build_id.ts';
+import { InternalFreshState } from '../server/types.ts';
 
 export async function build(
   state: InternalFreshState,
@@ -15,7 +15,7 @@ export async function build(
   await emptyDir(outDir);
 
   // Create a directory for static assets produced during the build
-  await Deno.mkdir(join(outDir, "static"));
+  await Deno.mkdir(join(outDir, 'static'));
 
   await Promise.all(
     plugins.map((plugin) => plugin.configResolved?.(state.config)),
@@ -44,7 +44,7 @@ export async function build(
     jsonSnapshot.files[filePath] = dependencies;
   }
 
-  const snapshotPath = join(outDir, "snapshot.json");
+  const snapshotPath = join(outDir, 'snapshot.json');
   await Deno.writeTextFile(snapshotPath, JSON.stringify(jsonSnapshot, null, 2));
 
   console.log(

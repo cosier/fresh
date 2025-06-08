@@ -1,1 +1,1 @@
-document.querySelector("#script-output").textContent = "it works";
+document.querySelector('#script-output').textContent = 'it works';

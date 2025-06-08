@@ -1,9 +1,9 @@
-import { ComponentChildren } from "preact";
-import Island from "../islands/Island.tsx";
+import { ComponentChildren } from 'preact';
+import Island from '../islands/Island.tsx';
 
 function Foo(props: { children?: ComponentChildren }) {
   return (
-    <div class="server">
+    <div class='server'>
       {props.children}
     </div>
   );
@@ -11,7 +11,7 @@ function Foo(props: { children?: ComponentChildren }) {
 
 export default function Home() {
   return (
-    <div id="page">
+    <div id='page'>
       <Island>
         <Foo>
           <Island>

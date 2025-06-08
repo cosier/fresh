@@ -1,7 +1,7 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
-import { RouteConfig } from "$fresh/server.ts";
-import { Head, Partial } from "$fresh/runtime.ts";
-import { Fader } from "../../islands/Fader.tsx";
+import { defineRoute } from '$fresh/src/server/defines.ts';
+import { RouteConfig } from '$fresh/server.ts';
+import { Head, Partial } from '$fresh/runtime.ts';
+import { Fader } from '../../islands/Fader.tsx';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -13,16 +13,16 @@ export default defineRoute((req, ctx) => {
     <>
       <Head>
         <title>Head merge updated</title>
-        <meta name="foo" content="bar baz" />
-        <meta property="og:foo" content="og value foo" />
-        <meta property="og:bar" content="og value bar" />
-        <link rel="stylesheet" href="/other.css" />
+        <meta name='foo' content='bar baz' />
+        <meta property='og:foo' content='og value foo' />
+        <meta property='og:bar' content='og value bar' />
+        <link rel='stylesheet' href='/other.css' />
         <style>{`p { color: green }`}</style>
       </Head>
-      <Partial name="slot-1">
+      <Partial name='slot-1'>
         <Fader>
           <h1>updated</h1>
-          <p class="status-updated">updated content</p>
+          <p class='status-updated'>updated content</p>
         </Fader>
       </Partial>
     </>

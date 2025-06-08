@@ -15,10 +15,10 @@ The following file uses
 handle the three cases. It's assumed this file is called `[slug].tsx`:
 
 ```ts routes/[slug].tsx
-import { Handlers, PageProps } from "$fresh/server.ts";
-import { extract } from "$std/front_matter/yaml.ts";
-import { CSS, render } from "$gfm";
-import { Head } from "$fresh/runtime.ts";
+import { Handlers, PageProps } from '$fresh/server.ts';
+import { extract } from '$std/front_matter/yaml.ts';
+import { CSS, render } from '$gfm';
+import { Head } from '$fresh/runtime.ts';
 
 interface Page {
   markdown: string;
@@ -27,8 +27,8 @@ interface Page {
 
 export const handler: Handlers<Page> = {
   async GET(_req, ctx) {
-    let rawMarkdown = "";
-    if (ctx.params.slug === "remote") {
+    let rawMarkdown = '';
+    if (ctx.params.slug === 'remote') {
       const resp = await fetch(
         `https://raw.githubusercontent.com/denoland/fresh/main/docs/latest/introduction/index.md`,
       );
@@ -36,7 +36,7 @@ export const handler: Handlers<Page> = {
         return ctx.render(undefined);
       }
       rawMarkdown = await resp.text();
-    } else if (ctx.params.slug === "string") {
+    } else if (ctx.params.slug === 'string') {
       rawMarkdown = `---
 description: test
 ---
@@ -46,8 +46,8 @@ description: test
 Look, it's working. _This is in italics._
       
       `;
-    } else if (ctx.params.slug === "file") {
-      rawMarkdown = await Deno.readTextFile("text.md");
+    } else if (ctx.params.slug === 'file') {
+      rawMarkdown = await Deno.readTextFile('text.md');
     } else {
       return ctx.render(undefined);
     }
@@ -69,7 +69,7 @@ export default function MarkdownPage({ data }: PageProps<Page | null>) {
       <main>
         <div>{JSON.stringify(data.data)}</div>
         <div
-          class="markdown-body"
+          class='markdown-body'
           dangerouslySetInnerHTML={{ __html: render(data?.markdown) }}
         />
       </main>

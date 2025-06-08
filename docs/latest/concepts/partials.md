@@ -87,10 +87,10 @@ export default defineRoute(async (req, ctx) => {
   return (
     <div>
       <aside>
-        <a href="/docs/page1">Page 1</a>
-        <a href="/docs/page2">Page 2</a>
+        <a href='/docs/page1'>Page 1</a>
+        <a href='/docs/page2'>Page 2</a>
       </aside>
-      <Partial name="docs-content">
+      <Partial name='docs-content'>
         {content}
       </Partial>
     </div>
@@ -102,8 +102,8 @@ An optimal route that only renders the content instead of the outer layout with
 the sidebar might look like this respectively.
 
 ```tsx routes/partials/docs/[id].tsx
-import { defineRoute, RouteConfig } from "$fresh/server.ts";
-import { Partial } from "$fresh/runtime.ts";
+import { defineRoute, RouteConfig } from '$fresh/server.ts';
+import { Partial } from '$fresh/runtime.ts';
 
 // We only want to render the content, so disable
 // the `_app.tsx` template as well as any potentially
@@ -118,7 +118,7 @@ export default defineRoute(async (req, ctx) => {
 
   // Only render the new content
   return (
-    <Partial name="docs-content">
+    <Partial name='docs-content'>
       {content}
     </Partial>
   );
@@ -154,10 +154,10 @@ shops for example.
 export default function AddToCartPartial() {
   return (
     <>
-      <Partial name="cart-items" mode="append">
+      <Partial name='cart-items' mode='append'>
         {/* Render the new cart item here */}
       </Partial>
-      <Partial name="total-price">
+      <Partial name='total-price'>
         <p>Total: {totalPrice} €</p>
       </Partial>
     </>
@@ -185,7 +185,7 @@ export default function LogView() {
   const lines = getNewLogLines();
 
   return (
-    <Partial name="logs-list" mode="append">
+    <Partial name='logs-list' mode='append'>
       {lines.map((line) => {
         return <li key={line}>{line}</li>;
       })}

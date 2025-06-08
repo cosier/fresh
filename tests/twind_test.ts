@@ -1,13 +1,13 @@
-import { assert, assertEquals, assertMatch, delay, puppeteer } from "./deps.ts";
+import { assert, assertEquals, assertMatch, delay, puppeteer } from './deps.ts';
 
-import { cmpStringArray } from "./fixture_twind_hydrate/utils/utils.ts";
+import { cmpStringArray } from './fixture_twind_hydrate/utils/utils.ts';
 import {
   startFreshServer,
   waitForStyle,
   withFakeServe,
   withFresh,
   withPageName,
-} from "./test_utils.ts";
+} from './test_utils.ts';
 
 /**
  * Start the server with the main file.
@@ -16,12 +16,12 @@ import {
  */
 async function setUpServer(path: string) {
   const { lines, serverProcess, address } = await startFreshServer({
-    args: ["run", "-A", path],
+    args: ['run', '-A', path],
   });
 
   await delay(100);
 
-  const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
   const page = await browser.newPage();
 
   /**
@@ -30,7 +30,7 @@ async function setUpServer(path: string) {
   const terminate = async () => {
     await browser.close();
 
-    serverProcess.kill("SIGKILL");
+    serverProcess.kill('SIGKILL');
     await serverProcess.status;
 
     // Drain the lines stream
@@ -43,10 +43,10 @@ async function setUpServer(path: string) {
 /**
  * Main file path
  */
-const MAIN_FILE_PATH = "./tests/fixture_twind_hydrate/main.ts";
+const MAIN_FILE_PATH = './tests/fixture_twind_hydrate/main.ts';
 
 Deno.test({
-  name: "twind static test",
+  name: 'twind static test',
   async fn(t) {
     // Preparation
     const server = await setUpServer(MAIN_FILE_PATH);
@@ -87,21 +87,21 @@ Deno.test({
 
       for (const elemClass of elemClassList) {
         assert(
-          twindCssRulesSet.has("." + elemClass),
+          twindCssRulesSet.has('.' + elemClass),
           `'${elemClass}' is not compiled by twind`,
         );
       }
     }
 
     await page.goto(`${server.address}/static`, {
-      waitUntil: "networkidle2",
+      waitUntil: 'networkidle2',
     });
 
     // For avoid leaking async ops.
     await delay(10);
 
-    await t.step("Twind complies cssrules from dom class in ssr", async () => {
-      await compiledCssRulesTest("helloTwind", "__FRSH_TWIND");
+    await t.step('Twind complies cssrules from dom class in ssr', async () => {
+      await compiledCssRulesTest('helloTwind', '__FRSH_TWIND');
     });
 
     await server.terminate();
@@ -109,7 +109,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: "No duplicate twind cssrules",
+  name: 'No duplicate twind cssrules',
   async fn(t) {
     // Preparation
     const server = await setUpServer(MAIN_FILE_PATH);
@@ -165,15 +165,15 @@ Deno.test({
     }
 
     await page.goto(`${server.address}/check-duplication`, {
-      waitUntil: "networkidle2",
+      waitUntil: 'networkidle2',
     });
 
     // For avoid leaking async ops.
     await delay(10);
 
-    await t.step("Ensure no dupulicate twind cssrules in islands", async () => {
+    await t.step('Ensure no dupulicate twind cssrules in islands', async () => {
       await noDuplicatesTest(
-        "#__FRSH_TWIND",
+        '#__FRSH_TWIND',
         '[data-twind="claimed"]:not(#__FRSH_TWIND)',
       );
     });
@@ -183,7 +183,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: "Dynamically insert cssrules",
+  name: 'Dynamically insert cssrules',
   async fn(t) {
     // Preparation
     const server = await setUpServer(MAIN_FILE_PATH);
@@ -207,18 +207,18 @@ Deno.test({
 
       assert(
         !isNaN(numCssRulesBeforeInsert),
-        "StyleElement(#${twindStyleId}) is no exists",
+        'StyleElement(#${twindStyleId}) is no exists',
       );
 
       const classBeforeInsert = await page.$eval(
-        "#currentNumCssRules",
+        '#currentNumCssRules',
         (el) => {
           return Array.from(el.classList) as string[];
         },
       );
 
       // After click, `text-green-600` is inserted to the class of the element in #currentNumCssRules.
-      await page.$eval("#insertCssRuleButton", (el) => {
+      await page.$eval('#insertCssRuleButton', (el) => {
         return el.click();
       });
 
@@ -244,7 +244,7 @@ Deno.test({
         `StyleElement(#${twindStyleId}) is no exists`,
       );
 
-      const classAfterInsert = await page.$eval("#currentNumCssRules", (el) => {
+      const classAfterInsert = await page.$eval('#currentNumCssRules', (el) => {
         return Array.from(el.classList) as string[];
       });
 
@@ -273,16 +273,16 @@ Deno.test({
     }
 
     await page.goto(`${server.address}/insert-cssrules`, {
-      waitUntil: "networkidle2",
+      waitUntil: 'networkidle2',
     });
 
     // For avoid leaking async ops.
     await delay(10);
 
     await t.step(
-      "Ensure that the class dynamically inserted in islands is compiled",
+      'Ensure that the class dynamically inserted in islands is compiled',
       async () => {
-        await DynamicallyInsertCssrulesTest("__FRSH_TWIND");
+        await DynamicallyInsertCssrulesTest('__FRSH_TWIND');
       },
     );
 
@@ -291,16 +291,16 @@ Deno.test({
 });
 
 Deno.test({
-  name: "Excludes classes from unused vnodes",
+  name: 'Excludes classes from unused vnodes',
   async fn() {
     await withPageName(
-      "./tests/fixture_twind_hydrate/main.ts",
+      './tests/fixture_twind_hydrate/main.ts',
       async (page, address) => {
         await page.goto(`${address}/unused`);
-        await page.waitForSelector("#__FRSH_TWIND");
+        await page.waitForSelector('#__FRSH_TWIND');
 
-        const hasUnusedRules = await page.$eval("#__FRSH_TWIND", (el) => {
-          return el.textContent.includes(".text-red-600");
+        const hasUnusedRules = await page.$eval('#__FRSH_TWIND', (el) => {
+          return el.textContent.includes('.text-red-600');
         });
         assert(
           !hasUnusedRules,
@@ -312,31 +312,31 @@ Deno.test({
 });
 
 Deno.test({
-  name: "Always includes classes from tw-helper",
+  name: 'Always includes classes from tw-helper',
   async fn() {
     await withPageName(
-      "./tests/fixture_twind_hydrate/main.ts",
+      './tests/fixture_twind_hydrate/main.ts',
       async (page, address) => {
         await page.goto(`${address}/unused_tw`);
-        await page.waitForSelector("#__FRSH_TWIND");
+        await page.waitForSelector('#__FRSH_TWIND');
 
         const styles = await page.$eval(
-          "#__FRSH_TWIND",
+          '#__FRSH_TWIND',
           (el: HTMLStyleElement) => {
             const text = el.textContent!;
             return {
-              "text-red-600": text.includes(".text-red-600"),
-              "text-green-500": text.includes("text-green-500"),
-              "text-blue-500": text.includes("text-blue-500"),
+              'text-red-600': text.includes('.text-red-600'),
+              'text-green-500': text.includes('text-green-500'),
+              'text-blue-500': text.includes('text-blue-500'),
             };
           },
         );
         assertEquals(
           styles,
           {
-            "text-red-600": false,
-            "text-green-500": true,
-            "text-blue-500": true,
+            'text-red-600': false,
+            'text-green-500': true,
+            'text-blue-500': true,
           },
         );
       },
@@ -347,7 +347,7 @@ Deno.test({
 // Test for: https://github.com/denoland/fresh/issues/1655
 Deno.test("don't duplicate css class", async () => {
   await withFakeServe(
-    "./tests/fixture_twind_app/main.ts",
+    './tests/fixture_twind_app/main.ts',
     async (server) => {
       const res = await server.get(`/app_class`);
       assertEquals(res.status, 200);
@@ -366,10 +366,10 @@ Deno.test("don't duplicate css class", async () => {
 Deno.test("don't duplicate css class with twindV1", async () => {
   await withFresh(
     {
-      name: "./tests/fixture_twind_app/main.ts",
+      name: './tests/fixture_twind_app/main.ts',
       options: {
         env: {
-          TWIND_V1: "true",
+          TWIND_V1: 'true',
         },
       },
     },
@@ -387,20 +387,20 @@ Deno.test("don't duplicate css class with twindV1", async () => {
   );
 });
 
-Deno.test("render styles from partial update", async () => {
+Deno.test('render styles from partial update', async () => {
   await withPageName(
-    "./tests/fixture_twind_hydrate/main.ts",
+    './tests/fixture_twind_hydrate/main.ts',
     async (page, address) => {
       await page.goto(`${address}/island_twind`);
       await page.click(`a[href="/island_twind/blue"]`);
 
-      await page.waitForSelector(".bg-blue-500");
+      await page.waitForSelector('.bg-blue-500');
 
       await waitForStyle(
         page,
-        ".bg-blue-500",
-        "backgroundColor",
-        "rgb(59, 130, 246)",
+        '.bg-blue-500',
+        'backgroundColor',
+        'rgb(59, 130, 246)',
       );
     },
   );

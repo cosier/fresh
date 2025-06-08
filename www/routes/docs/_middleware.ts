@@ -1,8 +1,7 @@
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 const REDIRECTS: Record<string, string> = {
-  "/docs/getting-started/fetching-data":
-    "/docs/getting-started/custom-handlers",
+  '/docs/getting-started/fetching-data': '/docs/getting-started/custom-handlers',
 };
 
 export async function handler(
@@ -13,7 +12,7 @@ export async function handler(
   const redirect = REDIRECTS[ctx.url.pathname];
   if (redirect) {
     const url = new URL(redirect, ctx.url.origin);
-    return new Response("", {
+    return new Response('', {
       status: 307,
       headers: { location: url.href },
     });

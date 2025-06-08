@@ -1,8 +1,8 @@
-import RootFragment from "../../islands/RootFragment.tsx";
+import RootFragment from '../../islands/RootFragment.tsx';
 
 export default function Home() {
   return (
-    <div id="island-parent">
+    <div id='island-parent'>
       <RootFragment />
     </div>
   );

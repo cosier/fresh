@@ -1,4 +1,4 @@
-import { useReducer } from "preact/hooks";
+import { useReducer } from 'preact/hooks';
 
 export default function Page() {
   useReducer(() => {}, undefined);

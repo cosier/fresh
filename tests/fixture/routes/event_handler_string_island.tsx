@@ -1,4 +1,4 @@
-import StringEventIsland from "$fresh/tests/fixture/islands/StringEventIsland.tsx";
+import StringEventIsland from '$fresh/tests/fixture/islands/StringEventIsland.tsx';
 
 export default function Page() {
   return (

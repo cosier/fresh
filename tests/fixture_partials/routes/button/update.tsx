@@ -1,7 +1,7 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
-import { RouteConfig } from "$fresh/server.ts";
-import { Partial } from "$fresh/runtime.ts";
-import { Fader } from "../../islands/Fader.tsx";
+import { defineRoute } from '$fresh/src/server/defines.ts';
+import { RouteConfig } from '$fresh/server.ts';
+import { Partial } from '$fresh/runtime.ts';
+import { Fader } from '../../islands/Fader.tsx';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -10,9 +10,9 @@ export const config: RouteConfig = {
 
 export default defineRoute((req, ctx) => {
   return (
-    <Partial name="body">
+    <Partial name='body'>
       <Fader>
-        <p class="status-updated">update</p>
+        <p class='status-updated'>update</p>
       </Fader>
     </Partial>
   );

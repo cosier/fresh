@@ -73,9 +73,9 @@ If you're using Fresh plugins, extract them into a `fresh.config.ts` file, so
 that both the `dev.ts` and `main.ts` script have access to them.
 
 ```ts fresh.config.ts
-import { defineConfig } from "$fresh/server.ts";
-import twindPlugin from "$fresh/plugins/twind.ts";
-import twindConfig from "./twind.config.ts";
+import { defineConfig } from '$fresh/server.ts';
+import twindPlugin from '$fresh/plugins/twind.ts';
+import twindConfig from './twind.config.ts';
 
 export default defineConfig({
   plugins: [twindPlugin(twindConfig)],
@@ -83,16 +83,16 @@ export default defineConfig({
 ```
 
 ```ts main.ts
-import { start } from "$fresh/server.ts";
-import manifest from "./fresh.gen.ts";
-import config from "./fresh.config.ts";
+import { start } from '$fresh/server.ts';
+import manifest from './fresh.gen.ts';
+import config from './fresh.config.ts';
 
 await start(manifest, config);
 ```
 
 ```ts dev.ts
-import dev from "$fresh/dev.ts";
-import config from "./fresh.config.ts";
+import dev from '$fresh/dev.ts';
+import config from './fresh.config.ts';
 
-await dev(import.meta.url, "./main.ts", config);
+await dev(import.meta.url, './main.ts', config);
 ```

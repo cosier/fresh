@@ -25,11 +25,11 @@ jobs:
 
       - name: Build step
         working-directory: ./www
-        run: "deno task build" # 📝 Update the build command(s) if necessary
+        run: 'deno task build' # 📝 Update the build command(s) if necessary
 
       - name: Upload to Deno Deploy
         uses: denoland/deployctl@v1
         with:
-          project: "fresh" # 📝 Update the deploy project name if necessary
-          entrypoint: "./www/main.ts" # 📝 Update the entrypoint if necessary
-          root: "."
+          project: 'fresh' # 📝 Update the deploy project name if necessary
+          entrypoint: './www/main.ts' # 📝 Update the entrypoint if necessary
+          root: '.'

@@ -1,5 +1,5 @@
-import { useSignal } from "@preact/signals";
-import { useEffect } from "preact/hooks";
+import { useSignal } from '@preact/signals';
+import { useEffect } from 'preact/hooks';
 
 export default function LazyLink(props: { links: string[] }) {
   const sig = useSignal(false);
@@ -9,10 +9,10 @@ export default function LazyLink(props: { links: string[] }) {
   }, []);
 
   return (
-    <div class="island">
+    <div class='island'>
       {sig.value
         ? (
-          <ul class="revived">
+          <ul class='revived'>
             {props.links.map((link) => {
               return (
                 <li key={link}>

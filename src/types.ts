@@ -10,12 +10,12 @@ declare global {
       /**
        * Alternative url to fetch partials from on `<a>` or `<form>` tags
        */
-      "f-partial"?: string | SignalLike<string>;
+      'f-partial'?: string | SignalLike<string>;
       /**
        * Enable or disable client side navigation and partials for this
        * particular node and its children.
        */
-      "f-client-nav"?: boolean | SignalLike<boolean>;
+      'f-client-nav'?: boolean | SignalLike<boolean>;
     }
   }
 }

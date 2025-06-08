@@ -3,9 +3,9 @@ export default function Test(props: { message: string }) {
     <div>
       <p>{props.message}</p>
       <img
-        id="img-in-island"
-        src="/image.png"
-        srcset="/image.png 1x"
+        id='img-in-island'
+        src='/image.png'
+        srcset='/image.png 1x'
         height={130}
       />
     </div>

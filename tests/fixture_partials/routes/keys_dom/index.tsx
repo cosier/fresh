@@ -1,23 +1,23 @@
-import { Partial } from "$fresh/runtime.ts";
-import { Fader } from "../../islands/Fader.tsx";
-import Stateful from "../../islands/Stateful.tsx";
+import { Partial } from '$fresh/runtime.ts';
+import { Fader } from '../../islands/Fader.tsx';
+import Stateful from '../../islands/Stateful.tsx';
 
 export default function SlotDemo() {
   return (
     <div>
-      <Partial name="slot-1">
+      <Partial name='slot-1'>
         <Fader>
           <p>Initial content</p>
           <ul>
             {[
-              <li key="A" class="list-A">
-                <Stateful id="A" />
+              <li key='A' class='list-A'>
+                <Stateful id='A' />
               </li>,
-              <li key="B" class="list-B">
-                <Stateful id="B" />
+              <li key='B' class='list-B'>
+                <Stateful id='B' />
               </li>,
-              <li key="C" class="list-C">
-                <Stateful id="C" />
+              <li key='C' class='list-C'>
+                <Stateful id='C' />
               </li>,
             ]}
           </ul>
@@ -25,9 +25,9 @@ export default function SlotDemo() {
       </Partial>
       <p>
         <a
-          class="swap-link"
-          href="/keys_dom/injected"
-          f-partial="/keys_dom/swap"
+          class='swap-link'
+          href='/keys_dom/injected'
+          f-partial='/keys_dom/swap'
         >
           swap
         </a>

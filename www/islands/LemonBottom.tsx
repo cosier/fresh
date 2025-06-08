@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "preact/hooks";
-import { useSignal } from "@preact/signals";
-import { WaveTank } from "../components/WaveTank.ts";
+import { useEffect, useRef } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
+import { WaveTank } from '../components/WaveTank.ts';
 
 function easeInCirc(x: number) {
   return 1 - Math.sqrt(1 - Math.pow(x, 2));
@@ -26,7 +26,7 @@ function LemonBottom() {
     [width.value, 0],
     [width.value, 100],
   ];
-  const springsPath = `${points.map((x) => x.join(",")).join(" ")}`;
+  const springsPath = `${points.map((x) => x.join(',')).join(' ')}`;
 
   function updateJuice(timestamp: number) {
     const amp = 40;
@@ -57,7 +57,7 @@ function LemonBottom() {
 
   function resize() {
     width.value = document.body.clientWidth;
-    lemonTop = document.querySelector("#lemon-top");
+    lemonTop = document.querySelector('#lemon-top');
     lemonTopLeft = lemonTop ? lemonTop.getBoundingClientRect().left + 25 : 50;
   }
 
@@ -79,18 +79,18 @@ function LemonBottom() {
 
   useEffect(() => {
     const mediaQuery = globalThis.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      '(prefers-reduced-motion: reduce)',
     );
     if (mediaQuery.matches) {
       return;
     }
 
     requestIdRef.current = requestAnimationFrame(update);
-    globalThis.addEventListener("resize", resize);
+    globalThis.addEventListener('resize', resize);
     resize();
 
     return () => {
-      globalThis.removeEventListener("resize", resize);
+      globalThis.removeEventListener('resize', resize);
       if (requestIdRef.current !== undefined) {
         cancelAnimationFrame(requestIdRef.current);
       }
@@ -99,16 +99,16 @@ function LemonBottom() {
 
   return (
     <svg
-      width="100%"
-      height="100px"
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      style="margin-top: -60px"
+      width='100%'
+      height='100px'
+      viewBox='0 0 100 100'
+      preserveAspectRatio='none'
+      style='margin-top: -60px'
     >
       <polygon
         points={springsPath}
-        fill="white"
-        transform="translate(0, 50)"
+        fill='white'
+        transform='translate(0, 50)'
       >
       </polygon>
     </svg>

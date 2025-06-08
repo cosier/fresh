@@ -1,4 +1,4 @@
-import { Signal } from "@preact/signals";
+import { Signal } from '@preact/signals';
 
 export default function BooleanButton({ signal }: { signal: Signal }) {
   return (

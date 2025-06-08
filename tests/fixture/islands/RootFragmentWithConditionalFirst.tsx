@@ -1,4 +1,4 @@
-import { useSignal } from "@preact/signals";
+import { useSignal } from '@preact/signals';
 
 export default function RootFragmentWithConditionalFirst() {
   const shown = useSignal(false);
@@ -9,7 +9,7 @@ export default function RootFragmentWithConditionalFirst() {
       Hello
       <div
         onClick={() => shown.value = true}
-        id="root-fragment-conditional-first-click-me"
+        id='root-fragment-conditional-first-click-me'
       >
         World
       </div>

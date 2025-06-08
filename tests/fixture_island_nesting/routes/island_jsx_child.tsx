@@ -1,8 +1,8 @@
-import Island from "../islands/Island.tsx";
+import Island from '../islands/Island.tsx';
 
 export default function Home() {
   return (
-    <div id="page">
+    <div id='page'>
       <Island>
         <p>it works</p>
       </Island>

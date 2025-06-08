@@ -1,10 +1,10 @@
-import { defineRoute } from "$fresh/src/server/defines.ts";
+import { defineRoute } from '$fresh/src/server/defines.ts';
 
 export default defineRoute(() => {
-  return new Response("", {
+  return new Response('', {
     status: 302,
     headers: {
-      Location: "/keys",
+      Location: '/keys',
     },
   });
 });

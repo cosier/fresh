@@ -1,22 +1,18 @@
-import { dirname, fromFileUrl, isAbsolute, join, JSONC } from "./deps.ts";
-import { FromManifestConfig, Manifest } from "./mod.ts";
-import { DEFAULT_RENDER_FN } from "./render.ts";
-import {
-  DenoConfig,
-  InternalFreshState,
-  ResolvedFreshConfig,
-} from "./types.ts";
+import { dirname, fromFileUrl, isAbsolute, join, JSONC } from './deps.ts';
+import { FromManifestConfig, Manifest } from './mod.ts';
+import { DEFAULT_RENDER_FN } from './render.ts';
+import { DenoConfig, InternalFreshState, ResolvedFreshConfig } from './types.ts';
 
 export async function readDenoConfig(
   directory: string,
 ): Promise<{ config: DenoConfig; path: string }> {
   let dir = directory;
   while (true) {
-    for (const name of ["deno.json", "deno.jsonc"]) {
+    for (const name of ['deno.json', 'deno.jsonc']) {
       const path = join(dir, name);
       try {
         const file = await Deno.readTextFile(path);
-        if (name.endsWith(".jsonc")) {
+        if (name.endsWith('.jsonc')) {
           return { config: JSONC.parse(file) as DenoConfig, path };
         } else {
           return { config: JSON.parse(file), path };
@@ -38,7 +34,7 @@ export async function readDenoConfig(
 }
 
 function isObject(value: unknown) {
-  return value !== null && typeof value === "object" &&
+  return value !== null && typeof value === 'object' &&
     !Array.isArray(value);
 }
 
@@ -49,13 +45,13 @@ export async function getInternalFreshState(
   const base = dirname(fromFileUrl(manifest.baseUrl));
   const { config: denoJson, path: denoJsonPath } = await readDenoConfig(base);
 
-  if (typeof denoJson.importMap !== "string" && !isObject(denoJson.imports)) {
+  if (typeof denoJson.importMap !== 'string' && !isObject(denoJson.imports)) {
     throw new Error(
       "deno.json must contain an 'importMap' or 'imports' property.",
     );
   }
 
-  const isLegacyDev = Deno.env.get("__FRSH_LEGACY_DEV") === "true";
+  const isLegacyDev = Deno.env.get('__FRSH_LEGACY_DEV') === 'true';
 
   /**
    * assume a basePath is declared like this:
@@ -63,15 +59,15 @@ export async function getInternalFreshState(
    * it must start with a slash, and not have a trailing slash
    */
 
-  let basePath = "";
+  let basePath = '';
   if (config.router?.basePath) {
     basePath = config.router?.basePath;
-    if (!basePath.startsWith("/")) {
+    if (!basePath.startsWith('/')) {
       throw new TypeError(
         `"basePath" option must start with "/". Received: "${basePath}"`,
       );
     }
-    if (basePath.endsWith("/")) {
+    if (basePath.endsWith('/')) {
       throw new TypeError(
         `"basePath" option must not end with "/". Received: "${basePath}"`,
       );
@@ -83,13 +79,11 @@ export async function getInternalFreshState(
     build: {
       outDir: config.build?.outDir
         ? parseFileOrUrl(config.build.outDir, base)
-        : join(base, "_fresh"),
-      target: config.build?.target ?? ["chrome99", "firefox99", "safari15"],
+        : join(base, '_fresh'),
+      target: config.build?.target ?? ['chrome99', 'firefox99', 'safari15'],
     },
     plugins: config.plugins ?? [],
-    staticDir: config.staticDir
-      ? parseFileOrUrl(config.staticDir, base)
-      : join(base, "static"),
+    staticDir: config.staticDir ? parseFileOrUrl(config.staticDir, base) : join(base, 'static'),
     render: config.render ?? DEFAULT_RENDER_FN,
     router: config.router,
     server: config.server ?? {},
@@ -133,7 +127,7 @@ export async function getInternalFreshState(
 }
 
 function parseFileOrUrl(input: string, base: string) {
-  if (input.startsWith("file://")) {
+  if (input.startsWith('file://')) {
     return fromFileUrl(input);
   } else if (!isAbsolute(input)) {
     return join(base, input);

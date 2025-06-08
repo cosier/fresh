@@ -1,7 +1,7 @@
-import { colors, fromFileUrl } from "./deps.ts";
+import { colors, fromFileUrl } from './deps.ts';
 
 function tabs2Spaces(str: string) {
-  return str.replace(/^\t+/, (tabs) => "  ".repeat(tabs.length));
+  return str.replace(/^\t+/, (tabs) => '  '.repeat(tabs.length));
 }
 
 /**
@@ -17,7 +17,7 @@ export function createCodeFrame(
   const before = 2;
   const after = 3;
 
-  const lines = text.split("\n");
+  const lines = text.split('\n');
 
   // Check if specified range is valid
   if (lines.length <= lineNum || lines[lineNum].length < columnNum) {
@@ -32,7 +32,7 @@ export function createCodeFrame(
   //  999 | asdf
   // 1000 | asdjadfjsa
   const maxLineNum = String(end).length;
-  const padding = " ".repeat(maxLineNum);
+  const padding = ' '.repeat(maxLineNum);
 
   // Normalize all indentation (=tabs) to use 2 spaces. We need to
   // apply the difference to the marker position to move it back in
@@ -54,8 +54,8 @@ export function createCodeFrame(
     activeLine.length - lines[lineNum].length + columnNum,
   );
 
-  const sep = colors.dim("|");
-  let out = "";
+  const sep = colors.dim('|');
+  let out = '';
 
   for (let i = 0; i < spaceLines.length; i++) {
     const line = spaceLines[i];
@@ -65,11 +65,11 @@ export function createCodeFrame(
 
     // Line where the error occurred
     if (i === lineNum - start) {
-      out += colors.red(">") +
+      out += colors.red('>') +
         ` ${currentLine} ${sep} ${line}\n`;
 
-      const columnMarker = colors.bold(colors.red("^"));
-      out += `  ${padding} ${sep} ${" ".repeat(count)}${columnMarker}\n`;
+      const columnMarker = colors.bold(colors.red('^'));
+      out += `  ${padding} ${sep} ${' '.repeat(count)}${columnMarker}\n`;
     } else {
       out += `  ${currentLine} ${sep} ${line}\n`;
     }
@@ -86,16 +86,16 @@ export interface StackFrame {
   column: number;
 }
 export function getFirstUserFile(stack: string): StackFrame | undefined {
-  const lines = stack.split("\n");
+  const lines = stack.split('\n');
   for (let i = 0; i < lines.length; i++) {
     const match = lines[i].match(STACK_FRAME);
     if (match && match) {
-      const fnName = match[1] ?? "";
+      const fnName = match[1] ?? '';
       const file = match[2];
       const line = +match[3];
       const column = +match[4];
 
-      if (file.startsWith("file://")) {
+      if (file.startsWith('file://')) {
         return {
           fnName,
           file,

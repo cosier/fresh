@@ -1,5 +1,5 @@
-import { Handlers, PageProps } from "$fresh/server.ts";
-import { TestState } from "../_app.tsx";
+import { Handlers, PageProps } from '$fresh/server.ts';
+import { TestState } from '../_app.tsx';
 
 export const handler: Handlers<boolean> = {
   GET(_, ctx) {

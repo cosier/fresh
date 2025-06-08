@@ -1,4 +1,4 @@
-import FooBar from "../islands/Foo.Bar.tsx";
+import FooBar from '../islands/Foo.Bar.tsx';
 
 export default function Page() {
   return <FooBar />;

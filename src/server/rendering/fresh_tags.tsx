@@ -1,15 +1,10 @@
-import { bundleAssetUrl } from "../constants.ts";
-import { RenderState } from "./state.ts";
-import { htmlEscapeJsonString } from "../htmlescape.ts";
-import { serialize } from "../serializer.ts";
-import {
-  Plugin,
-  PluginRenderLink,
-  PluginRenderResult,
-  PluginRenderStyleTag,
-} from "../types.ts";
-import { ContentSecurityPolicy, nonce } from "../../runtime/csp.ts";
-import { h } from "preact";
+import { bundleAssetUrl } from '../constants.ts';
+import { RenderState } from './state.ts';
+import { htmlEscapeJsonString } from '../htmlescape.ts';
+import { serialize } from '../serializer.ts';
+import { Plugin, PluginRenderLink, PluginRenderResult, PluginRenderStyleTag } from '../types.ts';
+import { ContentSecurityPolicy, nonce } from '../../runtime/csp.ts';
+import { h } from 'preact';
 
 export type SerializedState = [islands: unknown[], plugins: unknown[]];
 
@@ -71,7 +66,7 @@ export function renderFreshTags(
   }
 
   // The inline script that will hydrate the page.
-  let script = "";
+  let script = '';
 
   // Serialize the state into the <script id="__FRSH_STATE-<uuid>"> tag and generate the
   // inline script to deserialize it. This script starts by deserializing the
@@ -92,11 +87,11 @@ export function renderFreshTags(
     requiresDeserializer = res.requiresDeserializer;
 
     if (res.requiresDeserializer) {
-      const url = addImport("deserializer.js");
+      const url = addImport('deserializer.js');
       script += `import { deserialize } from "${url}";`;
     }
     if (res.hasSignals) {
-      const url = addImport("signals.js");
+      const url = addImport('signals.js');
       script += `import { signal } from "${url}";`;
     }
     script += `const ST = document.getElementById("${stateId}").textContent;`;
@@ -117,8 +112,7 @@ export function renderFreshTags(
   if (pluginScripts.length > 0) {
     // Use `reportError` if available, otherwise throw in a different event
     // loop tick to avoid halting the current script.
-    script +=
-      `function runPlugin(fn,args){try{fn(args)}catch(err){setTimeout(() => {throw err})}}`;
+    script += `function runPlugin(fn,args){try{fn(args)}catch(err){setTimeout(() => {throw err})}}`;
   }
   for (const [pluginName, entrypoint, i] of pluginScripts) {
     const url = addImport(`plugin-${pluginName}-${entrypoint}.js`);
@@ -129,19 +123,19 @@ export function renderFreshTags(
     renderState.partialCount > 0;
   if (needsMainScript) {
     // Load the main.js script
-    const url = addImport("main.js");
+    const url = addImport('main.js');
     script += `import { revive } from "${url}";`;
   }
 
   // Finally, it loads all island scripts and hydrates the islands using the
   // reviver from the "main" script.
-  let islandRegistry = "";
+  let islandRegistry = '';
   const islandMapping: Record<string, { url: string; export: string }> = {};
   if (renderState.encounteredIslands.size > 0) {
     // Prepare the inline script that loads and revives the islands
     for (const island of renderState.encounteredIslands) {
       const url = addImport(`island-${island.name}.js`);
-      script += island.exportName === "default"
+      script += island.exportName === 'default'
         ? `import ${island.name}_${island.exportName} from "${url}";`
         : `import { ${island.exportName} as ${island.name}_${island.exportName} } from "${url}";`;
       islandRegistry += `${island.id}:${island.name}_${island.exportName},`;
@@ -163,32 +157,29 @@ export function renderFreshTags(
     const escapedData = htmlEscapeJsonString(
       JSON.stringify({
         islands: islandMapping,
-        signals: hasSignals ? addImport("signals.js") : null,
-        deserializer: requiresDeserializer
-          ? addImport("deserializer.js")
-          : null,
+        signals: hasSignals ? addImport('signals.js') : null,
+        deserializer: requiresDeserializer ? addImport('deserializer.js') : null,
       }),
     );
-    const nonce = renderState.csp ? ` nonce="${renderState.getNonce()}"` : "";
+    const nonce = renderState.csp ? ` nonce="${renderState.getNonce()}"` : '';
     opts.bodyHtml +=
       `<script id="__FRSH_PARTIAL_DATA_${renderState.renderUuid}" type="application/json"${nonce}>${escapedData}</script>`;
   }
-  if (script !== "") {
-    opts.bodyHtml +=
-      `<script type="module" nonce="${renderState.getNonce()}">${script}</script>`;
+  if (script !== '') {
+    opts.bodyHtml += `<script type="module" nonce="${renderState.getNonce()}">${script}</script>`;
   }
 
   if (opts.styles.length > 0) {
-    const node = h("style", {
-      id: "__FRSH_STYLE",
-      dangerouslySetInnerHTML: { __html: opts.styles.join("\n") },
+    const node = h('style', {
+      id: '__FRSH_STYLE',
+      dangerouslySetInnerHTML: { __html: opts.styles.join('\n') },
     });
 
     renderState.headVNodes.splice(0, 0, node);
   }
 
   for (const style of styleTags) {
-    const node = h("style", {
+    const node = h('style', {
       id: style.id,
       media: style.media,
       dangerouslySetInnerHTML: { __html: style.cssText },
@@ -197,7 +188,7 @@ export function renderFreshTags(
   }
 
   for (const link of linkTags) {
-    const node = h("link", link);
+    const node = h('link', link);
     renderState.headVNodes.splice(0, 0, node);
   }
 

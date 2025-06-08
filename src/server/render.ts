@@ -1,4 +1,4 @@
-import { h, VNode } from "preact";
+import { h, VNode } from 'preact';
 import {
   AppModule,
   AsyncLayout,
@@ -13,15 +13,15 @@ import {
   RenderFunction,
   Route,
   UnknownPage,
-} from "./types.ts";
-import { NONE, UNSAFE_INLINE } from "../runtime/csp.ts";
-import { ContentSecurityPolicy } from "../runtime/csp.ts";
-import { RenderState } from "./rendering/state.ts";
-import { renderHtml, renderOuterDocument } from "./rendering/template.tsx";
-import { renderFreshTags } from "./rendering/fresh_tags.tsx";
-import { DEV_ERROR_OVERLAY_URL } from "./constants.ts";
-import { colors } from "./deps.ts";
-import { withBase } from "./router.ts";
+} from './types.ts';
+import { NONE, UNSAFE_INLINE } from '../runtime/csp.ts';
+import { ContentSecurityPolicy } from '../runtime/csp.ts';
+import { RenderState } from './rendering/state.ts';
+import { renderHtml, renderOuterDocument } from './rendering/template.tsx';
+import { renderFreshTags } from './rendering/fresh_tags.tsx';
+import { DEV_ERROR_OVERLAY_URL } from './constants.ts';
+import { colors } from './deps.ts';
+import { withBase } from './router.ts';
 
 export const DEFAULT_RENDER_FN: RenderFunction = (_ctx, render) => {
   render();
@@ -112,8 +112,8 @@ function defaultCsp() {
 export function checkAsyncComponent<T>(
   component: unknown,
 ): component is AsyncRoute<T> | AsyncLayout<T> {
-  return typeof component === "function" &&
-    component.constructor.name === "AsyncFunction";
+  return typeof component === 'function' &&
+    component.constructor.name === 'AsyncFunction';
 }
 
 /**
@@ -162,9 +162,7 @@ export async function render<Data>(
     state,
   };
 
-  const csp: ContentSecurityPolicy | undefined = opts.route.csp
-    ? defaultCsp()
-    : undefined;
+  const csp: ContentSecurityPolicy | undefined = opts.route.csp ? defaultCsp() : undefined;
   if (csp) {
     // Clear the csp
     const newCsp = defaultCsp();
@@ -176,7 +174,7 @@ export async function render<Data>(
     crypto.randomUUID(),
     url,
     opts.route.pattern,
-    opts.lang ?? "en",
+    opts.lang ?? 'en',
   );
 
   const context = opts.context;
@@ -333,8 +331,8 @@ export async function render<Data>(
   }
 
   const idx = renderState.headVNodes.findIndex((vnode) =>
-    vnode !== null && typeof vnode === "object" && "type" in vnode &&
-    props !== null && vnode.type === "title"
+    vnode !== null && typeof vnode === 'object' && 'type' in vnode &&
+    props !== null && vnode.type === 'title'
   );
   if (idx !== -1) {
     renderState.docTitle = renderState.headVNodes[idx] as VNode<
@@ -365,22 +363,22 @@ export async function render<Data>(
   if (opts.context.config.dev) {
     const devErrorUrl = withBase(DEV_ERROR_OVERLAY_URL, basePath);
     if (error !== undefined && url.pathname !== devErrorUrl) {
-      const url = new URL(devErrorUrl, "https://localhost/");
+      const url = new URL(devErrorUrl, 'https://localhost/');
       if (error instanceof Error) {
         let message = error.message;
-        const idx = message.indexOf("\n");
+        const idx = message.indexOf('\n');
         if (idx > -1) message = message.slice(0, idx);
-        url.searchParams.append("message", message);
+        url.searchParams.append('message', message);
         if (error.stack) {
           const stack = colors.stripAnsiCode(error.stack);
-          url.searchParams.append("stack", stack);
+          url.searchParams.append('stack', stack);
         }
       } else {
-        url.searchParams.append("message", String(error));
+        url.searchParams.append('message', String(error));
       }
       if (opts.codeFrame) {
         const codeFrame = colors.stripAnsiCode(opts.codeFrame);
-        url.searchParams.append("code-frame", codeFrame);
+        url.searchParams.append('code-frame', codeFrame);
       }
 
       result.bodyHtml +=

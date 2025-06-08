@@ -8,7 +8,7 @@ export default function PropIsland(
   },
 ) {
   return (
-    <pre class="pre-props">
+    <pre class='pre-props'>
       {JSON.stringify({
         number: props.number,
         string: props.string,

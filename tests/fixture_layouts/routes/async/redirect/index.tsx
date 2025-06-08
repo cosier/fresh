@@ -1,4 +1,4 @@
-import { RouteContext } from "$fresh/server.ts";
+import { RouteContext } from '$fresh/server.ts';
 
 export default async function AsyncRedirectPage(
   req: Request,
@@ -6,7 +6,7 @@ export default async function AsyncRedirectPage(
 ) {
   await new Promise((r) => setTimeout(r, 10));
   return (
-    <div class="async-sub-page">
+    <div class='async-sub-page'>
       <p>Async Redirect page</p>
     </div>
   );

@@ -1,8 +1,8 @@
-import { type FreshContext } from "$fresh/server.ts";
-import type { Event } from "$ga4";
-import { GA4Report, isDocument, isServerError } from "$ga4";
+import { type FreshContext } from '$fresh/server.ts';
+import type { Event } from '$ga4';
+import { GA4Report, isDocument, isServerError } from '$ga4';
 
-const GA4_MEASUREMENT_ID = Deno.env.get("GA4_MEASUREMENT_ID");
+const GA4_MEASUREMENT_ID = Deno.env.get('GA4_MEASUREMENT_ID');
 
 let showedMissingEnvWarning = false;
 
@@ -17,7 +17,7 @@ function ga4(
     if (!showedMissingEnvWarning) {
       showedMissingEnvWarning = true;
       console.warn(
-        "GA4_MEASUREMENT_ID environment variable not set. Google Analytics reporting disabled.",
+        'GA4_MEASUREMENT_ID environment variable not set. Google Analytics reporting disabled.',
       );
     }
     return;
@@ -36,9 +36,9 @@ function ga4(
     }
 
     let event: Event | null = null;
-    const contentType = response.headers.get("content-type");
+    const contentType = response.headers.get('content-type');
     if (/text\/html/.test(contentType!)) {
-      event = { name: "page_view", params: {} }; // Probably an old browser.
+      event = { name: 'page_view', params: {} }; // Probably an old browser.
     }
 
     if (event == null && error == null) {
@@ -49,7 +49,7 @@ function ga4(
     let exceptionEvent;
     if (error != null) {
       exceptionEvent = {
-        name: "exception",
+        name: 'exception',
         params: {
           description: String(error),
           fatal: isServerError(response),
@@ -91,7 +91,7 @@ export async function handler(
     res = new Response(resp.body, { status: resp.status, headers });
     return res;
   } catch (e) {
-    res = new Response("Internal Server Error", {
+    res = new Response('Internal Server Error', {
       status: 500,
     });
     err = e;

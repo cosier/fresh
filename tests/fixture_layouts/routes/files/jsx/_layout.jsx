@@ -1,8 +1,8 @@
-import { h } from "preact";
+import { h } from 'preact';
 
 export default function JsxLayout({ Component }) {
   return (
-    <div class="jsx-layout">
+    <div class='jsx-layout'>
       <Component />
     </div>
   );

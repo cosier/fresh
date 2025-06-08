@@ -1,45 +1,45 @@
-import { Partial } from "$fresh/runtime.ts";
-import CounterA from "../../islands/CounterA.tsx";
-import { Fader } from "../../islands/Fader.tsx";
+import { Partial } from '$fresh/runtime.ts';
+import CounterA from '../../islands/CounterA.tsx';
+import { Fader } from '../../islands/Fader.tsx';
 
 export default function ModeDemo() {
   return (
     <div>
-      <Partial name="slot-1">
+      <Partial name='slot-1'>
         <Fader>
-          <p class="status-initial">Initial content</p>
+          <p class='status-initial'>Initial content</p>
           <CounterA />
         </Fader>
       </Partial>
       <p>
         <a
-          class="replace-link"
-          href="/mode/injected"
-          f-partial="/mode/replace"
+          class='replace-link'
+          href='/mode/injected'
+          f-partial='/mode/replace'
         >
           replace
         </a>
       </p>
       <p>
         <a
-          class="append-link"
-          href="/mode/injected"
-          f-partial="/mode/append"
+          class='append-link'
+          href='/mode/injected'
+          f-partial='/mode/append'
         >
           append
         </a>
       </p>
       <p>
         <a
-          class="prepend-link"
-          href="/mode/injected"
-          f-partial="/mode/prepend"
+          class='prepend-link'
+          href='/mode/injected'
+          f-partial='/mode/prepend'
         >
           prepend
         </a>
       </p>
 
-      <pre id="logs" />
+      <pre id='logs' />
     </div>
   );
 }

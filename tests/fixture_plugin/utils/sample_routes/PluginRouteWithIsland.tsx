@@ -1,5 +1,5 @@
-import Island from "../../islands/Island.tsx";
-import IslandFromPlugin from "../sample_islands/IslandFromPlugin.tsx";
+import Island from '../../islands/Island.tsx';
+import IslandFromPlugin from '../sample_islands/IslandFromPlugin.tsx';
 
 export default function IslandPluginComponent() {
   return (

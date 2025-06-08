@@ -1,6 +1,6 @@
-import { ComponentChildren } from "preact";
-import { AsyncLayout, AsyncRoute, FreshConfig, RouteContext } from "./types.ts";
-import { checkAsyncComponent } from "./render.ts";
+import { ComponentChildren } from 'preact';
+import { AsyncLayout, AsyncRoute, FreshConfig, RouteContext } from './types.ts';
+import { checkAsyncComponent } from './render.ts';
 
 export function defineConfig(config: FreshConfig): FreshConfig {
   return config;

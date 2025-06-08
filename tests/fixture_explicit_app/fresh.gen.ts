@@ -2,19 +2,19 @@
 // This file SHOULD be checked into source version control.
 // This file is automatically updated during development when running `dev.ts`.
 
-import * as $_app from "./routes/_app.tsx";
-import * as $head from "./routes/head.tsx";
-import * as $index from "./routes/index.tsx";
-import * as $title from "./routes/title.tsx";
+import * as $_app from './routes/_app.tsx';
+import * as $head from './routes/head.tsx';
+import * as $index from './routes/index.tsx';
+import * as $title from './routes/title.tsx';
 
-import { type Manifest } from "$fresh/server.ts";
+import { type Manifest } from '$fresh/server.ts';
 
 const manifest = {
   routes: {
-    "./routes/_app.tsx": $_app,
-    "./routes/head.tsx": $head,
-    "./routes/index.tsx": $index,
-    "./routes/title.tsx": $title,
+    './routes/_app.tsx': $_app,
+    './routes/head.tsx': $head,
+    './routes/index.tsx': $index,
+    './routes/title.tsx': $title,
   },
   islands: {},
   baseUrl: import.meta.url,

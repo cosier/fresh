@@ -18,7 +18,7 @@ properties, e.g. `ctx.state.loggedIn = true`, but you can also replace the
 entire object like `ctx.state = { loggedIn: true }`.
 
 ```ts routes/_middleware.ts
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 interface State {
   data: string;
@@ -28,9 +28,9 @@ export async function handler(
   req: Request,
   ctx: FreshContext<State>,
 ) {
-  ctx.state.data = "myData";
+  ctx.state.data = 'myData';
   const resp = await ctx.next();
-  resp.headers.set("server", "fresh server");
+  resp.headers.set('server', 'fresh server');
   return resp;
 }
 ```
@@ -100,7 +100,7 @@ It should be noted that `middleware` has access to route parameters. If you're
 running a fictitious `routes/[tenant]/admin/_middleware.ts` like this:
 
 ```ts routes/[tenant]/admin/_middleware.ts
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export async function handler(_req: Request, ctx: FreshContext) {
   const currentTenant = ctx.params.tenant;
@@ -136,7 +136,7 @@ export interface FreshContext<State = Record<string, unknown>> {
 and `router.DestinationKind` is defined like this:
 
 ```ts
-export type DestinationKind = "internal" | "static" | "route" | "notFound";
+export type DestinationKind = 'internal' | 'static' | 'route' | 'notFound';
 ```
 
 This is useful if you want your middleware to only run when a request is headed
@@ -148,7 +148,7 @@ Initiate a new Fresh project (`deno run -A -r https://fresh.deno.dev/`) and then
 create a `_middleware.ts` file in the `routes` folder like this:
 
 ```ts routes/_middleware.ts
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export async function handler(req: Request, ctx: FreshContext) {
   console.log(ctx.destination);
@@ -205,7 +205,7 @@ If you want to redirect a request from a middleware, you can do so by returning:
 
 ```ts
 export function handler(req: Request): Response {
-  return Response.redirect("https://example.com", 307);
+  return Response.redirect('https://example.com', 307);
 }
 ```
 
@@ -214,9 +214,9 @@ redirect. You can also redirect to a relative path by doing:
 
 ```ts
 export function handler(req: Request): Response {
-  return new Response("", {
+  return new Response('', {
     status: 307,
-    headers: { Location: "/my/new/relative/path" },
+    headers: { Location: '/my/new/relative/path' },
   });
 }
 ```

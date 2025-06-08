@@ -1,6 +1,6 @@
-import { Handlers, PageProps, RouteConfig } from "$fresh/server.ts";
-import { IsPartialInContextState } from "./_middleware.ts";
-import { Partial } from "$fresh/runtime.ts";
+import { Handlers, PageProps, RouteConfig } from '$fresh/server.ts';
+import { IsPartialInContextState } from './_middleware.ts';
+import { Partial } from '$fresh/runtime.ts';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,
@@ -23,7 +23,7 @@ export default function Home(
   };
   if (props.data) {
     return (
-      <Partial name="slot-1">
+      <Partial name='slot-1'>
         <pre>{JSON.stringify(result, null, 2)}</pre>
       </Partial>
     );

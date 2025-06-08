@@ -1,4 +1,4 @@
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers<unknown, { data: string }> = {
   GET(req) {
@@ -6,7 +6,7 @@ export const handler: Handlers<unknown, { data: string }> = {
     return new Response(null, {
       status: 302,
       headers: {
-        "Location": url.origin,
+        'Location': url.origin,
       },
     });
   },

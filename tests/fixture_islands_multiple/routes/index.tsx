@@ -1,9 +1,9 @@
-import Single from "../islands/Single.tsx";
-import { Multiple1, Multiple2 } from "../islands/Multiple.tsx";
+import Single from '../islands/Single.tsx';
+import { Multiple1, Multiple2 } from '../islands/Multiple.tsx';
 import MultipleDefault, {
   MultipleDefault1,
   MultipleDefault2,
-} from "../islands/MultipleDefault.tsx";
+} from '../islands/MultipleDefault.tsx';
 
 export default function Home() {
   return (

@@ -1,5 +1,5 @@
-import { Signal } from "@preact/signals";
-import { ComponentChildren } from "preact";
+import { Signal } from '@preact/signals';
+import { ComponentChildren } from 'preact';
 
 export interface IslandConditionalProps {
   show: Signal<boolean>;
@@ -10,7 +10,7 @@ export default function IslandConditional(
   { show, children }: IslandConditionalProps,
 ) {
   return (
-    <div class="island">
+    <div class='island'>
       {show.value ? <p>island content</p> : <>{children}</>}
     </div>
   );

@@ -1,4 +1,4 @@
-import { Handlers, PageProps } from "$fresh/server.ts";
+import { Handlers, PageProps } from '$fresh/server.ts';
 
 interface Data extends Record<string, unknown> {
   info: string;
@@ -10,15 +10,15 @@ export default function Page({ data }: PageProps<Data>) {
 
 export const handler: Handlers<Data> = {
   GET(req, { render }) {
-    if (req.headers.get("accept")?.includes("text/html")) {
+    if (req.headers.get('accept')?.includes('text/html')) {
       return render({
-        info: "intercepted",
+        info: 'intercepted',
       });
     } else {
-      return new Response("This is plain text");
+      return new Response('This is plain text');
     }
   },
   POST() {
-    return new Response("POST response");
+    return new Response('POST response');
   },
 };

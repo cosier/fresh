@@ -1,13 +1,8 @@
-import { contentType, extname, SEPARATOR, STATUS_CODE } from "./deps.ts";
-import * as router from "./router.ts";
-import { FreshConfig, FreshContext, Manifest } from "./mod.ts";
-import {
-  ALIVE_URL,
-  DEV_CLIENT_URL,
-  DEV_ERROR_OVERLAY_URL,
-  JS_PREFIX,
-} from "./constants.ts";
-import { BUILD_ID, DENO_DEPLOYMENT_ID } from "./build_id.ts";
+import { contentType, extname, SEPARATOR, STATUS_CODE } from './deps.ts';
+import * as router from './router.ts';
+import { FreshConfig, FreshContext, Manifest } from './mod.ts';
+import { ALIVE_URL, DEV_CLIENT_URL, DEV_ERROR_OVERLAY_URL, JS_PREFIX } from './constants.ts';
+import { BUILD_ID, DENO_DEPLOYMENT_ID } from './build_id.ts';
 
 import {
   ErrorPage,
@@ -21,36 +16,27 @@ import {
   ServeHandlerInfo,
   UnknownPage,
   UnknownRenderFunction,
-} from "./types.ts";
-import { render as internalRender } from "./render.ts";
-import {
-  ContentSecurityPolicy,
-  ContentSecurityPolicyDirectives,
-  SELF,
-} from "../runtime/csp.ts";
-import { ASSET_CACHE_BUST_KEY, INTERNAL_PREFIX } from "../runtime/utils.ts";
-import { Builder, BuildSnapshot, EsbuildBuilder } from "../build/mod.ts";
-import { setAllIslands } from "./rendering/preact_hooks.ts";
-import { getCodeFrame } from "./code_frame.ts";
-import { getInternalFreshState } from "./config.ts";
-import {
-  composeMiddlewares,
-  ROOT_BASE_ROUTE,
-  selectSharedRoutes,
-  toBaseRoute,
-} from "./compose.ts";
-import { extractRoutes, FsExtractResult } from "./fs_extract.ts";
-import { loadAotSnapshot } from "../build/aot_snapshot.ts";
-import { ErrorOverlay } from "./error_overlay.tsx";
-import { withBase } from "./router.ts";
-import { PARTIAL_SEARCH_PARAM } from "../constants.ts";
-import TailwindErrorPage from "./tailwind_aot_error_page.tsx";
+} from './types.ts';
+import { render as internalRender } from './render.ts';
+import { ContentSecurityPolicy, ContentSecurityPolicyDirectives, SELF } from '../runtime/csp.ts';
+import { ASSET_CACHE_BUST_KEY, INTERNAL_PREFIX } from '../runtime/utils.ts';
+import { Builder, BuildSnapshot, EsbuildBuilder } from '../build/mod.ts';
+import { setAllIslands } from './rendering/preact_hooks.ts';
+import { getCodeFrame } from './code_frame.ts';
+import { getInternalFreshState } from './config.ts';
+import { composeMiddlewares, ROOT_BASE_ROUTE, selectSharedRoutes, toBaseRoute } from './compose.ts';
+import { extractRoutes, FsExtractResult } from './fs_extract.ts';
+import { loadAotSnapshot } from '../build/aot_snapshot.ts';
+import { ErrorOverlay } from './error_overlay.tsx';
+import { withBase } from './router.ts';
+import { PARTIAL_SEARCH_PARAM } from '../constants.ts';
+import TailwindErrorPage from './tailwind_aot_error_page.tsx';
 
 // TODO: Completed type clashes in older Deno versions
 // deno-lint-ignore no-explicit-any
 const DEFAULT_CONN_INFO: any = {
-  localAddr: { transport: "tcp", hostname: "localhost", port: 8080 },
-  remoteAddr: { transport: "tcp", hostname: "localhost", port: 1234 },
+  localAddr: { transport: 'tcp', hostname: 'localhost', port: 8080 },
+  remoteAddr: { transport: 'tcp', hostname: 'localhost', port: 1234 },
 };
 
 // deno-lint-ignore no-explicit-any
@@ -71,7 +57,7 @@ export async function getServerContext(state: InternalFreshState) {
 
   if (config.dev) {
     // Ensure that debugging hooks are set up for SSR rendering
-    await import("preact/debug");
+    await import('preact/debug');
   }
 
   // Plugins are already instantiated in build mode
@@ -193,14 +179,14 @@ export class ServerContext {
       // spec, but there is no behavior defined for that. Practically all
       // servers normalize the pathname of a URL to not include double
       // forward slashes.
-      url.pathname = url.pathname.replaceAll(/\/+/g, "/");
+      url.pathname = url.pathname.replaceAll(/\/+/g, '/');
 
       const aliveUrl = basePath + ALIVE_URL;
 
       if (isDev) {
         // Live reload: Send updates to browser
         if (url.pathname === aliveUrl) {
-          if (req.headers.get("upgrade") !== "websocket") {
+          if (req.headers.get('upgrade') !== 'websocket') {
             return new Response(null, { status: 501 });
           }
 
@@ -211,10 +197,10 @@ export class ServerContext {
           // and forth.
           const { response, socket } = Deno.upgradeWebSocket(req);
 
-          socket.addEventListener("open", () => {
+          socket.addEventListener('open', () => {
             socket.send(
               JSON.stringify({
-                type: "initial-state",
+                type: 'initial-state',
                 revision: _self.#revision,
               }),
             );
@@ -225,9 +211,9 @@ export class ServerContext {
           url.pathname === withBase(DEV_CLIENT_URL, basePath) ||
           url.pathname === withBase(`${DEV_CLIENT_URL}.map`, basePath)
         ) {
-          const bundlePath = (url.pathname.endsWith(".map"))
-            ? "fresh_dev_client.js.map"
-            : "fresh_dev_client.js";
+          const bundlePath = (url.pathname.endsWith('.map'))
+            ? 'fresh_dev_client.js.map'
+            : 'fresh_dev_client.js';
 
           return _self.#bundleAssetRoute(bundlePath);
         }
@@ -237,25 +223,25 @@ export class ServerContext {
       // slash counterpart.
       // Ex: /about/ -> /about
       if (
-        url.pathname.length > 1 && url.pathname.endsWith("/") &&
+        url.pathname.length > 1 && url.pathname.endsWith('/') &&
         !trailingSlashEnabled
       ) {
         // Remove trailing slashes
-        const path = url.pathname.replace(/\/+$/, "");
+        const path = url.pathname.replace(/\/+$/, '');
         const location = `${path}${url.search}`;
         return new Response(null, {
           status: STATUS_CODE.TemporaryRedirect,
           headers: { location },
         });
-      } else if (trailingSlashEnabled && !url.pathname.endsWith("/")) {
+      } else if (trailingSlashEnabled && !url.pathname.endsWith('/')) {
         // If the last element of the path has a "." it's a file
-        const isFile = url.pathname.split("/").at(-1)?.includes(".");
+        const isFile = url.pathname.split('/').at(-1)?.includes('.');
 
         // If the path uses the internal prefix, don't redirect it
         const isInternal = url.pathname.startsWith(INTERNAL_PREFIX);
 
         if (!isFile && !isInternal) {
-          url.pathname += "/";
+          url.pathname += '/';
           return Response.redirect(url, STATUS_CODE.PermanentRedirect);
         }
       }
@@ -275,7 +261,7 @@ export class ServerContext {
         remoteAddr: connInfo.remoteAddr,
         state: {},
         isPartial: url.searchParams.has(PARTIAL_SEARCH_PARAM),
-        destination: "route",
+        destination: 'route',
         error: undefined,
         codeFrame: undefined,
         Component: NOOP_COMPONENT,
@@ -285,7 +271,7 @@ export class ServerContext {
           ctx.data = data;
           return await renderNotFound(req, ctx);
         },
-        route: "",
+        route: '',
         get pattern() {
           return ctx.route;
         },
@@ -297,14 +283,14 @@ export class ServerContext {
   }
 
   #maybeBuildSnapshot(): BuildSnapshot | null {
-    if ("build" in this.#builder || this.#builder instanceof Promise) {
+    if ('build' in this.#builder || this.#builder instanceof Promise) {
       return null;
     }
     return this.#builder;
   }
 
   async buildSnapshot() {
-    if ("build" in this.#builder) {
+    if ('build' in this.#builder) {
       const builder = this.#builder;
       this.#builder = builder.build();
       try {
@@ -355,16 +341,16 @@ export class ServerContext {
       const { localUrl, path, size, contentType, etag } of this.#extractResult
         .staticFiles
     ) {
-      staticRoutes[path.replaceAll(SEPARATOR, "/")] = {
+      staticRoutes[path.replaceAll(SEPARATOR, '/')] = {
         baseRoute: toBaseRoute(path),
         methods: {
-          "HEAD": this.#staticFileHandler(
+          'HEAD': this.#staticFileHandler(
             localUrl,
             size,
             contentType,
             etag,
           ),
-          "GET": this.#staticFileHandler(
+          'GET': this.#staticFileHandler(
             localUrl,
             size,
             contentType,
@@ -396,7 +382,7 @@ export class ServerContext {
       ) => {
         return async (data?: Data, options?: RenderOptions) => {
           if (route.component === undefined) {
-            throw new Error("This page does not have a component to render.");
+            throw new Error('This page does not have a component to render.');
           }
           const layouts = selectSharedRoutes(
             route.baseRoute,
@@ -434,12 +420,12 @@ export class ServerContext {
 
     for (const route of this.#extractResult.routes) {
       if (
-        this.#state.config.router?.trailingSlash && route.pattern != "/"
+        this.#state.config.router?.trailingSlash && route.pattern != '/'
       ) {
-        route.pattern += "/";
+        route.pattern += '/';
       }
       const createRender = genRender(route, STATUS_CODE.OK);
-      if (typeof route.handler === "function") {
+      if (typeof route.handler === 'function') {
         routes[route.pattern] = {
           baseRoute: route.baseRoute,
           methods: {
@@ -484,8 +470,8 @@ export class ServerContext {
       error,
     ) => {
       console.error(
-        "%cAn error occurred during route handling or page rendering.",
-        "color:red",
+        '%cAn error occurred during route handling or page rendering.',
+        'color:red',
       );
       let codeFrame: string | undefined;
       if (this.#dev && error instanceof Error) {
@@ -522,7 +508,7 @@ export class ServerContext {
                 appWrapper: false,
                 csp: false,
                 url: req.url,
-                name: "error overlay route",
+                name: 'error overlay route',
                 handler: (_req: Request, ctx: FreshContext) => ctx.render(),
                 baseRoute,
                 pattern: baseRoute,
@@ -556,15 +542,15 @@ export class ServerContext {
     if (
       !this.#state.config.dev &&
       this.#state.loadSnapshot && !this.#state.didLoadSnapshot &&
-      this.#state.config.plugins.some((plugin) => plugin.name === "tailwind")
+      this.#state.config.plugins.some((plugin) => plugin.name === 'tailwind')
     ) {
       if (DENO_DEPLOYMENT_ID !== undefined) {
         // Don't fail hard here and instead rewrite all routes to a special
         // error route. Otherwise the first user experience of deploying a
         // Fresh project would be pretty disruptive
         console.error(
-          "%cError: Ahead of time builds not configured but required by the tailwindcss plugin.\nTo resolve this error, set up ahead of time builds: https://fresh.deno.dev/docs/concepts/ahead-of-time-builds",
-          "color: red",
+          '%cError: Ahead of time builds not configured but required by the tailwindcss plugin.\nTo resolve this error, set up ahead of time builds: https://fresh.deno.dev/docs/concepts/ahead-of-time-builds',
+          'color: red',
         );
         console.log();
 
@@ -577,10 +563,10 @@ export class ServerContext {
           inheritLayouts: false,
           component: TailwindErrorPage,
           csp: false,
-          name: "tailwind_error_route",
-          pattern: "*",
-          url: "",
-          baseRoute: toBaseRoute("*"),
+          name: 'tailwind_error_route',
+          pattern: '*',
+          url: '',
+          baseRoute: toBaseRoute('*'),
           handler: (_req: Request, ctx: FreshContext) => ctx.render(),
         }, STATUS_CODE.InternalServerError);
         otherHandler = (req, ctx) => {
@@ -591,7 +577,7 @@ export class ServerContext {
         // Not on Deno Deploy. The user likely forgot to run `deno task build`
         console.warn(
           '%cNo pre-compiled tailwind styles found.\n\nDid you forget to run "deno task build" prior to starting the production server?',
-          "color: yellow",
+          'color: yellow',
         );
       }
     }
@@ -619,22 +605,22 @@ export class ServerContext {
         });
       }
       const headers = new Headers({
-        "content-type": contentType,
+        'content-type': contentType,
         etag,
-        vary: "If-None-Match",
+        vary: 'If-None-Match',
       });
       if (key !== null) {
-        headers.set("Cache-Control", "public, max-age=31536000, immutable");
+        headers.set('Cache-Control', 'public, max-age=31536000, immutable');
       }
-      const ifNoneMatch = req.headers.get("if-none-match");
-      if (ifNoneMatch === etag || ifNoneMatch === "W/" + etag) {
+      const ifNoneMatch = req.headers.get('if-none-match');
+      if (ifNoneMatch === etag || ifNoneMatch === 'W/' + etag) {
         return new Response(null, { status: 304, headers });
-      } else if (req.method === "HEAD") {
-        headers.set("content-length", String(size));
+      } else if (req.method === 'HEAD') {
+        headers.set('content-length', String(size));
         return new Response(null, { status: 200, headers });
       } else {
         const file = await Deno.open(localUrl);
-        headers.set("content-length", String(size));
+        headers.set('content-length', String(size));
         return new Response(file.readable, { headers });
       }
     };
@@ -646,13 +632,13 @@ export class ServerContext {
     if (!contents) return new Response(null, { status: 404 });
 
     const headers: Record<string, string> = {
-      "Cache-Control": this.#dev
-        ? "no-cache, no-store, max-age=0, must-revalidate"
-        : "public, max-age=604800, immutable",
+      'Cache-Control': this.#dev
+        ? 'no-cache, no-store, max-age=0, must-revalidate'
+        : 'public, max-age=604800, immutable',
     };
 
     const type = contentType(extname(filePath));
-    if (type) headers["Content-Type"] = type;
+    if (type) headers['Content-Type'] = type;
 
     return new Response(contents, {
       status: 200,
@@ -676,7 +662,7 @@ const createRenderNotFound = (
   return async (req, ctx) => {
     const notFound = extractResult.notFound;
     if (!notFound.component) {
-      return sendResponse(["Not found.", "", undefined], {
+      return sendResponse(['Not found.', '', undefined], {
         status: STATUS_CODE.NotFound,
         isDev: dev,
         statusText: undefined,
@@ -718,7 +704,7 @@ const createRenderNotFound = (
 // Normalize a path for use in a URL. Returns null if the path is unparsable.
 export function normalizeURLPath(path: string): string | null {
   try {
-    const pathUrl = new URL("file:///");
+    const pathUrl = new URL('file:///');
     pathUrl.pathname = path;
     return pathUrl.pathname;
   } catch {
@@ -732,10 +718,10 @@ function serializeCSPDirectives(csp: ContentSecurityPolicyDirectives): string {
     .map(([k, v]: [string, string | string[]]) => {
       // Turn camel case into snake case.
       const key = k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-      const value = Array.isArray(v) ? v.join(" ") : v;
+      const value = Array.isArray(v) ? v.join(' ') : v;
       return `${key} ${value}`;
     })
-    .join("; ");
+    .join('; ');
 }
 
 function collectEntrypoints(
@@ -743,7 +729,7 @@ function collectEntrypoints(
   islands: Island[],
   plugins: Plugin[],
 ): Record<string, string> {
-  const entrypointBase = "../runtime/entrypoints";
+  const entrypointBase = '../runtime/entrypoints';
   const entryPoints: Record<string, string> = {
     main: dev
       ? import.meta.resolve(`${entrypointBase}/main_dev.ts`)
@@ -758,7 +744,7 @@ function collectEntrypoints(
   }
 
   try {
-    import.meta.resolve("@preact/signals");
+    import.meta.resolve('@preact/signals');
     entryPoints.signals = import.meta.resolve(`${entrypointBase}/signals.ts`);
   } catch {
     // @preact/signals is not in the import map
@@ -788,8 +774,8 @@ function sendResponse(
 ) {
   const [body, uuid, csp] = resp;
   const headers: Headers = new Headers({
-    "content-type": "text/html; charset=utf-8",
-    "x-fresh-uuid": uuid,
+    'content-type': 'text/html; charset=utf-8',
+    'x-fresh-uuid': uuid,
   });
 
   if (csp) {
@@ -801,9 +787,9 @@ function sendResponse(
     }
     const directive = serializeCSPDirectives(csp.directives);
     if (csp.reportOnly) {
-      headers.set("content-security-policy-report-only", directive);
+      headers.set('content-security-policy-report-only', directive);
     } else {
-      headers.set("content-security-policy", directive);
+      headers.set('content-security-policy', directive);
     }
   }
 

@@ -1,8 +1,8 @@
-import { VNode } from "preact";
-import { BUILD_ID } from "./build_id.ts";
+import { VNode } from 'preact';
+import { BUILD_ID } from './build_id.ts';
 
-export const INTERNAL_PREFIX = "/_frsh";
-export const ASSET_CACHE_BUST_KEY = "__frsh_c";
+export const INTERNAL_PREFIX = '/_frsh';
+export const ASSET_CACHE_BUST_KEY = '__frsh_c';
 
 /**
  * Returns true when the current runtime is the browser and false otherwise. This is used for guard runtime-dependent code.
@@ -20,7 +20,7 @@ export const ASSET_CACHE_BUST_KEY = "__frsh_c";
  *
  * Without this guard, alert pauses the server until return is pressed in the console.
  */
-export const IS_BROWSER = typeof document !== "undefined";
+export const IS_BROWSER = typeof document !== 'undefined';
 
 /**
  * Create a "locked" asset path. This differs from a plain path in that it is
@@ -28,11 +28,11 @@ export const IS_BROWSER = typeof document !== "undefined";
  * served with a very long cache lifetime (1 year).
  */
 export function asset(path: string): string {
-  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
   try {
-    const url = new URL(path, "https://freshassetcache.local");
+    const url = new URL(path, 'https://freshassetcache.local');
     if (
-      url.protocol !== "https:" || url.host !== "freshassetcache.local" ||
+      url.protocol !== 'https:' || url.host !== 'freshassetcache.local' ||
       url.searchParams.has(ASSET_CACHE_BUST_KEY)
     ) {
       return path;
@@ -50,37 +50,37 @@ export function asset(path: string): string {
 
 /** Apply the `asset` function to urls in a `srcset` attribute. */
 export function assetSrcSet(srcset: string): string {
-  if (srcset.includes("(")) return srcset; // Bail if the srcset contains complicated syntax.
-  const parts = srcset.split(",");
+  if (srcset.includes('(')) return srcset; // Bail if the srcset contains complicated syntax.
+  const parts = srcset.split(',');
   const constructed = [];
   for (const part of parts) {
     const trimmed = part.trimStart();
     const leadingWhitespace = part.length - trimmed.length;
-    if (trimmed === "") return srcset; // Bail if the srcset is malformed.
-    let urlEnd = trimmed.indexOf(" ");
+    if (trimmed === '') return srcset; // Bail if the srcset is malformed.
+    let urlEnd = trimmed.indexOf(' ');
     if (urlEnd === -1) urlEnd = trimmed.length;
     const leading = part.substring(0, leadingWhitespace);
     const url = trimmed.substring(0, urlEnd);
     const trailing = trimmed.substring(urlEnd);
     constructed.push(leading + asset(url) + trailing);
   }
-  return constructed.join(",");
+  return constructed.join(',');
 }
 
 export function assetHashingHook(
   vnode: VNode<{
     src?: string;
     srcset?: string;
-    ["data-fresh-disable-lock"]?: boolean;
+    ['data-fresh-disable-lock']?: boolean;
   }>,
 ) {
-  if (vnode.type === "img" || vnode.type === "source") {
+  if (vnode.type === 'img' || vnode.type === 'source') {
     const { props } = vnode;
-    if (props["data-fresh-disable-lock"]) return;
-    if (typeof props.src === "string") {
+    if (props['data-fresh-disable-lock']) return;
+    if (typeof props.src === 'string') {
       props.src = asset(props.src);
     }
-    if (typeof props.srcset === "string") {
+    if (typeof props.srcset === 'string') {
       props.srcset = assetSrcSet(props.srcset);
     }
   }

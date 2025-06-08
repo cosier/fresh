@@ -1,4 +1,4 @@
-import InsertCssrules from "../islands/InsertCssrules.tsx";
+import InsertCssrules from '../islands/InsertCssrules.tsx';
 
 export default function Home() {
   return (

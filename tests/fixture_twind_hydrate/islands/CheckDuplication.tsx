@@ -1,7 +1,7 @@
 // https://github.com/denoland/fresh/pull/1050
-import { useEffect } from "preact/hooks";
-import { cmpCssRules } from "../utils/utils.ts";
-import { useSignal } from "@preact/signals";
+import { useEffect } from 'preact/hooks';
+import { cmpCssRules } from '../utils/utils.ts';
+import { useSignal } from '@preact/signals';
 
 /**
  * Returns a cssrulelist of styleElement matching the selector.
@@ -18,7 +18,7 @@ export default function CheckDuplication() {
   // Init
   useEffect(() => {
     // get <style id="__FRSH_TWIND">
-    cssRulesFRSHTWIND.value = getCssrules("#__FRSH_TWIND");
+    cssRulesFRSHTWIND.value = getCssrules('#__FRSH_TWIND');
 
     // get <style data-twind="claimed">
     // see https://github.com/tw-in-js/twind/blob/main/packages/core/src/sheets.ts#L5-L16
@@ -28,7 +28,7 @@ export default function CheckDuplication() {
   });
 
   return (
-    <div class="p-2">
+    <div class='p-2'>
       {/* At least one class is required in the islands for hydrate to work. */}
       <h2>Check duplicated cssrules</h2>
 
@@ -38,7 +38,7 @@ export default function CheckDuplication() {
           return (
             <div>
               <p>Error :</p>
-              <p id="numDuplicates">
+              <p id='numDuplicates'>
                 {`${
                   cmpCssRules(
                     cssRulesFRSHTWIND.value,
@@ -52,9 +52,9 @@ export default function CheckDuplication() {
         } else if (
           cssRulesFRSHTWIND.value != null && cssRulesClaimed.value == null
         ) {
-          return <p id="okNoDuplicates">Ok : No duplicates</p>;
+          return <p id='okNoDuplicates'>Ok : No duplicates</p>;
         } else {
-          return <p id="errorNoExistsRules">Error : Cssrules does not exist</p>;
+          return <p id='errorNoExistsRules'>Error : Cssrules does not exist</p>;
         }
       })()}
     </div>

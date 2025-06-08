@@ -1,15 +1,15 @@
-import { Partial } from "$fresh/runtime.ts";
+import { Partial } from '$fresh/runtime.ts';
 
 export default function ModeDemo() {
   return (
     <div f-client-nav>
-      <Partial name="body">
-        <p class="status">default content</p>
+      <Partial name='body'>
+        <p class='status'>default content</p>
       </Partial>
       <p>
         <a
-          class="update-link"
-          href="/error_404/asdf"
+          class='update-link'
+          href='/error_404/asdf'
         >
           update
         </a>

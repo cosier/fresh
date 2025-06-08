@@ -1,14 +1,14 @@
-import { Plugin } from "$fresh/server.ts";
+import { Plugin } from '$fresh/server.ts';
 
 export function middlewarePlugin(): Plugin {
   return {
-    name: "mw-plugin",
+    name: 'mw-plugin',
     middlewares: [
       {
-        path: "/",
+        path: '/',
         middleware: {
           handler: (req, ctx) => {
-            console.log("hey", req.url);
+            console.log('hey', req.url);
             return ctx.next();
           },
         },

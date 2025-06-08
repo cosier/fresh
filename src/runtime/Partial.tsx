@@ -1,4 +1,4 @@
-import { ComponentChildren, VNode } from "preact";
+import { ComponentChildren, VNode } from 'preact';
 
 export interface PartialProps {
   children?: ComponentChildren;
@@ -10,11 +10,11 @@ export interface PartialProps {
    * Define how the new HTML should be applied.
    * @default {"replace"}
    */
-  mode?: "replace" | "prepend" | "append";
+  mode?: 'replace' | 'prepend' | 'append';
 }
 
 export function Partial(props: PartialProps): VNode {
   // deno-lint-ignore no-explicit-any
   return props.children as any;
 }
-Partial.displayName = "Partial";
+Partial.displayName = 'Partial';

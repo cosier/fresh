@@ -1,13 +1,9 @@
-import { stringify, virtual } from "$fresh/plugins/twindv1_deps.ts";
-import { Plugin } from "$fresh/server.ts";
+import { stringify, virtual } from '$fresh/plugins/twindv1_deps.ts';
+import { Plugin } from '$fresh/server.ts';
 
-import {
-  Options,
-  setup,
-  STYLE_ELEMENT_ID,
-} from "$fresh/plugins/twindv1/shared.ts";
+import { Options, setup, STYLE_ELEMENT_ID } from '$fresh/plugins/twindv1/shared.ts';
 
-import { BaseTheme } from "$fresh/plugins/twindv1_deps.ts";
+import { BaseTheme } from '$fresh/plugins/twindv1_deps.ts';
 export type { Options };
 
 export default function twindv1<Theme extends BaseTheme = BaseTheme>(
@@ -16,18 +12,18 @@ export default function twindv1<Theme extends BaseTheme = BaseTheme>(
   const sheet = virtual(true);
   setup(options, sheet);
   const main = `data:application/javascript,import hydrate from "${
-    new URL("./twindv1/main.ts", import.meta.url).href
+    new URL('./twindv1/main.ts', import.meta.url).href
   }";
 import options from "${options.selfURL}";
 export default function(state) { hydrate(options, state); }`;
   return {
-    name: "twind",
-    entrypoints: { "main": main },
+    name: 'twind',
+    entrypoints: { 'main': main },
     async renderAsync(ctx) {
       await ctx.renderAsync();
       const cssText = stringify(sheet.target);
       return {
-        scripts: [{ entrypoint: "main", state: [] }],
+        scripts: [{ entrypoint: 'main', state: [] }],
         styles: [{ cssText, id: STYLE_ELEMENT_ID }],
       };
     },

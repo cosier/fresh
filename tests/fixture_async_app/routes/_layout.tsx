@@ -1,5 +1,5 @@
-import { FreshContext } from "$fresh/server.ts";
-import { delay } from "$std/async/delay.ts";
+import { FreshContext } from '$fresh/server.ts';
+import { delay } from '$std/async/delay.ts';
 
 export default async function AsyncLayout(
   req: Request,
@@ -7,7 +7,7 @@ export default async function AsyncLayout(
 ) {
   await delay(10);
   return (
-    <div class="layout">
+    <div class='layout'>
       <p>Async layout</p>
       <ctx.Component />
     </div>

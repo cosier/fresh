@@ -161,13 +161,13 @@ anything with CSP. We include a stylesheet to confirm that our sheet correctly
 styles the response.
 
 ```tsx routes/noCSP.tsx
-import { RouteContext } from "$fresh/server.ts";
+import { RouteContext } from '$fresh/server.ts';
 
 export default function Home(req: Request, ctx: RouteContext) {
   return (
     <>
       <h1>This page doesn't use CSP at all. Styles will be applied.</h1>
-      <link rel="stylesheet" type="text/css" href="example.css" />
+      <link rel='stylesheet' type='text/css' href='example.css' />
     </>
   );
 }
@@ -187,20 +187,20 @@ stylesheet, due to the header that Fresh produces. We get a `(blocked:csp)`
 status when the browser tries to request this resource.
 
 ```tsx routes/incorrectCSP.tsx
-import { RouteConfig, RouteContext } from "$fresh/server.ts";
-import { useCSP } from "$fresh/runtime.ts";
+import { RouteConfig, RouteContext } from '$fresh/server.ts';
+import { useCSP } from '$fresh/runtime.ts';
 
 export default function Home(req: Request, ctx: RouteContext) {
   useCSP((csp) => {
     if (!csp.directives.styleSrc) {
       csp.directives.styleSrc = [];
     }
-    csp.directives.styleSrc.push("http://www.example.com");
+    csp.directives.styleSrc.push('http://www.example.com');
   });
   return (
     <>
       <h1>This page violates our configured CSP. Styles won't be applied.</h1>
-      <link rel="stylesheet" type="text/css" href="example.css" />
+      <link rel='stylesheet' type='text/css' href='example.css' />
     </>
   );
 }
@@ -222,20 +222,20 @@ Let's fix our simple mistake and use the correct URL. Everything is working
 correctly here.
 
 ```tsx routes/correctCSP.tsx
-import { RouteConfig, RouteContext } from "$fresh/server.ts";
-import { useCSP } from "$fresh/runtime.ts";
+import { RouteConfig, RouteContext } from '$fresh/server.ts';
+import { useCSP } from '$fresh/runtime.ts';
 
 export default function Home(req: Request, ctx: RouteContext) {
   useCSP((csp) => {
     if (!csp.directives.styleSrc) {
       csp.directives.styleSrc = [];
     }
-    csp.directives.styleSrc.push("http://localhost:8000/example.css");
+    csp.directives.styleSrc.push('http://localhost:8000/example.css');
   });
   return (
     <>
       <h1>This page adheres to our configured CSP. Styles will be applied.</h1>
-      <link rel="stylesheet" type="text/css" href="example.css" />
+      <link rel='stylesheet' type='text/css' href='example.css' />
     </>
   );
 }
@@ -256,24 +256,23 @@ This page adheres to our configured CSP. Styles will be applied.
 What happens if we forget to use a `RouteConfig` in our route?
 
 ```tsx routes/cspNoRouteConfig.tsx
-import { RouteContext } from "$fresh/server.ts";
-import { useCSP } from "$fresh/runtime.ts";
+import { RouteContext } from '$fresh/server.ts';
+import { useCSP } from '$fresh/runtime.ts';
 
 export default function Home(req: Request, ctx: RouteContext) {
   useCSP((csp) => {
     if (!csp.directives.styleSrc) {
       csp.directives.styleSrc = [];
     }
-    csp.directives.styleSrc.push("http://www.example.com");
+    csp.directives.styleSrc.push('http://www.example.com');
   });
   return (
     <>
       <h1>
-        This page violates our configured CSP. But we don't have a{" "}
-        <code>RouteConfig</code>{" "}
+        This page violates our configured CSP. But we don't have a <code>RouteConfig</code>{' '}
         enabled, so Fresh doesn't know to use the CSP. Styles will be applied.
       </h1>
-      <link rel="stylesheet" type="text/css" href="example.css" />
+      <link rel='stylesheet' type='text/css' href='example.css' />
     </>
   );
 }
@@ -295,8 +294,8 @@ then the browser will ignore the CSP headers and log any issues to the
 `reportUri` destination.
 
 ```tsx routes/incorrectCSPwithReport.tsx
-import { RouteConfig, RouteContext } from "$fresh/server.ts";
-import { useCSP } from "$fresh/runtime.ts";
+import { RouteConfig, RouteContext } from '$fresh/server.ts';
+import { useCSP } from '$fresh/runtime.ts';
 
 export default function Home(req: Request, ctx: RouteContext) {
   useCSP((csp) => {
@@ -304,16 +303,15 @@ export default function Home(req: Request, ctx: RouteContext) {
     if (!csp.directives.styleSrc) {
       csp.directives.styleSrc = [];
     }
-    csp.directives.reportUri = "http://localhost:8000/reportHandler";
-    csp.directives.styleSrc.push("http://www.example.com");
+    csp.directives.reportUri = 'http://localhost:8000/reportHandler';
+    csp.directives.styleSrc.push('http://www.example.com');
   });
   return (
     <>
       <h1>
-        This page violates our configured CSP. But we're using "reportOnly".
-        Styles will be applied.
+        This page violates our configured CSP. But we're using "reportOnly". Styles will be applied.
       </h1>
-      <link rel="stylesheet" type="text/css" href="example.css" />
+      <link rel='stylesheet' type='text/css' href='example.css' />
     </>
   );
 }
@@ -324,14 +322,14 @@ export const config: RouteConfig = {
 ```
 
 ```ts routes/reportHandler.ts
-import { FreshContext } from "$fresh/server.ts";
+import { FreshContext } from '$fresh/server.ts';
 
 export const handler = {
   async POST(req: Request, _ctx: FreshContext) {
     const body = await req.json();
     const report = JSON.stringify(body, null, 2);
 
-    await Deno.writeTextFile("./csp-reports.txt", report + "\n", {
+    await Deno.writeTextFile('./csp-reports.txt', report + '\n', {
       append: true,
     });
     return new Response(null, { status: 200 });

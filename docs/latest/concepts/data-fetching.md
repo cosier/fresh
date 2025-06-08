@@ -21,7 +21,7 @@ export const handler: Handlers<Project> = {
     const project = await db.projects.findOne({ id: ctx.params.id });
     if (!project) {
       return ctx.renderNotFound({
-        message: "Project does not exist",
+        message: 'Project does not exist',
       });
     }
     return ctx.render(project);

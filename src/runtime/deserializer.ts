@@ -1,4 +1,4 @@
-export const KEY = "_f";
+export const KEY = '_f';
 
 interface Signal<T> {
   peek(): T;
@@ -15,12 +15,12 @@ function b64decode(b64: string): Uint8Array {
   return bytes;
 }
 
-const INVALID_REFERENCE_ERROR = "Invalid reference";
+const INVALID_REFERENCE_ERROR = 'Invalid reference';
 
 function getPropertyFromPath(o: object, path: string[]): object {
   for (const key of path) {
     if (key === null) continue;
-    if (key !== "value" && !Object.hasOwn(o, key)) {
+    if (key !== 'value' && !Object.hasOwn(o, key)) {
       throw new Error(INVALID_REFERENCE_ERROR);
     }
     // deno-lint-ignore no-explicit-any
@@ -34,19 +34,19 @@ export function deserialize(
   signal?: <T>(a: T) => Signal<T>,
 ): unknown {
   function reviver(this: unknown, _key: string, value: unknown): unknown {
-    if (typeof value === "object" && value && KEY in value) {
+    if (typeof value === 'object' && value && KEY in value) {
       // deno-lint-ignore no-explicit-any
       const v: any = value;
-      if (v[KEY] === "s") {
+      if (v[KEY] === 's') {
         return signal!(v.v);
       }
-      if (v[KEY] === "b") {
+      if (v[KEY] === 'b') {
         return BigInt(v.d);
       }
-      if (v[KEY] === "u8a") {
+      if (v[KEY] === 'u8a') {
         return b64decode(v.d);
       }
-      if (v[KEY] === "l") {
+      if (v[KEY] === 'l') {
         const val = v.v;
         val[KEY] = v.k;
         return val;
@@ -64,7 +64,7 @@ export function deserialize(
       // set the reference to the target object
       const parent = getPropertyFromPath(v, refPath.slice(0, -1));
       const key = refPath[refPath.length - 1]!;
-      if (key !== "value" && !Object.hasOwn(parent, key)) {
+      if (key !== 'value' && !Object.hasOwn(parent, key)) {
         throw new Error(INVALID_REFERENCE_ERROR);
       }
       // deno-lint-ignore no-explicit-any

@@ -19,7 +19,7 @@ This example demonstrates how to handle `multipart/form-data` `<form>`
 submissions:
 
 ```tsx routes/subscribe.tsx
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   async GET(req, ctx) {
@@ -27,13 +27,13 @@ export const handler: Handlers = {
   },
   async POST(req, ctx) {
     const form = await req.formData();
-    const email = form.get("email")?.toString();
+    const email = form.get('email')?.toString();
 
     // Add email to list.
 
     // Redirect user to thank you page.
     const headers = new Headers();
-    headers.set("location", "/thanks-for-subscribing");
+    headers.set('location', '/thanks-for-subscribing');
     return new Response(null, {
       status: 303, // See Other
       headers,
@@ -44,9 +44,9 @@ export const handler: Handlers = {
 export default function Subscribe() {
   return (
     <>
-      <form method="post">
-        <input type="email" name="email" value="" />
-        <button type="submit">Subscribe</button>
+      <form method='post'>
+        <input type='email' name='email' value='' />
+        <button type='submit'>Subscribe</button>
       </form>
     </>
   );
@@ -63,7 +63,7 @@ File uploads can be handled in a very similar manner to the example above. Note
 that this time, we have to explicitly declare the form's encoding.
 
 ```tsx routes/subscribe.tsx
-import { Handlers, type PageProps } from "$fresh/server.ts";
+import { Handlers, type PageProps } from '$fresh/server.ts';
 
 interface Props {
   message: string | null;
@@ -77,7 +77,7 @@ export const handler: Handlers<Props> = {
   },
   async POST(req, ctx) {
     const form = await req.formData();
-    const file = form.get("my-file") as File;
+    const file = form.get('my-file') as File;
 
     if (!file) {
       return ctx.render({
@@ -100,9 +100,9 @@ export default function Upload(props: PageProps<Props>) {
   const { message } = props.data;
   return (
     <>
-      <form method="post" encType="multipart/form-data">
-        <input type="file" name="my-file" />
-        <button type="submit">Upload</button>
+      <form method='post' encType='multipart/form-data'>
+        <input type='file' name='my-file' />
+        <button type='submit'>Upload</button>
       </form>
       {message ? <p>{message}</p> : null}
     </>

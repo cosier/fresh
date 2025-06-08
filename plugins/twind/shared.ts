@@ -1,16 +1,16 @@
-import { JSX, options as preactOptions, VNode } from "preact";
-import { Configuration, setup as twSetup, Sheet, tw } from "twind";
+import { JSX, options as preactOptions, VNode } from 'preact';
+import { Configuration, setup as twSetup, Sheet, tw } from 'twind';
 
 type PreactOptions = typeof preactOptions & { __b?: (vnode: VNode) => void };
 
-export const STYLE_ELEMENT_ID = "__FRSH_TWIND";
+export const STYLE_ELEMENT_ID = '__FRSH_TWIND';
 
-export interface Options extends Omit<Configuration, "mode" | "sheet"> {
+export interface Options extends Omit<Configuration, 'mode' | 'sheet'> {
   /** The import.meta.url of the module defining these options. */
   selfURL: string;
 }
 
-declare module "preact" {
+declare module 'preact' {
   namespace JSX {
     interface DOMAttributes<Target extends EventTarget> {
       class?: string;
@@ -22,7 +22,7 @@ declare module "preact" {
 export function setup(options: Options, sheet: Sheet) {
   const config: Configuration = {
     ...options,
-    mode: "silent",
+    mode: 'silent',
     sheet,
   };
   twSetup(config);
@@ -34,7 +34,7 @@ export function setup(options: Options, sheet: Sheet) {
     // deno-lint-ignore no-explicit-any
     vnode: VNode<JSX.DOMAttributes<any>>,
   ) => {
-    if (typeof vnode.type === "string" && typeof vnode.props === "object") {
+    if (typeof vnode.type === 'string' && typeof vnode.props === 'object') {
       const { props } = vnode;
       const classes: string[] = [];
       if (props.class) {
@@ -46,7 +46,7 @@ export function setup(options: Options, sheet: Sheet) {
         props.className = undefined;
       }
       if (classes.length) {
-        props.class = classes.join(" ");
+        props.class = classes.join(' ');
       }
     }
 

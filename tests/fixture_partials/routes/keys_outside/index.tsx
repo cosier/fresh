@@ -1,11 +1,11 @@
-import { ComponentChildren } from "preact";
+import { ComponentChildren } from 'preact';
 
 export default function SlotDemo() {
   return (
     <div>
-      <Foo key="A">A</Foo>
-      <Foo key="B">B</Foo>
-      <Foo key="C">C</Foo>
+      <Foo key='A'>A</Foo>
+      <Foo key='B'>B</Foo>
+      <Foo key='C'>C</Foo>
     </div>
   );
 }

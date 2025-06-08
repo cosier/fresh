@@ -33,12 +33,12 @@
   line-height: 1.75;
 }
 .markdown-body:before {
-  content: "";
+  content: '';
   display: table;
 }
 .markdown-body:after {
   clear: both;
-  content: "";
+  content: '';
   display: table;
 }
 .markdown-body > :first-child {
@@ -195,19 +195,19 @@
   padding: 0;
   list-style-type: none;
 }
-.markdown-body ol[type="a"] {
+.markdown-body ol[type='a'] {
   list-style-type: lower-alpha;
 }
-.markdown-body ol[type="A"] {
+.markdown-body ol[type='A'] {
   list-style-type: upper-alpha;
 }
-.markdown-body ol[type="i"] {
+.markdown-body ol[type='i'] {
   list-style-type: lower-roman;
 }
-.markdown-body ol[type="I"] {
+.markdown-body ol[type='I'] {
   list-style-type: upper-roman;
 }
-.markdown-body ol[type="1"] {
+.markdown-body ol[type='1'] {
   list-style-type: decimal;
 }
 .markdown-body div > ol:not([type]) {
@@ -275,10 +275,10 @@
   box-sizing: content-box;
   background-color: var(--color-canvas-default);
 }
-.markdown-body img[align="right"] {
+.markdown-body img[align='right'] {
   padding-left: 20px;
 }
-.markdown-body img[align="left"] {
+.markdown-body img[align='left'] {
   padding-right: 20px;
 }
 .markdown-body .emoji {
@@ -447,10 +447,10 @@
   border-top: 0;
 }
 .markdown-body [data-footnote-ref]:before {
-  content: "[";
+  content: '[';
 }
 .markdown-body [data-footnote-ref]:after {
-  content: "]";
+  content: ']';
 }
 .markdown-body .footnotes {
   color: var(--color-fg-muted);
@@ -470,7 +470,7 @@
 }
 .markdown-body .footnotes li:target:before {
   pointer-events: none;
-  content: "";
+  content: '';
   border: 2px solid var(--color-accent-emphasis);
   border-radius: 6px;
   position: absolute;
@@ -496,7 +496,7 @@
 .markdown-body a:hover {
   text-decoration: underline;
 }
-.markdown-body img[align="center"] {
+.markdown-body img[align='center'] {
   margin: 0 auto;
 }
 .markdown-body iframe {
@@ -696,11 +696,11 @@ ol.nested li {
 }
 
 ol.nested li:before {
-  font-feature-settings: "kern" 1, "tnum" 1;
-  -webkit-font-feature-settings: "kern" 1, "tnum" 1;
-  -ms-font-feature-settings: "kern" 1, "tnum" 1;
-  -moz-font-feature-settings: "kern" 1, "tnum" 1;
-  content: counters(item, ".") ". ";
+  font-feature-settings: 'kern' 1, 'tnum' 1;
+  -webkit-font-feature-settings: 'kern' 1, 'tnum' 1;
+  -ms-font-feature-settings: 'kern' 1, 'tnum' 1;
+  -moz-font-feature-settings: 'kern' 1, 'tnum' 1;
+  content: counters(item, '.') '. ';
   counter-increment: item;
 }
 
@@ -756,8 +756,15 @@ ol.nested li:before {
   border-top-right-radius: 0 !important;
 }
 .fenced-code-title {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   font-size: 0.8125rem;
   line-height: 1;
 }

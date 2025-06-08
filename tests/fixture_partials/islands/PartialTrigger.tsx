@@ -1,5 +1,5 @@
-import { Signal } from "@preact/signals";
-import { ComponentChildren } from "preact";
+import { Signal } from '@preact/signals';
+import { ComponentChildren } from 'preact';
 
 export default function PartialTrigger(
   props: {

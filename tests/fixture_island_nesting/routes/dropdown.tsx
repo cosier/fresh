@@ -1,7 +1,4 @@
-import Dropdown, {
-  DropdownHandle,
-  DropdownMenu,
-} from "../islands/Dropdown.tsx";
+import Dropdown, { DropdownHandle, DropdownMenu } from '../islands/Dropdown.tsx';
 
 export default function Page() {
   return (
@@ -10,7 +7,7 @@ export default function Page() {
       <Dropdown>
         <DropdownHandle>Click me!</DropdownHandle>
         <DropdownMenu>
-          <p class="result">Hello Menu!</p>
+          <p class='result'>Hello Menu!</p>
         </DropdownMenu>
       </Dropdown>
     </div>

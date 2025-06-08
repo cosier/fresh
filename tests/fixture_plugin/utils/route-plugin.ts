@@ -1,9 +1,9 @@
-import { FreshContext, Plugin } from "$fresh/server.ts";
-import { handler as testMiddleware } from "./sample_routes/_middleware.ts";
-import { AppBuilder } from "./sample_routes/AppBuilder.tsx";
-import IslandPluginComponent from "./sample_routes/PluginRouteWithIsland.tsx";
-import { SimpleRoute } from "./sample_routes/simple-route.tsx";
-import AsyncRoute from "./sample_routes/async-route.tsx";
+import { FreshContext, Plugin } from '$fresh/server.ts';
+import { handler as testMiddleware } from './sample_routes/_middleware.ts';
+import { AppBuilder } from './sample_routes/AppBuilder.tsx';
+import IslandPluginComponent from './sample_routes/PluginRouteWithIsland.tsx';
+import { SimpleRoute } from './sample_routes/simple-route.tsx';
+import AsyncRoute from './sample_routes/async-route.tsx';
 export type { Options };
 
 interface Options {
@@ -36,31 +36,31 @@ export default function routePlugin(
   options: Options,
 ): Plugin<PluginMiddlewareState> {
   return {
-    name: "routePlugin",
+    name: 'routePlugin',
     middlewares: [{
       middleware: { handler: testMiddleware },
-      path: "/",
+      path: '/',
     }, {
       middleware: {
         handler: twoPointlessMiddlewares,
       },
-      path: "lots-of-middleware",
+      path: 'lots-of-middleware',
     }],
     routes: [
-      { path: "/async-route", component: AsyncRoute },
+      { path: '/async-route', component: AsyncRoute },
       {
-        path: "/_app",
+        path: '/_app',
         component: AppBuilder(options),
       },
-      { path: "no-leading-slash-here", component: SimpleRoute },
+      { path: 'no-leading-slash-here', component: SimpleRoute },
       {
-        path: "pluginroutewithisland",
+        path: 'pluginroutewithisland',
         component: IslandPluginComponent,
       },
     ],
     islands: {
       baseLocation: import.meta.url,
-      paths: ["./sample_islands/IslandFromPlugin.tsx"],
+      paths: ['./sample_islands/IslandFromPlugin.tsx'],
     },
   };
 }

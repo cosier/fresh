@@ -7,11 +7,11 @@ significant complexity to the user. Users can add plugins by importing and
 initializing them in their `main.ts` file:
 
 ```ts main.ts
-import { start } from "$fresh/server.ts";
-import manifest from "./fresh.gen.ts";
+import { start } from '$fresh/server.ts';
+import manifest from './fresh.gen.ts';
 
-import twindPlugin from "$fresh/plugins/twind.ts";
-import twindConfig from "./twind.config.js";
+import twindPlugin from '$fresh/plugins/twind.ts';
+import twindConfig from './twind.config.js';
 
 await start(manifest, {
   plugins: [
@@ -41,10 +41,10 @@ required property of a plugin is its name. Names must only contain the
 characters `a`-`z`, and `_`.
 
 ```ts
-import { Plugin } from "$fresh/server.ts";
+import { Plugin } from '$fresh/server.ts';
 
 const plugin: Plugin = {
-  name: "my_plugin",
+  name: 'my_plugin',
 };
 ```
 
@@ -174,16 +174,16 @@ the `islands/` directory. They will be processed and bundled for the browser in
 the same way.
 
 ```tsx my-island-plugin.ts
-import { Plugin } from "$fresh/server.ts";
+import { Plugin } from '$fresh/server.ts';
 
 export default function myIslandPlugin(): Plugin {
   return {
-    name: "my-island-plugin",
+    name: 'my-island-plugin',
     islands: {
       baseLocation: import.meta.url,
       paths: [
-        "./plugin/MyPluginIsland.tsx",
-        "./plugin/OtherPluginIsland.tsx",
+        './plugin/MyPluginIsland.tsx',
+        './plugin/OtherPluginIsland.tsx',
       ],
     },
   };

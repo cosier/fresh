@@ -2,11 +2,11 @@
 // This file SHOULD be checked into source version control.
 // This file is automatically updated during development when running `dev.ts`.
 
-import * as $index from "./routes/index.tsx";
+import * as $index from './routes/index.tsx';
 
 const manifest = {
   routes: {
-    "./routes/index.tsx": $index,
+    './routes/index.tsx': $index,
   },
   islands: {},
   baseUrl: import.meta.url,

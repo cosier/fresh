@@ -1,4 +1,4 @@
-import { Component } from "preact";
+import { Component } from 'preact';
 
 class ErrorBoundary extends Component {
   state = { error: null } as { error: Error | null };
@@ -8,14 +8,12 @@ class ErrorBoundary extends Component {
   }
 
   render() {
-    return this.state.error
-      ? <p>{this.state.error.message}</p>
-      : <>{this.props.children}</>;
+    return this.state.error ? <p>{this.state.error.message}</p> : <>{this.props.children}</>;
   }
 }
 
 function Thrower(): preact.JSX.Element {
-  throw new Error("it works");
+  throw new Error('it works');
 }
 
 export default function ErrorBoundaryPage() {

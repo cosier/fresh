@@ -14,22 +14,22 @@ the web page. Some uses include:
 - Including third-party JavaScript code using `<script>`
 
 ```tsx routes/index.tsx
-import { Head } from "$fresh/runtime.ts";
+import { Head } from '$fresh/runtime.ts';
 
 export default function Home() {
   return (
     <>
       <Head>
-        <meta charset="UTF-8" />
+        <meta charset='UTF-8' />
         <title>Fresh App</title>
         <meta
-          name="description"
-          content="This is a brief description of Fresh"
+          name='description'
+          content='This is a brief description of Fresh'
         />
-        <link rel="stylesheet" href="styles.css" />
-        <script src="script.js"></script>
+        <link rel='stylesheet' href='styles.css' />
+        <script src='script.js'></script>
       </Head>
-      <div class="p-4 mx-auto max-w-screen-md">
+      <div class='p-4 mx-auto max-w-screen-md'>
         <h1>Hello World</h1>
       </div>
     </>

@@ -1,5 +1,5 @@
-import { Head } from "$fresh/runtime.ts";
-import { PageProps } from "$fresh/server.ts";
+import { Head } from '$fresh/runtime.ts';
+import { PageProps } from '$fresh/server.ts';
 
 export type TestState = {
   root: string;
@@ -7,16 +7,14 @@ export type TestState = {
 };
 
 export default function App(props: PageProps<unknown, TestState>) {
-  const statefulValue = props.state?.root === "root_mw"
-    ? "The freshest framework!"
-    : "";
+  const statefulValue = props.state?.root === 'root_mw' ? 'The freshest framework!' : '';
   const specialCase = props.state?.stateInProps;
   return (
     <>
       <Head>
-        <meta name="description" content="Hello world!" />
-        <meta name="generator" content={statefulValue} />
-        {specialCase && <meta name="specialTag" content={specialCase} />}
+        <meta name='description' content='Hello world!' />
+        <meta name='generator' content={statefulValue} />
+        {specialCase && <meta name='specialTag' content={specialCase} />}
       </Head>
       <props.Component />
     </>

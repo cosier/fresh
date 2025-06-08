@@ -1,8 +1,8 @@
-import RootFragmentWithConditionalFirst from "../../islands/RootFragmentWithConditionalFirst.tsx";
+import RootFragmentWithConditionalFirst from '../../islands/RootFragmentWithConditionalFirst.tsx';
 
 export default function Home() {
   return (
-    <div id="island-parent">
+    <div id='island-parent'>
       <RootFragmentWithConditionalFirst />
     </div>
   );

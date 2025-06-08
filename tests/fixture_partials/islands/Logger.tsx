@@ -1,12 +1,12 @@
-import { ComponentChildren } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { ComponentChildren } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 
 export function Logger(props: { children?: ComponentChildren; name?: string }) {
   const mounted = useRef(false);
 
   useEffect(() => {
     mounted.current = true;
-    const logs = document.querySelector("#logs");
+    const logs = document.querySelector('#logs');
     if (logs) {
       logs.textContent += `mount ${props.name}\n`;
     }
@@ -18,8 +18,8 @@ export function Logger(props: { children?: ComponentChildren; name?: string }) {
     };
   }, []);
 
-  if (mounted.current && typeof document !== "undefined") {
-    const logs = document.querySelector("#logs");
+  if (mounted.current && typeof document !== 'undefined') {
+    const logs = document.querySelector('#logs');
     if (logs) {
       logs.textContent += `update ${props.name}\n`;
     }

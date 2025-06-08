@@ -1,4 +1,4 @@
-import Test from "../islands/Test.tsx";
+import Test from '../islands/Test.tsx';
 
 export default function EvilPage() {
   return (

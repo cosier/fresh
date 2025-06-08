@@ -1,8 +1,8 @@
-import { PassThrough } from "../islands/PassThrough.tsx";
+import { PassThrough } from '../islands/PassThrough.tsx';
 
 export default function Page() {
   return (
-    <div id="page">
+    <div id='page'>
       <PassThrough>{() => {}}</PassThrough>
     </div>
   );

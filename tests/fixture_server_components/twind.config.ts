@@ -1,4 +1,4 @@
-import * as colors from "twind/colors";
+import * as colors from 'twind/colors';
 
 export default {
   selfURL: import.meta.url,
@@ -11,7 +11,7 @@ export default {
       red: colors.red,
       white: colors.white,
       yellow: colors.yellow,
-      transparent: "transparent",
+      transparent: 'transparent',
     },
   },
 };

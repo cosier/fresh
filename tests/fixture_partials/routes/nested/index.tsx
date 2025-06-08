@@ -1,14 +1,14 @@
-import { Partial } from "$fresh/runtime.ts";
-import { ComponentChildren } from "preact";
-import { Fader } from "../../islands/Fader.tsx";
-import { Logger } from "../../islands/Logger.tsx";
+import { Partial } from '$fresh/runtime.ts';
+import { ComponentChildren } from 'preact';
+import { Fader } from '../../islands/Fader.tsx';
+import { Logger } from '../../islands/Logger.tsx';
 
 export function Inner() {
   return (
-    <Partial name="inner">
-      <Logger name="inner">
+    <Partial name='inner'>
+      <Logger name='inner'>
         <Fader>
-          <p class="status-inner">inner</p>
+          <p class='status-inner'>inner</p>
         </Fader>
       </Logger>
     </Partial>
@@ -17,10 +17,10 @@ export function Inner() {
 
 function Outer({ children }: { children: ComponentChildren }) {
   return (
-    <Partial name="outer">
-      <Logger name="outer">
+    <Partial name='outer'>
+      <Logger name='outer'>
         <Fader>
-          <p class="status-outer">outer</p>
+          <p class='status-outer'>outer</p>
 
           {children}
         </Fader>
@@ -37,19 +37,19 @@ export default function SlotDemo() {
       </Outer>
       <p>
         <button
-          class="update-outer"
-          f-partial="/nested/outer"
+          class='update-outer'
+          f-partial='/nested/outer'
         >
           update outer component
         </button>
         <button
-          class="update-inner"
-          f-partial="/nested/inner"
+          class='update-inner'
+          f-partial='/nested/inner'
         >
           update inner component
         </button>
       </p>
-      <pre id="logs" />
+      <pre id='logs' />
     </div>
   );
 }

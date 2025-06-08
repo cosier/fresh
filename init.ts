@@ -1,12 +1,7 @@
-import { basename, colors, join, parse, resolve } from "./src/dev/deps.ts";
-import { error } from "./src/dev/error.ts";
-import { collect, ensureMinDenoVersion, generate } from "./src/dev/mod.ts";
-import {
-  dotenvImports,
-  freshImports,
-  tailwindImports,
-  twindImports,
-} from "./src/dev/imports.ts";
+import { basename, colors, join, parse, resolve } from './src/dev/deps.ts';
+import { error } from './src/dev/error.ts';
+import { collect, ensureMinDenoVersion, generate } from './src/dev/mod.ts';
+import { dotenvImports, freshImports, tailwindImports, twindImports } from './src/dev/imports.ts';
 
 ensureMinDenoVersion();
 
@@ -33,12 +28,12 @@ OPTIONS:
 `;
 
 const CONFIRM_EMPTY_MESSAGE =
-  "The target directory is not empty (files could get overwritten). Do you want to continue anyway?";
+  'The target directory is not empty (files could get overwritten). Do you want to continue anyway?';
 
-const USE_VSCODE_MESSAGE = "Do you use VS Code?";
+const USE_VSCODE_MESSAGE = 'Do you use VS Code?';
 
 const flags = parse(Deno.args, {
-  boolean: ["force", "tailwind", "twind", "vscode", "docker", "help"],
+  boolean: ['force', 'tailwind', 'twind', 'vscode', 'docker', 'help'],
   default: {
     force: null,
     tailwind: null,
@@ -47,7 +42,7 @@ const flags = parse(Deno.args, {
     docker: null,
   },
   alias: {
-    help: "h",
+    help: 'h',
   },
 });
 
@@ -57,13 +52,13 @@ if (flags.help) {
 }
 
 if (flags.tailwind && flags.twind) {
-  error("Cannot use Tailwind and Twind at the same time.");
+  error('Cannot use Tailwind and Twind at the same time.');
 }
 
 console.log();
 console.log(
   colors.bgRgb8(
-    colors.rgb8(" 🍋 Fresh: The next-gen web framework. ", 0),
+    colors.rgb8(' 🍋 Fresh: The next-gen web framework. ', 0),
     121,
   ),
 );
@@ -71,7 +66,7 @@ console.log();
 
 let unresolvedDirectory = Deno.args[0];
 if (flags._.length !== 1) {
-  const userInput = prompt("Project Name:", "fresh-project");
+  const userInput = prompt('Project Name:', 'fresh-project');
   if (!userInput) {
     error(help);
   }
@@ -84,33 +79,33 @@ const resolvedDirectory = resolve(unresolvedDirectory);
 try {
   const dir = [...Deno.readDirSync(resolvedDirectory)];
   const isEmpty = dir.length === 0 ||
-    dir.length === 1 && dir[0].name === ".git";
+    dir.length === 1 && dir[0].name === '.git';
   if (
     !isEmpty &&
     !(flags.force === null ? confirm(CONFIRM_EMPTY_MESSAGE) : flags.force)
   ) {
-    error("Directory is not empty.");
+    error('Directory is not empty.');
   }
 } catch (err) {
   if (!(err instanceof Deno.errors.NotFound)) {
     throw err;
   }
 }
-console.log("%cLet's set up your new Fresh project.\n", "font-weight: bold");
+console.log("%cLet's set up your new Fresh project.\n", 'font-weight: bold');
 
 let useTailwind = flags.tailwind || false;
 let useTwind = flags.twind || false;
 
 if (flags.tailwind == null && flags.twind == null) {
-  if (confirm("Do you want to use a styling library?")) {
+  if (confirm('Do you want to use a styling library?')) {
     console.log();
-    console.log(`1. ${colors.cyan("tailwindcss")} (recommended)`);
-    console.log(`2. ${colors.cyan("Twind")}`);
+    console.log(`1. ${colors.cyan('tailwindcss')} (recommended)`);
+    console.log(`2. ${colors.cyan('Twind')}`);
     console.log();
     switch (
-      (prompt("Which styling library do you want to use? [1]") || "1").trim()
+      (prompt('Which styling library do you want to use? [1]') || '1').trim()
     ) {
-      case "2":
+      case '2':
         useTwind = true;
         break;
       default:
@@ -119,20 +114,18 @@ if (flags.tailwind == null && flags.twind == null) {
   }
 }
 
-const useVSCode = flags.vscode === null
-  ? confirm(USE_VSCODE_MESSAGE)
-  : flags.vscode;
+const useVSCode = flags.vscode === null ? confirm(USE_VSCODE_MESSAGE) : flags.vscode;
 
 const useDocker = flags.docker;
 
 await Promise.all([
-  Deno.mkdir(join(resolvedDirectory, "routes", "api"), { recursive: true }),
-  Deno.mkdir(join(resolvedDirectory, "islands"), { recursive: true }),
-  Deno.mkdir(join(resolvedDirectory, "static"), { recursive: true }),
-  Deno.mkdir(join(resolvedDirectory, "components"), { recursive: true }),
+  Deno.mkdir(join(resolvedDirectory, 'routes', 'api'), { recursive: true }),
+  Deno.mkdir(join(resolvedDirectory, 'islands'), { recursive: true }),
+  Deno.mkdir(join(resolvedDirectory, 'static'), { recursive: true }),
+  Deno.mkdir(join(resolvedDirectory, 'components'), { recursive: true }),
 ]);
 if (useVSCode) {
-  await Deno.mkdir(join(resolvedDirectory, ".vscode"), { recursive: true });
+  await Deno.mkdir(join(resolvedDirectory, '.vscode'), { recursive: true });
 }
 
 const GITIGNORE = `# dotenv environment variable files
@@ -149,7 +142,7 @@ node_modules/
 `;
 
 await Deno.writeTextFile(
-  join(resolvedDirectory, ".gitignore"),
+  join(resolvedDirectory, '.gitignore'),
   GITIGNORE,
 );
 
@@ -173,7 +166,7 @@ CMD ["run", "-A", "main.ts"]
 `;
 
   await Deno.writeTextFile(
-    join(resolvedDirectory, "Dockerfile"),
+    join(resolvedDirectory, 'Dockerfile'),
     DOCKERFILE_TEXT,
   );
 }
@@ -268,19 +261,19 @@ export default function Error404() {
 `;
 await Promise.all([
   Deno.writeTextFile(
-    join(resolvedDirectory, "routes", "index.tsx"),
+    join(resolvedDirectory, 'routes', 'index.tsx'),
     ROUTES_INDEX_TSX,
   ),
   Deno.writeTextFile(
-    join(resolvedDirectory, "components", "Button.tsx"),
+    join(resolvedDirectory, 'components', 'Button.tsx'),
     COMPONENTS_BUTTON_TSX,
   ),
   Deno.writeTextFile(
-    join(resolvedDirectory, "islands", "Counter.tsx"),
+    join(resolvedDirectory, 'islands', 'Counter.tsx'),
     ISLANDS_COUNTER_TSX,
   ),
   Deno.writeTextFile(
-    join(resolvedDirectory, "routes", "_404.tsx"),
+    join(resolvedDirectory, 'routes', '_404.tsx'),
     ROUTES_404_PAGE,
   ),
 ]);
@@ -291,11 +284,11 @@ export default function Greet(props: PageProps) {
   return <div>Hello {props.params.name}</div>;
 }
 `;
-await Deno.mkdir(join(resolvedDirectory, "routes", "greet"), {
+await Deno.mkdir(join(resolvedDirectory, 'routes', 'greet'), {
   recursive: true,
 });
 await Deno.writeTextFile(
-  join(resolvedDirectory, "routes", "greet", "[name].tsx"),
+  join(resolvedDirectory, 'routes', 'greet', '[name].tsx'),
   ROUTES_GREET_TSX,
 );
 
@@ -322,7 +315,7 @@ export const handler = (_req: Request, _ctx: FreshContext): Response => {
 };
 `;
 await Deno.writeTextFile(
-  join(resolvedDirectory, "routes", "api", "joke.ts"),
+  join(resolvedDirectory, 'routes', 'api', 'joke.ts'),
   ROUTES_API_JOKE_TS,
 );
 
@@ -336,7 +329,7 @@ export default {
 `;
 if (useTailwind) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, "tailwind.config.ts"),
+    join(resolvedDirectory, 'tailwind.config.ts'),
     TAILWIND_CONFIG_TS,
   );
 }
@@ -354,7 +347,7 @@ export default {
 `;
 if (useTwind) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, "twind.config.ts"),
+    join(resolvedDirectory, 'twind.config.ts'),
     TWIND_CONFIG_TS,
   );
 }
@@ -498,7 +491,7 @@ export default function App({ Component }: PageProps) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>${basename(resolvedDirectory)}</title>
-        ${useTwind ? "" : `<link rel="stylesheet" href="/styles.css" />`}
+        ${useTwind ? '' : `<link rel="stylesheet" href="/styles.css" />`}
       </head>
       <body>
         <Component />
@@ -509,7 +502,7 @@ export default function App({ Component }: PageProps) {
 `;
 
 await Deno.writeTextFile(
-  join(resolvedDirectory, "routes", "_app.tsx"),
+  join(resolvedDirectory, 'routes', '_app.tsx'),
   APP_WRAPPER,
 );
 
@@ -520,13 +513,12 @@ const TAILWIND_CSS = `@tailwind base;
 const cssStyles = useTailwind ? TAILWIND_CSS : NO_TAILWIND_STYLES;
 if (!useTwind) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, "static", "styles.css"),
+    join(resolvedDirectory, 'static', 'styles.css'),
     cssStyles,
   );
 }
 
-const STATIC_LOGO =
-  `<svg width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+const STATIC_LOGO = `<svg width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M34.092 8.845C38.929 20.652 34.092 27 30 30.5c1 3.5-2.986 4.222-4.5 2.5-4.457 1.537-13.512 1.487-20-5C2 24.5 4.73 16.714 14 11.5c8-4.5 16-7 20.092-2.655Z" fill="#FFDB1E"/>
   <path d="M14 11.5c6.848-4.497 15.025-6.38 18.368-3.47C37.5 12.5 21.5 22.612 15.5 25c-6.5 2.587-3 8.5-6.5 8.5-3 0-2.5-4-5.183-7.75C2.232 23.535 6.16 16.648 14 11.5Z" fill="#fff" stroke="#FFDB1E"/>
   <path d="M28.535 8.772c4.645 1.25-.365 5.695-4.303 8.536-3.732 2.692-6.606 4.21-7.923 4.83-.366.173-1.617-2.252-1.617-1 0 .417-.7 2.238-.934 2.326-1.365.512-4.223 1.29-5.835 1.29-3.491 0-1.923-4.754 3.014-9.122.892-.789 1.478-.645 2.283-.645-.537-.773-.534-.917.403-1.546C17.79 10.64 23 8.77 25.212 8.42c.366.014.82.35.82.629.41-.14 2.095-.388 2.503-.278Z" fill="#FFE600"/>
@@ -534,15 +526,15 @@ const STATIC_LOGO =
 </svg>`;
 
 await Deno.writeTextFile(
-  join(resolvedDirectory, "static", "logo.svg"),
+  join(resolvedDirectory, 'static', 'logo.svg'),
   STATIC_LOGO,
 );
 
 try {
-  const faviconArrayBuffer = await fetch("https://fresh.deno.dev/favicon.ico")
+  const faviconArrayBuffer = await fetch('https://fresh.deno.dev/favicon.ico')
     .then((d) => d.arrayBuffer());
   await Deno.writeFile(
-    join(resolvedDirectory, "static", "favicon.ico"),
+    join(resolvedDirectory, 'static', 'favicon.ico'),
     new Uint8Array(faviconArrayBuffer),
   );
 } catch {
@@ -566,10 +558,10 @@ export default defineConfig({${
     ? `\n  plugins: [tailwind()],\n`
     : useTwind
     ? `\n  plugins: [twind(twindConfig)],\n`
-    : ""
+    : ''
 }});
 `;
-const CONFIG_TS_PATH = join(resolvedDirectory, "fresh.config.ts");
+const CONFIG_TS_PATH = join(resolvedDirectory, 'fresh.config.ts');
 await Deno.writeTextFile(CONFIG_TS_PATH, FRESH_CONFIG_TS);
 
 let MAIN_TS = `/// <reference no-default-lib="true" />
@@ -587,7 +579,7 @@ import config from "./fresh.config.ts";
 
 MAIN_TS += `
 await start(manifest, config);\n`;
-const MAIN_TS_PATH = join(resolvedDirectory, "main.ts");
+const MAIN_TS_PATH = join(resolvedDirectory, 'main.ts');
 await Deno.writeTextFile(MAIN_TS_PATH, MAIN_TS);
 
 const DEV_TS = `#!/usr/bin/env -S deno run -A --watch=static/,routes/
@@ -599,7 +591,7 @@ import "$std/dotenv/load.ts";
 
 await dev(import.meta.url, "./main.ts", config);
 `;
-const DEV_TS_PATH = join(resolvedDirectory, "dev.ts");
+const DEV_TS_PATH = join(resolvedDirectory, 'dev.ts');
 await Deno.writeTextFile(DEV_TS_PATH, DEV_TS);
 try {
   await Deno.chmod(DEV_TS_PATH, 0o777);
@@ -610,25 +602,24 @@ try {
 const config = {
   lock: false,
   tasks: {
-    check:
-      "deno fmt --check && deno lint && deno check **/*.ts && deno check **/*.tsx",
-    cli: "echo \"import '\\$fresh/src/dev/cli.ts'\" | deno run --unstable -A -",
-    manifest: "deno task cli manifest $(pwd)",
-    start: "deno run -A --watch=static/,routes/ dev.ts",
-    build: "deno run -A dev.ts build",
-    preview: "deno run -A main.ts",
-    update: "deno run -A -r https://fresh.deno.dev/update .",
+    check: 'deno fmt --check && deno lint && deno check **/*.ts && deno check **/*.tsx',
+    cli: 'echo "import \'\\$fresh/src/dev/cli.ts\'" | deno run --unstable -A -',
+    manifest: 'deno task cli manifest $(pwd)',
+    start: 'deno run -A --watch=static/,routes/ dev.ts',
+    build: 'deno run -A dev.ts build',
+    preview: 'deno run -A main.ts',
+    update: 'deno run -A -r https://fresh.deno.dev/update .',
   },
   lint: {
     rules: {
-      tags: ["fresh", "recommended"],
+      tags: ['fresh', 'recommended'],
     },
   },
-  exclude: ["**/_fresh/*"],
+  exclude: ['**/_fresh/*'],
   imports: {} as Record<string, string>,
   compilerOptions: {
-    jsx: "react-jsx",
-    jsxImportSource: "preact",
+    jsx: 'react-jsx',
+    jsxImportSource: 'preact',
   },
 };
 freshImports(config.imports);
@@ -645,9 +636,9 @@ if (useTwind) {
 }
 dotenvImports(config.imports);
 
-const DENO_CONFIG = JSON.stringify(config, null, 2) + "\n";
+const DENO_CONFIG = JSON.stringify(config, null, 2) + '\n';
 
-await Deno.writeTextFile(join(resolvedDirectory, "deno.json"), DENO_CONFIG);
+await Deno.writeTextFile(join(resolvedDirectory, 'deno.json'), DENO_CONFIG);
 
 const README_MD = `# Fresh project
 
@@ -667,123 +658,120 @@ deno task start
 This will watch the project directory and restart as necessary.
 `;
 await Deno.writeTextFile(
-  join(resolvedDirectory, "README.md"),
+  join(resolvedDirectory, 'README.md'),
   README_MD,
 );
 
 const vscodeSettings = {
-  "deno.enable": true,
-  "deno.lint": true,
-  "editor.defaultFormatter": "denoland.vscode-deno",
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "denoland.vscode-deno",
+  'deno.enable': true,
+  'deno.lint': true,
+  'editor.defaultFormatter': 'denoland.vscode-deno',
+  '[typescriptreact]': {
+    'editor.defaultFormatter': 'denoland.vscode-deno',
   },
-  "[typescript]": {
-    "editor.defaultFormatter": "denoland.vscode-deno",
+  '[typescript]': {
+    'editor.defaultFormatter': 'denoland.vscode-deno',
   },
-  "[javascriptreact]": {
-    "editor.defaultFormatter": "denoland.vscode-deno",
+  '[javascriptreact]': {
+    'editor.defaultFormatter': 'denoland.vscode-deno',
   },
-  "[javascript]": {
-    "editor.defaultFormatter": "denoland.vscode-deno",
+  '[javascript]': {
+    'editor.defaultFormatter': 'denoland.vscode-deno',
   },
-  "css.customData": useTailwind ? [".vscode/tailwind.json"] : undefined,
+  'css.customData': useTailwind ? ['.vscode/tailwind.json'] : undefined,
 };
 
-const VSCODE_SETTINGS = JSON.stringify(vscodeSettings, null, 2) + "\n";
+const VSCODE_SETTINGS = JSON.stringify(vscodeSettings, null, 2) + '\n';
 
 if (useVSCode) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, ".vscode", "settings.json"),
+    join(resolvedDirectory, '.vscode', 'settings.json'),
     VSCODE_SETTINGS,
   );
 }
 
 const vscodeExtensions = {
-  recommendations: ["denoland.vscode-deno"],
+  recommendations: ['denoland.vscode-deno'],
 };
 
 if (useTailwind) {
-  vscodeExtensions.recommendations.push("bradlc.vscode-tailwindcss");
+  vscodeExtensions.recommendations.push('bradlc.vscode-tailwindcss');
 }
 
-const VSCODE_EXTENSIONS = JSON.stringify(vscodeExtensions, null, 2) + "\n";
+const VSCODE_EXTENSIONS = JSON.stringify(vscodeExtensions, null, 2) + '\n';
 
 if (useVSCode) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, ".vscode", "extensions.json"),
+    join(resolvedDirectory, '.vscode', 'extensions.json'),
     VSCODE_EXTENSIONS,
   );
 }
 
 const tailwindCustomData = {
-  "version": 1.1,
-  "atDirectives": [
+  'version': 1.1,
+  'atDirectives': [
     {
-      "name": "@tailwind",
-      "description":
+      'name': '@tailwind',
+      'description':
         "Use the `@tailwind` directive to insert Tailwind's `base`, `components`, `utilities` and `screens` styles into your CSS.",
-      "references": [
+      'references': [
         {
-          "name": "Tailwind Documentation",
-          "url":
-            "https://tailwindcss.com/docs/functions-and-directives#tailwind",
+          'name': 'Tailwind Documentation',
+          'url': 'https://tailwindcss.com/docs/functions-and-directives#tailwind',
         },
       ],
     },
     {
-      "name": "@apply",
-      "description":
-        "Use the `@apply` directive to inline any existing utility classes into your own custom CSS. This is useful when you find a common utility pattern in your HTML that you’d like to extract to a new component.",
-      "references": [
+      'name': '@apply',
+      'description':
+        'Use the `@apply` directive to inline any existing utility classes into your own custom CSS. This is useful when you find a common utility pattern in your HTML that you’d like to extract to a new component.',
+      'references': [
         {
-          "name": "Tailwind Documentation",
-          "url": "https://tailwindcss.com/docs/functions-and-directives#apply",
+          'name': 'Tailwind Documentation',
+          'url': 'https://tailwindcss.com/docs/functions-and-directives#apply',
         },
       ],
     },
     {
-      "name": "@responsive",
-      "description":
-        "You can generate responsive variants of your own classes by wrapping their definitions in the `@responsive` directive:\n```css\n@responsive {\n  .alert {\n    background-color: #E53E3E;\n  }\n}\n```\n",
-      "references": [
+      'name': '@responsive',
+      'description':
+        'You can generate responsive variants of your own classes by wrapping their definitions in the `@responsive` directive:\n```css\n@responsive {\n  .alert {\n    background-color: #E53E3E;\n  }\n}\n```\n',
+      'references': [
         {
-          "name": "Tailwind Documentation",
-          "url":
-            "https://tailwindcss.com/docs/functions-and-directives#responsive",
+          'name': 'Tailwind Documentation',
+          'url': 'https://tailwindcss.com/docs/functions-and-directives#responsive',
         },
       ],
     },
     {
-      "name": "@screen",
-      "description":
-        "The `@screen` directive allows you to create media queries that reference your breakpoints by **name** instead of duplicating their values in your own CSS:\n```css\n@screen sm {\n  /* ... */\n}\n```\n…gets transformed into this:\n```css\n@media (min-width: 640px) {\n  /* ... */\n}\n```\n",
-      "references": [
+      'name': '@screen',
+      'description':
+        'The `@screen` directive allows you to create media queries that reference your breakpoints by **name** instead of duplicating their values in your own CSS:\n```css\n@screen sm {\n  /* ... */\n}\n```\n…gets transformed into this:\n```css\n@media (min-width: 640px) {\n  /* ... */\n}\n```\n',
+      'references': [
         {
-          "name": "Tailwind Documentation",
-          "url": "https://tailwindcss.com/docs/functions-and-directives#screen",
+          'name': 'Tailwind Documentation',
+          'url': 'https://tailwindcss.com/docs/functions-and-directives#screen',
         },
       ],
     },
     {
-      "name": "@variants",
-      "description":
-        "Generate `hover`, `focus`, `active` and other **variants** of your own utilities by wrapping their definitions in the `@variants` directive:\n```css\n@variants hover, focus {\n   .btn-brand {\n    background-color: #3182CE;\n  }\n}\n```\n",
-      "references": [
+      'name': '@variants',
+      'description':
+        'Generate `hover`, `focus`, `active` and other **variants** of your own utilities by wrapping their definitions in the `@variants` directive:\n```css\n@variants hover, focus {\n   .btn-brand {\n    background-color: #3182CE;\n  }\n}\n```\n',
+      'references': [
         {
-          "name": "Tailwind Documentation",
-          "url":
-            "https://tailwindcss.com/docs/functions-and-directives#variants",
+          'name': 'Tailwind Documentation',
+          'url': 'https://tailwindcss.com/docs/functions-and-directives#variants',
         },
       ],
     },
   ],
 };
-const TAILWIND_CUSTOMDATA = JSON.stringify(tailwindCustomData, null, 2) + "\n";
+const TAILWIND_CUSTOMDATA = JSON.stringify(tailwindCustomData, null, 2) + '\n';
 
 if (useVSCode && useTailwind) {
   await Deno.writeTextFile(
-    join(resolvedDirectory, ".vscode", "tailwind.json"),
+    join(resolvedDirectory, '.vscode', 'tailwind.json'),
     TAILWIND_CUSTOMDATA,
   );
 }
@@ -793,30 +781,30 @@ await generate(resolvedDirectory, manifest);
 
 // Specifically print unresolvedDirectory, rather than resolvedDirectory in order to
 // not leak personal info (e.g. `/Users/MyName`)
-console.log("\n%cProject initialized!\n", "color: green; font-weight: bold");
+console.log('\n%cProject initialized!\n', 'color: green; font-weight: bold');
 
-if (unresolvedDirectory !== ".") {
+if (unresolvedDirectory !== '.') {
   console.log(
     `Enter your project directory using %ccd ${unresolvedDirectory}%c.`,
-    "color: cyan",
-    "",
+    'color: cyan',
+    '',
   );
 }
 console.log(
-  "Run %cdeno task start%c to start the project. %cCTRL-C%c to stop.",
-  "color: cyan",
-  "",
-  "color: cyan",
-  "",
+  'Run %cdeno task start%c to start the project. %cCTRL-C%c to stop.',
+  'color: cyan',
+  '',
+  'color: cyan',
+  '',
 );
 console.log();
 console.log(
-  "Stuck? Join our Discord %chttps://discord.gg/deno",
-  "color: cyan",
-  "",
+  'Stuck? Join our Discord %chttps://discord.gg/deno',
+  'color: cyan',
+  '',
 );
 console.log();
 console.log(
-  "%cHappy hacking! 🦕",
-  "color: gray",
+  '%cHappy hacking! 🦕',
+  'color: gray',
 );

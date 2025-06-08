@@ -1,23 +1,22 @@
-import { JSX, options as preactOptions, VNode } from "preact";
+import { JSX, options as preactOptions, VNode } from 'preact';
 import {
   BaseTheme,
   setup as twSetup,
   Sheet,
   tw,
   TwindConfig,
-} from "$fresh/plugins/twindv1_deps.ts";
+} from '$fresh/plugins/twindv1_deps.ts';
 
 type PreactOptions = typeof preactOptions & { __b?: (vnode: VNode) => void };
 
-export const STYLE_ELEMENT_ID = "__FRSH_TWIND";
+export const STYLE_ELEMENT_ID = '__FRSH_TWIND';
 
-export interface Options<Theme extends BaseTheme = BaseTheme>
-  extends TwindConfig<Theme> {
+export interface Options<Theme extends BaseTheme = BaseTheme> extends TwindConfig<Theme> {
   /** The import.meta.url of the module defining these options. */
   selfURL: string;
 }
 
-declare module "preact" {
+declare module 'preact' {
   namespace JSX {
     interface DOMAttributes<Target extends EventTarget> {
       class?: string;
@@ -39,7 +38,7 @@ export function setup<Theme extends BaseTheme = BaseTheme>(
     // deno-lint-ignore no-explicit-any
     vnode: VNode<JSX.DOMAttributes<any>>,
   ) => {
-    if (typeof vnode.type === "string" && typeof vnode.props === "object") {
+    if (typeof vnode.type === 'string' && typeof vnode.props === 'object') {
       const { props } = vnode;
       const classes: string[] = [];
       if (props.class) {
@@ -51,7 +50,7 @@ export function setup<Theme extends BaseTheme = BaseTheme>(
         props.className = undefined;
       }
       if (classes.length) {
-        props.class = classes.join(" ");
+        props.class = classes.join(' ');
       }
     }
 

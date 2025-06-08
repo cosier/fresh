@@ -1,13 +1,13 @@
-import { stringToIdentifier } from "../server/init_safe_deps.ts";
-import { extname, join, normalize } from "./deps.ts";
+import { stringToIdentifier } from '../server/init_safe_deps.ts';
+import { extname, join, normalize } from './deps.ts';
 
 /**
  * Import specifiers must have forward slashes
  */
 function toImportSpecifier(file: string) {
-  let specifier = normalize(file).replace(/\\/g, "/");
-  if (!specifier.startsWith(".")) {
-    specifier = "./" + specifier;
+  let specifier = normalize(file).replace(/\\/g, '/');
+  if (!specifier.startsWith('.')) {
+    specifier = './' + specifier;
   }
   return specifier;
 }
@@ -18,7 +18,7 @@ function toImportSpecifier(file: string) {
 // create here will be prefixed with at least one "$". This greatly
 // simplifies the invalid characters we have to account for.
 export function specifierToIdentifier(specifier: string, used: Set<string>) {
-  specifier = specifier.replace(/^(?:\.\/routes|\.\/islands)\//, "");
+  specifier = specifier.replace(/^(?:\.\/routes|\.\/islands)\//, '');
   const ext = extname(specifier);
   if (ext) specifier = specifier.slice(0, -ext.length);
 
@@ -73,14 +73,14 @@ ${
     Array.from(normalizedRoutes.entries()).map(([specifier, identifier]) =>
       `import * as $${identifier} from "${specifier}";`
     ).join(
-      "\n",
+      '\n',
     )
   }
 ${
     normalizedIslands.map(({ specifier, identifier }) =>
       `import * as $${identifier} from "${specifier}";`
     )
-      .join("\n")
+      .join('\n')
   }
 import type { Manifest } from "$fresh/server.ts";
 
@@ -90,7 +90,7 @@ const manifest = {
     Array.from(normalizedRoutes.entries()).map(([specifier, identifier]) =>
       `${JSON.stringify(`${specifier}`)}: $${identifier},`
     )
-      .join("\n    ")
+      .join('\n    ')
   }
   },
   islands: {
@@ -98,7 +98,7 @@ const manifest = {
     normalizedIslands.map(({ specifier, identifier }) =>
       `${JSON.stringify(`${specifier}`)}: $${identifier},`
     )
-      .join("\n    ")
+      .join('\n    ')
   }
   },
   baseUrl: import.meta.url,
@@ -108,10 +108,10 @@ export default manifest;
 `;
 
   const proc = new Deno.Command(Deno.execPath(), {
-    args: ["fmt", "-"],
-    stdin: "piped",
-    stdout: "piped",
-    stderr: "null",
+    args: ['fmt', '-'],
+    stdin: 'piped',
+    stdout: 'piped',
+    stderr: 'null',
   }).spawn();
 
   const raw = new ReadableStream({
@@ -124,11 +124,11 @@ export default manifest;
   const { stdout } = await proc.output();
 
   const manifestStr = new TextDecoder().decode(stdout);
-  const manifestPath = join(directory, "./fresh.gen.ts");
+  const manifestPath = join(directory, './fresh.gen.ts');
 
   await Deno.writeTextFile(manifestPath, manifestStr);
   console.log(
     `%cThe manifest has been generated for ${routes.length} routes and ${islands.length} islands.`,
-    "color: blue; font-weight: bold",
+    'color: blue; font-weight: bold',
   );
 }

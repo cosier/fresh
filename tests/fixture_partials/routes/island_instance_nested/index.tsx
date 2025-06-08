@@ -1,14 +1,14 @@
-import { Partial } from "$fresh/runtime.ts";
-import CounterA from "../../islands/CounterA.tsx";
-import CounterB from "../../islands/CounterB.tsx";
-import PassThrough from "../../islands/PassThrough.tsx";
+import { Partial } from '$fresh/runtime.ts';
+import CounterA from '../../islands/CounterA.tsx';
+import CounterB from '../../islands/CounterB.tsx';
+import PassThrough from '../../islands/PassThrough.tsx';
 
 export default function SlotDemo() {
   return (
     <div>
-      <Partial name="slot-1">
+      <Partial name='slot-1'>
         <PassThrough>
-          <div class="inner">
+          <div class='inner'>
             <p>server content</p>
             <CounterA />
           </div>
@@ -22,23 +22,23 @@ export default function SlotDemo() {
       <hr />
       <p>
         <a
-          class="update-link"
-          href="/island_instance_nested/injected"
-          f-partial="/island_instance_nested/partial"
+          class='update-link'
+          href='/island_instance_nested/injected'
+          f-partial='/island_instance_nested/partial'
         >
           update
         </a>
       </p>
       <p>
         <a
-          class="replace-link"
-          href="/island_instance_nested/injected"
-          f-partial="/island_instance_nested/replace"
+          class='replace-link'
+          href='/island_instance_nested/injected'
+          f-partial='/island_instance_nested/replace'
         >
           replace
         </a>
       </p>
-      <pre id="logs" />
+      <pre id='logs' />
     </div>
   );
 }

@@ -38,9 +38,9 @@ full files are available at the bottom for reference.
 export const handler: Handlers<User | null> = {
   async POST(req, _ctx) {
     const user = (await req.json()) as User;
-    const userKey = ["user", user.id];
+    const userKey = ['user', user.id];
     const ok = await kv.atomic().set(userKey, user).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(JSON.stringify(user));
   },
 };
@@ -72,7 +72,7 @@ method. You can use `GET` to fetch database content, markdown, or static files.
 export const handler: Handlers<User | null> = {
   async GET(_req, ctx) {
     const id = ctx.params.id;
-    const key = ["user", id];
+    const key = ['user', id];
     const user = (await kv.get<User>(key)).value!;
     return new Response(JSON.stringify(user));
   },
@@ -103,11 +103,11 @@ export const handler: Handlers<User | null> = {
   async PUT(req, ctx) {
     const id = ctx.params.id;
     const user = (await req.json()) as User;
-    const userKey = ["user", id];
+    const userKey = ['user', id];
     const userRes = await kv.get(userKey);
     if (!userRes.value) return new Response(`no user with id ${id} found`);
     const ok = await kv.atomic().check(userRes).set(userKey, user).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(JSON.stringify(user));
   },
 };
@@ -148,11 +148,11 @@ No need to send in the id in this case.
 export const handler: Handlers<User | null> = {
   async DELETE(_req, ctx) {
     const id = ctx.params.id;
-    const userKey = ["user", id];
+    const userKey = ['user', id];
     const userRes = await kv.get(userKey);
     if (!userRes.value) return new Response(`no user with id ${id} found`);
     const ok = await kv.atomic().check(userRes).delete(userKey).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(`user ${id} deleted`);
   },
 };
@@ -177,7 +177,7 @@ request checks for complex CORS use cases. See more on the
 <summary>[id].ts</summary>
 
 ```ts
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 type User = {
   id: string;
@@ -189,27 +189,27 @@ const kv = await Deno.openKv();
 export const handler: Handlers<User | null> = {
   async GET(_req, ctx) {
     const id = ctx.params.id;
-    const key = ["user", id];
+    const key = ['user', id];
     const user = (await kv.get<User>(key)).value!;
     return new Response(JSON.stringify(user));
   },
   async DELETE(_req, ctx) {
     const id = ctx.params.id;
-    const userKey = ["user", id];
+    const userKey = ['user', id];
     const userRes = await kv.get(userKey);
     if (!userRes.value) return new Response(`no user with id ${id} found`);
     const ok = await kv.atomic().check(userRes).delete(userKey).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(`user ${id} deleted`);
   },
   async PUT(req, ctx) {
     const id = ctx.params.id;
     const user = (await req.json()) as User;
-    const userKey = ["user", id];
+    const userKey = ['user', id];
     const userRes = await kv.get(userKey);
     if (!userRes.value) return new Response(`no user with id ${id} found`);
     const ok = await kv.atomic().check(userRes).set(userKey, user).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(JSON.stringify(user));
   },
 };
@@ -221,7 +221,7 @@ export const handler: Handlers<User | null> = {
 <summary>index.ts</summary>
 
 ```ts
-import { Handlers } from "$fresh/server.ts";
+import { Handlers } from '$fresh/server.ts';
 
 type User = {
   id: string;
@@ -233,16 +233,16 @@ const kv = await Deno.openKv();
 export const handler: Handlers<User | null> = {
   async GET(_req, _ctx) {
     const users = [];
-    for await (const res of kv.list({ prefix: ["user"] })) {
+    for await (const res of kv.list({ prefix: ['user'] })) {
       users.push(res.value);
     }
     return new Response(JSON.stringify(users));
   },
   async POST(req, _ctx) {
     const user = (await req.json()) as User;
-    const userKey = ["user", user.id];
+    const userKey = ['user', user.id];
     const ok = await kv.atomic().set(userKey, user).commit();
-    if (!ok) throw new Error("Something went wrong.");
+    if (!ok) throw new Error('Something went wrong.');
     return new Response(JSON.stringify(user));
   },
 };

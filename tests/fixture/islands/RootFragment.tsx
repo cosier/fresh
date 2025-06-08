@@ -1,4 +1,4 @@
-import { useSignal } from "@preact/signals";
+import { useSignal } from '@preact/signals';
 
 export default function RootFragment() {
   const shown = useSignal(false);
@@ -6,7 +6,7 @@ export default function RootFragment() {
   return (
     <>
       Hello
-      <div onClick={() => shown.value = true} id="root-fragment-click-me">
+      <div onClick={() => shown.value = true} id='root-fragment-click-me'>
         World
       </div>
       {shown.value && <div>I'm rendered now</div>}

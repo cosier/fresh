@@ -17,7 +17,7 @@ Let's look at the example from the routing page more closely. We'll flesh out
 the handler so that we end up with something like the following:
 
 ```ts routes/x.tsx
-import { FreshContext, RouteConfig } from "$fresh/server.ts";
+import { FreshContext, RouteConfig } from '$fresh/server.ts';
 
 export const handler = {
   GET(_req: Request, { params }: FreshContext) {
@@ -27,7 +27,7 @@ export const handler = {
 };
 
 export const config: RouteConfig = {
-  routeOverride: "/x/:module@:version/:path*",
+  routeOverride: '/x/:module@:version/:path*',
 };
 ```
 
@@ -48,7 +48,7 @@ show the following:
 Let's look at something a bit more complex:
 
 ```ts routes/api.tsx
-import { FreshContext, RouteConfig } from "$fresh/server.ts";
+import { FreshContext, RouteConfig } from '$fresh/server.ts';
 
 export const handler = {
   GET(_req: Request, { params }: FreshContext) {
@@ -58,7 +58,7 @@ export const handler = {
 };
 
 export const config: RouteConfig = {
-  routeOverride: "/api/db/:resource(jobs?|bar)/:id(\\d+)?",
+  routeOverride: '/api/db/:resource(jobs?|bar)/:id(\\d+)?',
 };
 ```
 

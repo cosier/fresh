@@ -1,6 +1,6 @@
-import { RouteConfig } from "$fresh/server.ts";
-import CounterA from "../../islands/CounterA.tsx";
-import { Fader } from "../../islands/Fader.tsx";
+import { RouteConfig } from '$fresh/server.ts';
+import CounterA from '../../islands/CounterA.tsx';
+import { Fader } from '../../islands/Fader.tsx';
 
 export const config: RouteConfig = {
   skipAppWrapper: true,

@@ -1,6 +1,6 @@
-import { VNode } from "preact";
+import { VNode } from 'preact';
 
-import FragmentIsland from "./FragmentIsland.tsx";
+import FragmentIsland from './FragmentIsland.tsx';
 
 function Foo(props: { children: () => VNode }) {
   return props.children();
@@ -8,7 +8,7 @@ function Foo(props: { children: () => VNode }) {
 
 export default function IslandFn() {
   return (
-    <div class="island">
+    <div class='island'>
       <Foo>
         {() => <FragmentIsland />}
       </Foo>

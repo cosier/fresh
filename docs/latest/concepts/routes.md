@@ -26,11 +26,11 @@ the handler's `render` function.
 Let's look at a basic route that returns a plain text string:
 
 ```tsx routes/plain.tsx
-import { FreshContext, Handlers } from "$fresh/server.ts";
+import { FreshContext, Handlers } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   GET(_req: Request, _ctx: FreshContext) {
-    return new Response("Hello World");
+    return new Response('Hello World');
   },
 };
 ```
@@ -47,7 +47,7 @@ have a corresponding handler, a 405 HTTP error is returned.
 Now, let's render some HTML using the route component:
 
 ```tsx routes/html.tsx
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from '$fresh/server.ts';
 
 export default function Page(props: PageProps) {
   return <div>You are on the page '{props.url.href}'.</div>;
@@ -68,12 +68,12 @@ In the below example, a custom handler is used to add a custom header to the
 response after rendering the page component.
 
 ```tsx routes/html.tsx
-import { HandlerContext, Handlers, PageProps } from "$fresh/server.ts";
+import { HandlerContext, Handlers, PageProps } from '$fresh/server.ts';
 
 export const handler: Handlers = {
   async GET(_req: Request, ctx: HandlerContext) {
     const resp = await ctx.render();
-    resp.headers.set("X-Custom-Header", "Hello World");
+    resp.headers.set('X-Custom-Header', 'Hello World');
     return resp;
   },
 };
@@ -153,9 +153,9 @@ export default async function MyPage(req: Request, ctx: RouteContext) {
   }
 
   // Returning a response object directly works too
-  if (value === "redirect") {
+  if (value === 'redirect') {
     const headers = new Headers();
-    headers.set("location", "/some-other-page");
+    headers.set('location', '/some-other-page');
     return new Response(null, {
       status: 302,
       headers,
@@ -173,13 +173,13 @@ To make it a little quicker to write async routes, Fresh ships with a
 function arguments.
 
 ```tsx
-import { defineRoute } from "$fresh/server.ts";
+import { defineRoute } from '$fresh/server.ts';
 
 export default defineRoute(async (req, ctx) => {
   const data = await loadData();
 
   return (
-    <div class="page">
+    <div class='page'>
       <h1>Hello {data.name}</h1>
     </div>
   );

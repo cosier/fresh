@@ -12,8 +12,8 @@ All of this content is lifted from this great
 Imagine we have `Counter.tsx` like this:
 
 ```tsx islands/Counter.tsx
-import { useSignal } from "@preact/signals";
-import { Button } from "../components/Button.tsx";
+import { useSignal } from '@preact/signals';
+import { Button } from '../components/Button.tsx';
 
 interface CounterProps {
   start: number;
@@ -24,8 +24,8 @@ interface CounterProps {
 export default function Counter(props: CounterProps) {
   const count = useSignal(props.start);
   return (
-    <div class="flex gap-2 items-center w-full">
-      <p class="flex-grow-1 font-bold text-xl">{count}</p>
+    <div class='flex gap-2 items-center w-full'>
+      <p class='flex-grow-1 font-bold text-xl'>{count}</p>
       <Button onClick={() => count.value--}>-1</Button>
       <Button onClick={() => count.value++}>+1</Button>
     </div>
@@ -49,7 +49,7 @@ here, yet.
 But we can switch things up by looking at a `SynchronizedSlider.tsx` like this:
 
 ```tsx islands/SynchronizedSlider.tsx
-import { Signal } from "@preact/signals";
+import { Signal } from '@preact/signals';
 
 interface SliderProps {
   slider: Signal<number>;
@@ -60,8 +60,8 @@ interface SliderProps {
 export default function SynchronizedSlider(props: SliderProps) {
   return (
     <input
-      class="w-full"
-      type="range"
+      class='w-full'
+      type='range'
       min={1}
       max={100}
       value={props.slider.value}
@@ -94,14 +94,14 @@ We can also create a `signal` in a utility file and export it for consumption
 across multiple places.
 
 ```ts utils/cart.ts
-import { signal } from "@preact/signals";
+import { signal } from '@preact/signals';
 
 export const cart = signal<string[]>([]);
 ```
 
 ```tsx islands/AddToCart.tsx
-import { Button } from "../components/Button.tsx";
-import { cart } from "../utils/cart.ts";
+import { Button } from '../components/Button.tsx';
+import { cart } from '../utils/cart.ts';
 
 interface AddToCartProps {
   product: string;
@@ -112,9 +112,9 @@ export default function AddToCart(props: AddToCartProps) {
   return (
     <Button
       onClick={() => (cart.value = [...cart.value, props.product])}
-      class="w-full"
+      class='w-full'
     >
-      Add{cart.value.includes(props.product) ? " another" : ""} "{props.product}
+      Add{cart.value.includes(props.product) ? ' another' : ''} "{props.product}
       " to cart
     </Button>
   );

@@ -1,5 +1,5 @@
-import { defineConfig } from "$fresh/server.ts";
-import twind from "$fresh/plugins/twind.ts";
+import { defineConfig } from '$fresh/server.ts';
+import twind from '$fresh/plugins/twind.ts';
 
 export default defineConfig({
   plugins: [twind({

@@ -1,10 +1,10 @@
-import { Head } from "$fresh/runtime.ts";
+import { Head } from '$fresh/runtime.ts';
 
 export default function Home() {
   return (
-    <div class="page">
+    <div class='page'>
       <Head>
-        <meta name="fresh" content="test" />
+        <meta name='fresh' content='test' />
       </Head>
       /head
     </div>

@@ -82,9 +82,9 @@ As the comment suggests, this can be used to configure where generated files are
 written:
 
 ```tsx
-await dev(import.meta.url, "./main.ts", {
+await dev(import.meta.url, './main.ts', {
   build: {
-    outDir: Deno.env.get("FRESH_TEST_OUTDIR") ?? undefined,
+    outDir: Deno.env.get('FRESH_TEST_OUTDIR') ?? undefined,
   },
 });
 ```
@@ -94,9 +94,9 @@ await dev(import.meta.url, "./main.ts", {
 This should be a valid ES Build target.
 
 ```tsx
-await dev(import.meta.url, "./main.ts", {
+await dev(import.meta.url, './main.ts', {
   build: {
-    target: "es2015",
+    target: 'es2015',
   },
 });
 ```
@@ -116,7 +116,7 @@ This allows you to specify the location where your site's static assets are
 stored. Here's an example:
 
 ```ts main.ts
-await start(manifest, { staticDir: "./custom_static" });
+await start(manifest, { staticDir: './custom_static' });
 ```
 
 ## Render
@@ -152,7 +152,7 @@ example, when the `basePath` is `/foo/bar`, linking to `/about` will
 automatically become `/foo/bar/about`.
 
 ```jsx
-<a href="/about">About</a>;
+<a href='/about'>About</a>;
 ```
 
 Rendered HTML:

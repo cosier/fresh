@@ -1,21 +1,16 @@
 // deno-lint-ignore-file no-explicit-any
 
-import { serialize } from "./serializer.ts";
-import {
-  assert,
-  assertEquals,
-  assertSnapshot,
-  assertThrows,
-} from "../../tests/deps.ts";
-import { deserialize, KEY } from "../runtime/deserializer.ts";
-import { signal } from "@preact/signals-core";
-import { signal as signal130 } from "@preact/signals-core@1.3.0";
-import { signal as signal123 } from "@preact/signals-core@1.2.3";
+import { serialize } from './serializer.ts';
+import { assert, assertEquals, assertSnapshot, assertThrows } from '../../tests/deps.ts';
+import { deserialize, KEY } from '../runtime/deserializer.ts';
+import { signal } from '@preact/signals-core';
+import { signal as signal130 } from '@preact/signals-core@1.3.0';
+import { signal as signal123 } from '@preact/signals-core@1.2.3';
 
-Deno.test("serializer - primitives & plain objects", async (t) => {
+Deno.test('serializer - primitives & plain objects', async (t) => {
   const data = {
     a: 1,
-    b: "2",
+    b: '2',
     c: true,
     d: null,
     f: [1, 2, 3],
@@ -29,7 +24,7 @@ Deno.test("serializer - primitives & plain objects", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - bigint", async (t) => {
+Deno.test('serializer - bigint', async (t) => {
   const data = { a: 999999999999999999n };
   const res = serialize(data);
   assert(res.requiresDeserializer);
@@ -39,7 +34,7 @@ Deno.test("serializer - bigint", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - Uint8Array", async (t) => {
+Deno.test('serializer - Uint8Array', async (t) => {
   const data = { a: new Uint8Array([1, 2, 3]) };
   const res = serialize(data);
   assert(res.requiresDeserializer);
@@ -49,7 +44,7 @@ Deno.test("serializer - Uint8Array", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - signals", async (t) => {
+Deno.test('serializer - signals', async (t) => {
   const data = {
     a: 1,
     b: signal(2),
@@ -59,13 +54,13 @@ Deno.test("serializer - signals", async (t) => {
   assert(res.hasSignals);
   await assertSnapshot(t, res.serialized);
   const deserialized: any = deserialize(res.serialized, signal);
-  assertEquals(typeof deserialized, "object");
+  assertEquals(typeof deserialized, 'object');
   assertEquals(deserialized.a, 1);
   assertEquals(deserialized.b.value, 2);
   assertEquals(deserialized.b.peek(), 2);
 });
 
-Deno.test("serializer - @preact/signals-core 1.2.3", async (t) => {
+Deno.test('serializer - @preact/signals-core 1.2.3', async (t) => {
   const data = {
     a: 1,
     b: signal123(2),
@@ -75,13 +70,13 @@ Deno.test("serializer - @preact/signals-core 1.2.3", async (t) => {
   assert(res.hasSignals);
   await assertSnapshot(t, res.serialized);
   const deserialized: any = deserialize(res.serialized, signal);
-  assertEquals(typeof deserialized, "object");
+  assertEquals(typeof deserialized, 'object');
   assertEquals(deserialized.a, 1);
   assertEquals(deserialized.b.value, 2);
   assertEquals(deserialized.b.peek(), 2);
 });
 
-Deno.test("serializer - @preact/signals-core 1.3.0", async (t) => {
+Deno.test('serializer - @preact/signals-core 1.3.0', async (t) => {
   const data = {
     a: 1,
     b: signal130(2),
@@ -91,13 +86,13 @@ Deno.test("serializer - @preact/signals-core 1.3.0", async (t) => {
   assert(res.hasSignals);
   await assertSnapshot(t, res.serialized);
   const deserialized: any = deserialize(res.serialized, signal);
-  assertEquals(typeof deserialized, "object");
+  assertEquals(typeof deserialized, 'object');
   assertEquals(deserialized.a, 1);
   assertEquals(deserialized.b.value, 2);
   assertEquals(deserialized.b.peek(), 2);
 });
 
-Deno.test("serializer - multiple versions of @preact/signals-core", async (t) => {
+Deno.test('serializer - multiple versions of @preact/signals-core', async (t) => {
   const data = {
     a: 1,
     b: signal(2),
@@ -109,7 +104,7 @@ Deno.test("serializer - multiple versions of @preact/signals-core", async (t) =>
   assert(res.hasSignals);
   await assertSnapshot(t, res.serialized);
   const deserialized: any = deserialize(res.serialized, signal);
-  assertEquals(typeof deserialized, "object");
+  assertEquals(typeof deserialized, 'object');
   assertEquals(deserialized.a, 1);
   assertEquals(deserialized.b.value, 2);
   assertEquals(deserialized.b.peek(), 2);
@@ -119,8 +114,8 @@ Deno.test("serializer - multiple versions of @preact/signals-core", async (t) =>
   assertEquals(deserialized.d.peek(), 2);
 });
 
-Deno.test("serializer - magic key", async (t) => {
-  const data = { [KEY]: "f", a: 1 };
+Deno.test('serializer - magic key', async (t) => {
+  const data = { [KEY]: 'f', a: 1 };
   const res = serialize(data);
   assert(res.requiresDeserializer);
   assert(!res.hasSignals);
@@ -129,7 +124,7 @@ Deno.test("serializer - magic key", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - circular reference objects", async (t) => {
+Deno.test('serializer - circular reference objects', async (t) => {
   const data: any = { a: 1 };
   data.b = data;
   const res = serialize(data);
@@ -140,7 +135,7 @@ Deno.test("serializer - circular reference objects", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - circular reference nested objects", async (t) => {
+Deno.test('serializer - circular reference nested objects', async (t) => {
   const data: any = { a: 1, b: { c: 2 } };
   data.b.d = data;
   const res = serialize(data);
@@ -151,7 +146,7 @@ Deno.test("serializer - circular reference nested objects", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - circular reference array", async (t) => {
+Deno.test('serializer - circular reference array', async (t) => {
   const data: any = [1, 2, 3];
   data.push(data);
   const res = serialize(data);
@@ -163,7 +158,7 @@ Deno.test("serializer - circular reference array", async (t) => {
   assertEquals(deserialized.length, 4);
 });
 
-Deno.test("serializer - multiple reference", async (t) => {
+Deno.test('serializer - multiple reference', async (t) => {
   const data: any = { a: 1, b: { c: 2 } };
   data.d = data.b;
   const res = serialize(data);
@@ -174,8 +169,8 @@ Deno.test("serializer - multiple reference", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - multiple reference signals", async (t) => {
-  const inner: any = { [KEY]: "x", x: 1 };
+Deno.test('serializer - multiple reference signals', async (t) => {
+  const inner: any = { [KEY]: 'x', x: 1 };
   inner.y = inner;
   const s = signal(inner);
   const data = { inner, a: s, b: { c: s } };
@@ -193,9 +188,9 @@ Deno.test("serializer - multiple reference signals", async (t) => {
   assertEquals(deserialized.b.c.value, 2);
 });
 
-Deno.test("serializer - multiple reference in magic key", async (t) => {
-  const inner = { foo: "bar" };
-  const literal: any = { [KEY]: "x", inner };
+Deno.test('serializer - multiple reference in magic key', async (t) => {
+  const inner = { foo: 'bar' };
+  const literal: any = { [KEY]: 'x', inner };
   const data = { literal, inner };
   const res = serialize(data);
   assert(res.requiresDeserializer);
@@ -205,8 +200,8 @@ Deno.test("serializer - multiple reference in magic key", async (t) => {
   assertEquals(deserialized, data);
 });
 
-Deno.test("serializer - multiple reference in signal", async (t) => {
-  const inner = { foo: "bar" };
+Deno.test('serializer - multiple reference in signal', async (t) => {
+  const inner = { foo: 'bar' };
   const s = signal(inner);
   const data = { s, inner };
   const res = serialize(data);
@@ -219,7 +214,7 @@ Deno.test("serializer - multiple reference in signal", async (t) => {
   assertEquals(deserialized.inner, inner);
 });
 
-Deno.test("deserializer - no prototype pollution with manual input", () => {
+Deno.test('deserializer - no prototype pollution with manual input', () => {
   const serialized = String.raw`{
     "v": {
       "*": ["onerror"]
@@ -229,5 +224,5 @@ Deno.test("deserializer - no prototype pollution with manual input", () => {
     ]
   }`;
   assertThrows(() => deserialize(serialized, signal));
-  assertEquals({}.constructor.prototype["*"], undefined);
+  assertEquals({}.constructor.prototype['*'], undefined);
 });

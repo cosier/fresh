@@ -1,5 +1,5 @@
-import { useEffect } from "preact/hooks";
-import { useSignal } from "@preact/signals";
+import { useEffect } from 'preact/hooks';
+import { useSignal } from '@preact/signals';
 
 export default function Island() {
   const sig = useSignal(false);
@@ -9,7 +9,7 @@ export default function Island() {
   }, []);
 
   return (
-    <div id={sig.value ? "ready" : "not-ready"}>
+    <div id={sig.value ? 'ready' : 'not-ready'}>
       <p>{count}</p>
       <button onClick={() => count.value++}>click me</button>
     </div>
